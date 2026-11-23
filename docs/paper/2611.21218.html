@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InclusionMed: Benchmarking AI for Inclusive Healthcare · AI 논문 요약</title>
+<script>
+(function(){var k='apd-theme',r=document.documentElement,s=localStorage.getItem(k);
+if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var c=r.getAttribute('data-theme');
+var n=c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+r.setAttribute('data-theme',n);localStorage.setItem(k,n);};})();
+</script>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#1a1a1e; --muted:#6b6b78;
+  --border:#e4e4ea; --accent:#5b4bff; --accent-soft:#eceafe; --chip:#f0f0f4;
+  --kid:#0a7d5a; --kid-soft:#e2f6ee; --ex:#b35c00; --ex-soft:#fceede;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+  "Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.title{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);font-weight:600}
+#search{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;margin-bottom:24px}
+#search:focus{border-color:var(--accent)}
+.field{margin:0 0 30px}
+.field-h{font-size:1.02rem;font-weight:720;margin:0 0 12px;padding-bottom:7px;
+  border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+.field-h .cnt{font-size:.75rem;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:.15s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:1.04rem;font-weight:680;margin:0 0 7px;letter-spacing:-.01em}
+.tldr{color:var(--text);font-size:.92rem;margin:0 0 11px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600}
+.kw{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.pop{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-weight:600}
+.date{color:var(--muted);font-size:.75rem;margin-left:auto}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:36px 0}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+/* archive */
+.issue-row{display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:.15s}
+.issue-row:hover{border-color:var(--accent)}
+.issue-row .wk{font-weight:700;font-size:1rem}
+.issue-row .sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+/* detail */
+.back{display:inline-block;color:var(--accent);font-size:.88rem;margin-bottom:16px}
+.authors{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;margin-bottom:13px;box-shadow:var(--shadow)}
+.section h4{margin:0 0 8px;font-size:.8rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.04em}
+.section p{margin:0}
+.section.kid{background:var(--kid-soft);border-color:transparent}
+.section.kid h4{color:var(--kid)}
+.section.ex{background:var(--ex-soft);border-color:transparent}
+.section.ex h4{color:var(--ex)}
+.bg-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none;padding-bottom:0}
+.bg-item b{display:block;font-size:.92rem;margin-bottom:2px}
+.bg-item span{color:var(--muted);font-size:.88rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.abstract{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../issue/2026-W48.html">← 2026-W48 이슈로</a>
+<h1 class="title" style="font-size:1.4rem">InclusionMed: Benchmarking AI for Inclusive Healthcare</h1>
+<p class="authors">The InclusionMed Collaboration</p>
+<div class="badges" style="margin:12px 0"><span class="badge">인공지능</span><span class="pop">👍 104</span>
+  <span class="date">2026.11.16 · arXiv:2611.21218</span></div>
+<div class="section" style="border-color:var(--accent)"><h4>한 줄 요약</h4><p>의료 AI가 모든 환자를 잘 돌볼 수 있도록 평가하는 새로운 시스템을 만든다.</p></div>
+<div class="section kid"><h4>🧒 12살 버전 — 아주 쉽게</h4><p>이 논문은 AI가 병원에서 환자를 도와줄 수 있는지, 의사, 간호사, 약사 등 다양한 직무에서 얼마나 잘할 수 있는지 평가하는 시스템을 만든다. 예를 들어, AI가 환자와 대화할 수 있는지, 병을 진단할 수 있는지, 약을 처방할 수 있는지를 각각 평가해, 전체 점수를 만든다. 이는 병원에서 AI를 사용할 때 어떤 AI가 어떤 역할을 할 수 있는지 알려주는 것이야.</p></div>
+<div class="section ex"><h4>💡 예시 — 이렇게 쓰여요</h4><p>이 기술은 병원에서 AI가 환자와 대화하고, 진단을 도와주며, 약을 처방하는 능력을 평가해, 어떤 AI가 어떤 병원에서 더 유용한지 알려준다. 예를 들어, 환자와의 대화가 잘되는 AI는 병원의 상담 부서에서 사용되고, 진단 능력이 높은 AI는 진료 부서에서 사용할 수 있다.</p></div>
+<div class="section"><h4>어떤 문제를 푸는가</h4><p>현재 의료 AI는 다양한 직무와 상황에서 평가되지 않아, 모든 환자를 잘 돌볼 수 있는지 확인하기 어렵다. 특히 의사와 간호사, 약사 등 다양한 직무에서의 능력이 평가되지 않아 문제가 있다.</p></div>
+<div class="section"><h4>핵심 방법</h4><p>InclusionMed는 의료 AI의 능력을 세 가지 직무와 세 가지 기능에 따라 평가하는 시스템을 만든다. 이 시스템은 공개된 데이터와 비공개 데이터를 사용해 다양한 AI 모델을 평가하고, 결과를 종합적으로 보여주는 지수를 만든다.</p></div>
+<div class="section"><h4>결과와 의의</h4><p>AI 모델의 평가 결과는 17.5에서 49.1까지 다양했다. 모델의 순위는 평가하는 직무나 기능에 따라 달라졌고, 환자와의 소통 능력은 의사소통 능력보다 높은 점수를 받았다.</p></div>
+<div class="section"><h4>📚 배경지식 — 알아두면 좋은 개념</h4><div class="bg-item"><b>의료 AI</b><span>의료 분야에서 의사나 간호사처럼 환자를 도와주는 인공지능을 말해요.</span></div><div class="bg-item"><b>평가</b><span>어떤 것이 얼마나 잘하는지, 어떤 점수를 주는 것을 말해요.</span></div><div class="bg-item"><b>직무</b><span>직업이나 업무를 말해요. 예를 들어, 의사, 간니, 약사 등이 있어요.</span></div><div class="bg-item"><b>기능</b><span>어떤 일을 할 수 있는 능력을 말해요. 예를 들어, 대화하기, 진단하기, 약 처방하기 등이 있어요.</span></div><div class="bg-item"><b>지수</b><span>다양한 점수를 합쳐 만든 하나의 점수를 말해요. 예를 들어, 수학 성적을 여러 과목에 따라 만든 점수처럼요.</span></div></div>
+<div class="section"><h4>키워드</h4><div class="badges"><span class="kw">의료 AI</span><span class="kw">평가</span><span class="kw">직무</span><span class="kw">기능</span><span class="kw">지수</span></div></div>
+<div class="section"><h4>원문 초록</h4><p class="abstract">Advancing medical AI for inclusive healthcare requires evaluation across diverse healthcare roles, tasks, and care settings, but benchmark coverage remains uneven. We introduce InclusionMed, an open medical AI evaluation initiative for inclusive healthcare. The InclusionMed Atlas organizes benchmarks across three healthcare roles and three AI capabilities. For the first release, we selected four public benchmarks from 388 candidates through structured audits and independent reproduction. With InclusionMed-DxFiles, our private diagnostic reasoning benchmark, the Atlas contains five benchmarks covering three of its nine role--capability cells. We evaluated frontier large language models on the Atlas and aggregated their results into the InclusionMed Index, with overall scores ranging from 17.5 to 49.1 out of 100. The Index also reports scores by healthcare role and AI capability, showing that a model&#x27;s rank varied with the role or capability considered. A within-benchmark analysis using task-level tags showed that the ten highest-ranked models in the Index all scored higher on patient communication than on clinical decision-making. Models with similar Index scores also differed substantially in estimated inference cost. These findings highlight the need for evaluation covering more diverse healthcare needs and for context-specific model selection. Through open collaboration and community contributions, InclusionMed seeks to ensure that diverse healthcare needs worldwide shape how medical AI progress is defined and measured.</p>
+  <div class="links">
+    <a class="btn" href="https://arxiv.org/pdf/2611.21218v1" target="_blank" rel="noopener">PDF 원문</a>
+    <a class="btn ghost" href="https://arxiv.org/abs/2611.21218" target="_blank" rel="noopener">arXiv 페이지</a>
+  </div></div>
+<footer>AI 논문 요약 다이제스트</footer>
+</div>
+</body>
+</html>

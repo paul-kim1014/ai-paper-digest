@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation · AI 논문 요약</title>
+<script>
+(function(){var k='apd-theme',r=document.documentElement,s=localStorage.getItem(k);
+if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var c=r.getAttribute('data-theme');
+var n=c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+r.setAttribute('data-theme',n);localStorage.setItem(k,n);};})();
+</script>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#1a1a1e; --muted:#6b6b78;
+  --border:#e4e4ea; --accent:#5b4bff; --accent-soft:#eceafe; --chip:#f0f0f4;
+  --kid:#0a7d5a; --kid-soft:#e2f6ee; --ex:#b35c00; --ex-soft:#fceede;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+  "Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.title{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);font-weight:600}
+#search{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;margin-bottom:24px}
+#search:focus{border-color:var(--accent)}
+.field{margin:0 0 30px}
+.field-h{font-size:1.02rem;font-weight:720;margin:0 0 12px;padding-bottom:7px;
+  border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+.field-h .cnt{font-size:.75rem;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:.15s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:1.04rem;font-weight:680;margin:0 0 7px;letter-spacing:-.01em}
+.tldr{color:var(--text);font-size:.92rem;margin:0 0 11px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600}
+.kw{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.pop{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-weight:600}
+.date{color:var(--muted);font-size:.75rem;margin-left:auto}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:36px 0}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+/* archive */
+.issue-row{display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:.15s}
+.issue-row:hover{border-color:var(--accent)}
+.issue-row .wk{font-weight:700;font-size:1rem}
+.issue-row .sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+/* detail */
+.back{display:inline-block;color:var(--accent);font-size:.88rem;margin-bottom:16px}
+.authors{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;margin-bottom:13px;box-shadow:var(--shadow)}
+.section h4{margin:0 0 8px;font-size:.8rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.04em}
+.section p{margin:0}
+.section.kid{background:var(--kid-soft);border-color:transparent}
+.section.kid h4{color:var(--kid)}
+.section.ex{background:var(--ex-soft);border-color:transparent}
+.section.ex h4{color:var(--ex)}
+.bg-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none;padding-bottom:0}
+.bg-item b{display:block;font-size:.92rem;margin-bottom:2px}
+.bg-item span{color:var(--muted);font-size:.88rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.abstract{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../issue/2026-W48.html">← 2026-W48 이슈로</a>
+<h1 class="title" style="font-size:1.4rem">Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation</h1>
+<p class="authors">Yuzhi Huang, Jie Wu, Fanding Huang, Junchao Lin, Weichen Zhang, Ziyi Xiong, Yang Li, Zhengwei Xie 외</p>
+<div class="badges" style="margin:12px 0"><span class="badge">로보틱스</span><span class="badge">인공지능</span><span class="badge">컴퓨터비전</span><span class="pop">👍 52</span>
+  <span class="date">2026.11.19 · arXiv:2611.26444</span></div>
+<div class="section" style="border-color:var(--accent)"><h4>한 줄 요약</h4><p>로봇이 생각하고 움직이는 능력을 진단하는 새로운 테스트를 만들었습니다.</p></div>
+<div class="section kid"><h4>🧒 12살 버전 — 아주 쉽게</h4><p>로봇이 생각하고 움직이는 능력을 테스트하는 게임을 만들었어요. 이 게임에서는 로봇이 먼저 어떤 일을 해야 할지 결정하고, 그 결정을 바탕으로 정확하게 움직이는 능력을 테스트합니다. 그리고 움직인 결과가 다음 결정에 영향을 주는 순환 게임도 만듭니다. 예를 들어, 로봇이 물건을 집을 때, 그 물건이 잘 들어갔는지 보고 다음 행동을 결정합니다.</p></div>
+<div class="section ex"><h4>💡 예시 — 이렇게 쓰여요</h4><p>이 기술은 로봇이 병원에서 약을 나눠주는 작업에서 사용될 수 있습니다. 로봇이 먼저 환자의 복용 방법을 확인하고, 정확하게 약을 나누는 능력을 평가받고, 나누는 결과가 다음 행동에 영향을 줍니다. 예를 들어, 약이 잘 들어갔는지 확인하고, 다음 환자를 대상으로 합니다.</p></div>
+<div class="section"><h4>어떤 문제를 푸는가</h4><p>로봇이 복잡한 작업을 할 때, 생각하는 능력, 정확하게 움직이는 능력, 그리고 두 가지를 조합하는 능력이 모두 필요하지만, 기존 테스트는 이 세 가지를 별도로 평가하지 못했습니다. 이로 인해 로봇이 실패했는지, 어떤 능력이 부족했는지 파악하기 어려웠습니다.</p></div>
+<div class="section"><h4>핵심 방법</h4><p>Mind2Act World는 30개의 시뮬레이션 작업을 포함하며, 각 작업은 난이도와 환경 설정에 따라 180가지 조합으로 구성됩니다. 작업은 &#x27;Mind&#x27;, &#x27;Act&#x27;, &#x27;Mind2Act&#x27; 세 가지 관점에서 평가되며, 각 관점은 로봇의 결정, 실행, 그리고 실행 결과가 다음 결정에 영향을 주는 순환 작업을 평가합니다.</p></div>
+<div class="section"><h4>결과와 의의</h4><p>단일 관점에서 잘 수행하는 로봇도 Mind2Act 작업에서는 12%만 성공했습니다. 이는 로봇이 생각하고 실행을 조합하는 능력이 가장 큰 문제라는 것을 보여줍니다. 이 연구는 로봇이 실제 작업에서 더 잘 작동하도록 개선하는 데 도움이 될 수 있습니다.</p></div>
+<div class="section"><h4>📚 배경지식 — 알아두면 좋은 개념</h4><div class="bg-item"><b>로봇의 Embodied Intelligence</b><span>로봇이 사람처럼 유연하게 복잡한 작업을 할 수 있도록 만드는 기술입니다.</span></div><div class="bg-item"><b>Cognitive Reasoning</b><span>로봇이 과거의 경험을 바탕으로 결정을 내리는 능력입니다.</span></div><div class="bg-item"><b>Physical Execution</b><span>로봇이 정확하게 움직이는 능력을 말합니다.</span></div><div class="bg-item"><b>Environmental Feedback</b><span>로봇이 주변 환경에서 얻은 정보를 바탕으로 행동을 조정하는 능력입니다.</span></div><div class="bg-item"><b>Benchmark</b><span>기술이나 모델을 평가하기 위한 표준 테스트입니다.</span></div></div>
+<div class="section"><h4>키워드</h4><div class="badges"><span class="kw">Embodied Intelligence</span><span class="kw">Cognitive Reasoning</span><span class="kw">Physical Execution</span><span class="kw">Environmental Feedback</span><span class="kw">Benchmark</span></div></div>
+<div class="section"><h4>원문 초록</h4><p class="abstract">Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timely physical execution, and the composition of reasoning and execution through environmental feedback. Yet existing benchmarks either evaluate reasoning and execution within the same tasks or assess them separately without their composition, so they reveal little about whether a failure comes from reasoning, execution, or their composition. We introduce Mind2Act World, a diagnostic benchmark of 30 simulated manipulation tasks from five real-world application domains. Each task has three difficulty levels and two scene settings (Clean and Random), yielding 180 configurations. The tasks form three views: Mind tests decisions based on past observations, Act tests precise and timely execution, and Mind2Act combines both in closed-loop tasks where action outcomes guide later decisions. Comparing the three views shows whether a system lacks a capability or fails to compose capabilities it already has. A diagnosis harness further attributes the failed episodes of three representative systems to Mind, Act, or their composition and summarizes each system in a profile card. Our evaluation of multimodal agents, vision-language-action models (VLAs), and world-action models (WAMs) shows that competence in a single view does not carry over to Mind2Act tasks. Even the strongest agent succeeds in 52.7% of Mind and 39.0% of Act episodes but in only 12.0% of Mind2Act episodes. The strongest agent retains task state but struggles with sustained contact, whereas end-to-end policies execute practiced motions but retain little task state. These findings point to composing reasoning and execution through environmental feedback as the main open problem.</p>
+  <div class="links">
+    <a class="btn" href="https://arxiv.org/pdf/2611.26444v1" target="_blank" rel="noopener">PDF 원문</a>
+    <a class="btn ghost" href="https://arxiv.org/abs/2611.26444" target="_blank" rel="noopener">arXiv 페이지</a>
+  </div></div>
+<footer>AI 논문 요약 다이제스트</footer>
+</div>
+</body>
+</html>

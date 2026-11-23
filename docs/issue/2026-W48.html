@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-W48 주간 이슈 · AI 논문 요약</title>
+<script>
+(function(){var k='apd-theme',r=document.documentElement,s=localStorage.getItem(k);
+if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var c=r.getAttribute('data-theme');
+var n=c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+r.setAttribute('data-theme',n);localStorage.setItem(k,n);};})();
+</script>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#1a1a1e; --muted:#6b6b78;
+  --border:#e4e4ea; --accent:#5b4bff; --accent-soft:#eceafe; --chip:#f0f0f4;
+  --kid:#0a7d5a; --kid-soft:#e2f6ee; --ex:#b35c00; --ex-soft:#fceede;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+  "Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.title{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);font-weight:600}
+#search{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;margin-bottom:24px}
+#search:focus{border-color:var(--accent)}
+.field{margin:0 0 30px}
+.field-h{font-size:1.02rem;font-weight:720;margin:0 0 12px;padding-bottom:7px;
+  border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+.field-h .cnt{font-size:.75rem;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:.15s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:1.04rem;font-weight:680;margin:0 0 7px;letter-spacing:-.01em}
+.tldr{color:var(--text);font-size:.92rem;margin:0 0 11px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600}
+.kw{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.pop{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-weight:600}
+.date{color:var(--muted);font-size:.75rem;margin-left:auto}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:36px 0}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+/* archive */
+.issue-row{display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:.15s}
+.issue-row:hover{border-color:var(--accent)}
+.issue-row .wk{font-weight:700;font-size:1rem}
+.issue-row .sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+/* detail */
+.back{display:inline-block;color:var(--accent);font-size:.88rem;margin-bottom:16px}
+.authors{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;margin-bottom:13px;box-shadow:var(--shadow)}
+.section h4{margin:0 0 8px;font-size:.8rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.04em}
+.section p{margin:0}
+.section.kid{background:var(--kid-soft);border-color:transparent}
+.section.kid h4{color:var(--kid)}
+.section.ex{background:var(--ex-soft);border-color:transparent}
+.section.ex h4{color:var(--ex)}
+.bg-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none;padding-bottom:0}
+.bg-item b{display:block;font-size:.92rem;margin-bottom:2px}
+.bg-item span{color:var(--muted);font-size:.88rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.abstract{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../archive.html">← 아카이브로</a>
+<header style="padding-top:8px">
+  <h1 class="title">2026-W48 주간 이슈</h1>
+  <p class="subtitle">2026.11.23 발행 · 총 19편 · <a href="../index.html" style="color:var(--accent)">최신 이슈 →</a></p>
+</header>
+<input id="search" type="search" placeholder="제목·키워드로 검색…" oninput="doSearch()"><div class="field"><h2 class="field-h">자연어처리 (NLP)<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.18397.html" data-search="gamer: a generalist vision-language-action foundation model for long-horizon real-time game agent gamer는 게임에서 다양한 행동을 할 수 있는 인공지능입니다. gamer 게임 ai 강화학습 실시간 데이터 학습 자연어처리 (nlp)">
+  <h3>Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent</h3>
+  <p class="tldr">Gamer는 게임에서 다양한 행동을 할 수 있는 인공지능입니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 150</span><span class="kw">Gamer</span><span class="kw">게임 AI</span><span class="kw">강화학습</span><span class="date">2026.11.13</span></div>
+</a>
+<a class="card" href="../paper/2611.12068.html" data-search="mirix-2.0: multi-agent memory system mirix-2.0은 여러 에이전트가 기억을 공유하고 효율적으로 사용할 수 있도록 만든 시스템입니다. mirix-2.0 메모리 시스템 다중 에이전트 문제 해결 데이터 검색 자연어처리 (nlp)">
+  <h3>MIRIX-2.0: Multi-Agent Memory System</h3>
+  <p class="tldr">MIRIX-2.0은 여러 에이전트가 기억을 공유하고 효율적으로 사용할 수 있도록 만든 시스템입니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 56</span><span class="kw">MIRIX-2.0</span><span class="kw">메모리 시스템</span><span class="kw">다중 에이전트</span><span class="date">2026.11.09</span></div>
+</a>
+<a class="card" href="../paper/2611.17834.html" data-search="papercritic: training ai reviewers to assess the soundness of papers ai가 논문의 합리성만을 평가하는 데 성공했습니다. ai 검토 논리성 평가 강화학습 논문 검토 ai 리뷰어 자연어처리 (nlp)">
+  <h3>PaperCritic: Training AI Reviewers to Assess the Soundness of Papers</h3>
+  <p class="tldr">AI가 논문의 합리성만을 평가하는 데 성공했습니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 33</span><span class="kw">AI 검토</span><span class="kw">논리성 평가</span><span class="kw">강화학습</span><span class="date">2026.11.13</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">컴퓨터비전 (CV)<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.24738.html" data-search="jeveration: system one models now generate jeveration은 한 번의 계산으로 이미지 생성과 다양한 작업을 빠르게 처리합니다. 이미지 생성 모델 일관성 전달 훈련 컴퓨터비전 (cv)">
+  <h3>Jeveration: System One Models Now Generate</h3>
+  <p class="tldr">Jeveration은 한 번의 계산으로 이미지 생성과 다양한 작업을 빠르게 처리합니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 149</span><span class="kw">이미지 생성</span><span class="kw">모델</span><span class="kw">일관성</span><span class="date">2026.11.18</span></div>
+</a>
+<a class="card" href="../paper/2611.15789.html" data-search="vibeprevisbench: evaluating agentic coding for 4d scene generation in blender 4d 장면 생성을 위한 코드 생성 에이전트의 능력을 평가하는 새로운 벤치마크를 제안했습니다. 4d 장면 생성 코드 생성 에이전트 vlm 렌더링 검사 컴퓨터비전 (cv)">
+  <h3>VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender</h3>
+  <p class="tldr">4D 장면 생성을 위한 코드 생성 에이전트의 능력을 평가하는 새로운 벤치마크를 제안했습니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 87</span><span class="kw">4D 장면 생성</span><span class="kw">코드 생성 에이전트</span><span class="kw">VLM</span><span class="date">2026.11.11</span></div>
+</a>
+<a class="card" href="../paper/2611.21373.html" data-search="wevisforensics: self-evolving agent for omni ai-generated video detection 영상 생성 ai를 감지하는 새로운 방법을 제안했습니다. 영상 감지 강화 학습 자연어 처리 ai 생성 영상 감시 컴퓨터비전 (cv)">
+  <h3>WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection</h3>
+  <p class="tldr">영상 생성 AI를 감지하는 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 55</span><span class="kw">영상 감지</span><span class="kw">강화 학습</span><span class="kw">자연어 처리</span><span class="date">2026.11.16</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">머신러닝 (ML)<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.19937.html" data-search="allocflow: end-to-end portfolio trading action generation from raw market data 시장 데이터를 직접 입력해 포트폴리오 전략을 자동으로 만듭니다. 포트폴리오 관리 강화 학습 시계열 데이터 transformer calmar 비율 머신러닝 (ml)">
+  <h3>AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data</h3>
+  <p class="tldr">시장 데이터를 직접 입력해 포트폴리오 전략을 자동으로 만듭니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 77</span><span class="kw">포트폴리오 관리</span><span class="kw">강화 학습</span><span class="kw">시계열 데이터</span><span class="date">2026.11.15</span></div>
+</a>
+<a class="card" href="../paper/2611.22055.html" data-search="weight-space programming doesn&#x27;t need transformers 트랜스포머 없이 가중치를 직접 설계할 수 있었습니다. 가중치 공간 프로그래밍 트랜스포머 기울기 하강법 gpu 정확도 머신러닝 (ml)">
+  <h3>Weight-Space Programming Doesn&#x27;t Need Transformers</h3>
+  <p class="tldr">트랜스포머 없이 가중치를 직접 설계할 수 있었습니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 59</span><span class="kw">가중치 공간 프로그래밍</span><span class="kw">트랜스포머</span><span class="kw">기울기 하강법</span><span class="date">2026.11.17</span></div>
+</a>
+<a class="card" href="../paper/2611.19800.html" data-search="multi-branch transformer transformer 모델을 더 잘하고 빠르게 만들기 위한 새로운 방법을 제안했습니다. transformer multi-branch kv 캐시 병렬 처리 모델 스케일링 머신러닝 (ml)">
+  <h3>Multi-Branch Transformer</h3>
+  <p class="tldr">Transformer 모델을 더 잘하고 빠르게 만들기 위한 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 47</span><span class="kw">Transformer</span><span class="kw">Multi-Branch</span><span class="kw">KV 캐시</span><span class="date">2026.11.15</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">강화학습·로보틱스<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.18359.html" data-search="envisioning agentic robotics: a new era of robotic systems 로봇이 스스로 생각하며 작업하는 새로운 시대가 열렸습니다. 아게이트 로봇 embodied system 2 자율성 기본 모델 환경 인식 강화학습·로보틱스">
+  <h3>Envisioning Agentic Robotics: A New Era of Robotic Systems</h3>
+  <p class="tldr">로봇이 스스로 생각하며 작업하는 새로운 시대가 열렸습니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 137</span><span class="kw">아게이트 로봇</span><span class="kw">Embodied System 2</span><span class="kw">자율성</span><span class="date">2026.11.13</span></div>
+</a>
+<a class="card" href="../paper/2611.26444.html" data-search="mind2act world: a diagnostic benchmark for embodied mind, physical action, and mind-action composition in robotic manipulation 로봇이 생각하고 움직이는 능력을 진단하는 새로운 테스트를 만들었습니다. embodied intelligence cognitive reasoning physical execution environmental feedback benchmark 강화학습·로보틱스">
+  <h3>Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation</h3>
+  <p class="tldr">로봇이 생각하고 움직이는 능력을 진단하는 새로운 테스트를 만들었습니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 52</span><span class="kw">Embodied Intelligence</span><span class="kw">Cognitive Reasoning</span><span class="kw">Physical Execution</span><span class="date">2026.11.19</span></div>
+</a>
+<a class="card" href="../paper/2611.21099.html" data-search="forceharness: turning force into action and physics for frozen frontier models 모델이 힘을 직접 사용해 작업을 더 잘 수행할 수 있게 했습니다. forceharness 로봇 제어 무결점 모델 접촉력 센서 강화학습·로보틱스">
+  <h3>ForceHarness: Turning Force into Action and Physics for Frozen Frontier Models</h3>
+  <p class="tldr">모델이 힘을 직접 사용해 작업을 더 잘 수행할 수 있게 했습니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 45</span><span class="kw">ForceHarness</span><span class="kw">로봇 제어</span><span class="kw">무결점 모델</span><span class="date">2026.11.16</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">AI 일반·에이전트<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.22115.html" data-search="telechat to xing4: advancing frontier agentic models on domestic chips and frameworks xing 4는 국내 칩과 프레임워크를 활용해 대규모 언어 모델을 개선했습니다. 대규모 언어 모델 ascend 칩 희소 활성화 telegym 추측 해석 ai 일반·에이전트">
+  <h3>TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks</h3>
+  <p class="tldr">Xing 4는 국내 칩과 프레임워크를 활용해 대규모 언어 모델을 개선했습니다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 167</span><span class="kw">대규모 언어 모델</span><span class="kw">Ascend 칩</span><span class="kw">희소 활성화</span><span class="date">2026.11.17</span></div>
+</a>
+<a class="card" href="../paper/2611.21218.html" data-search="inclusionmed: benchmarking ai for inclusive healthcare 의료 ai가 모든 환자를 잘 돌볼 수 있도록 평가하는 새로운 시스템을 만든다. 의료 ai 평가 직무 기능 지수 ai 일반·에이전트">
+  <h3>InclusionMed: Benchmarking AI for Inclusive Healthcare</h3>
+  <p class="tldr">의료 AI가 모든 환자를 잘 돌볼 수 있도록 평가하는 새로운 시스템을 만든다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 104</span><span class="kw">의료 AI</span><span class="kw">평가</span><span class="kw">직무</span><span class="date">2026.11.16</span></div>
+</a>
+<a class="card" href="../paper/2611.21072.html" data-search="sage s2.1 flash technical report sage s2.1 flash는 과학적 증거를 이해하고 작업 환경에서 작동하는 대규모 모델입니다. sage s2.1 flash 모델 모달리티 인코더 검증 ai 일반·에이전트">
+  <h3>Sage S2.1 Flash Technical Report</h3>
+  <p class="tldr">Sage S2.1 Flash는 과학적 증거를 이해하고 작업 환경에서 작동하는 대규모 모델입니다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 98</span><span class="kw">Sage S2.1 Flash</span><span class="kw">모델</span><span class="kw">모달리티</span><span class="date">2026.11.16</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">음성·오디오<span class="cnt">1편</span></h2><a class="card" href="../paper/2611.20254.html" data-search="voxmel tts technical report voxmel은 음성 합성에서 음성 스펙트로그램을 안정적으로 생성하는 새로운 방법입니다. tts voxmel mel-spectrogram autoregressive flow-matching 음성·오디오">
+  <h3>VoxMel TTS Technical Report</h3>
+  <p class="tldr">VoxMel은 음성 합성에서 음성 스펙트로그램을 안정적으로 생성하는 새로운 방법입니다.</p>
+  <div class="badges"><span class="badge">오디오</span>
+    <span class="pop">👍 17</span><span class="kw">TTS</span><span class="kw">VoxMel</span><span class="kw">Mel-spectrogram</span><span class="date">2026.11.15</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">기타 AI<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.14848.html" data-search="tideway: phase-aware tiered memory management for moe inference on consumer devices tideway는 소비자 기기에서 대규모 moe 모델 추론을 더 빠르게 합니다. moe 메모리 관리 cuda 그래프 추론 속도 소비자 기기 기타 ai">
+  <h3>Tideway: Phase-Aware Tiered Memory Management for MoE Inference on Consumer Devices</h3>
+  <p class="tldr">Tideway는 소비자 기기에서 대규모 MoE 모델 추론을 더 빠르게 합니다.</p>
+  <div class="badges"><span class="badge">cs.OS</span>
+    <span class="pop">👍 67</span><span class="kw">MoE</span><span class="kw">메모리 관리</span><span class="kw">CUDA 그래프</span><span class="date">2026.11.10</span></div>
+</a>
+<a class="card" href="../paper/2611.18338.html" data-search="mem-sql: memory-empowered text-to-sql mem-sql은 과거 sql을 재사용해 정확하고 빠르게 질문을 sql로 변환합니다. text-to-sql mem-sql sql 재사용 schema memory 기타 ai">
+  <h3>MEM-SQL: Memory-Empowered Text-to-SQL</h3>
+  <p class="tldr">MEM-SQL은 과거 SQL을 재사용해 정확하고 빠르게 질문을 SQL로 변환합니다.</p>
+  <div class="badges"><span class="badge">cs.DB</span>
+    <span class="pop">👍 20</span><span class="kw">Text-to-SQL</span><span class="kw">MEM-SQL</span><span class="kw">SQL 재사용</span><span class="date">2026.11.13</span></div>
+</a>
+<a class="card" href="../paper/2611.26268.html" data-search="accelerating mixture of block attention via dynamic routing, kv-centric execution and runtime pipelining 질의에 맞는 데이터를 더 빠르게 선택하고 처리합니다. mixture of block attention dynamic routing kv-centric execution runtime pipelining gpu scheduling 기타 ai">
+  <h3>Accelerating Mixture of Block Attention via Dynamic Routing, KV-Centric Execution and Runtime Pipelining</h3>
+  <p class="tldr">질의에 맞는 데이터를 더 빠르게 선택하고 처리합니다.</p>
+  <div class="badges"><span class="badge">cs.DC</span>
+    <span class="pop">👍 14</span><span class="kw">Mixture of Block Attention</span><span class="kw">Dynamic Routing</span><span class="kw">KV-Centric Execution</span><span class="date">2026.11.19</span></div>
+</a></div><footer>arXiv · Hugging Face 트렌딩 기반 자동 선별</footer><script>
+function doSearch(){var q=document.getElementById('search').value.toLowerCase().trim();
+document.querySelectorAll('.field').forEach(function(f){var any=0;
+f.querySelectorAll('.card').forEach(function(c){var ok=!q||c.dataset.search.indexOf(q)>-1;
+c.style.display=ok?'block':'none';if(ok)any++;});
+f.style.display=any?'block':'none';});}
+</script>
+</div>
+</body>
+</html>
