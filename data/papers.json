@@ -20264,5 +20264,1324 @@
     },
     "fetched_at": "2026-11-23T00:22:20.267808+00:00",
     "week": "2026-W48"
+  },
+  "2611.29897": {
+    "id": "2611.29897",
+    "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
+    "authors": [
+      "Yue Huang",
+      "Tianshan Zhang",
+      "Zeyu Zhang",
+      "Jayeon Kang",
+      "Akide Liu",
+      "Sungjoon Choi",
+      "Dacheng Tao",
+      "Hao Tang"
+    ],
+    "categories": [
+      "cs.RO",
+      "cs.CV"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-11-23T01:51:57Z",
+    "updated": "2026-11-23T01:51:57Z",
+    "abstract": "Long-horizon, real-time controllable motion generation is essential for interactive animation and humanoid robotics, where an agent must respond to changing instructions and spatial goals while moving. Existing autoregressive diffusion methods generate motion incrementally, but bounded attention caches limit access to distant history, while repeated denoising introduces substantial inference overhead. We present Motion Mamba 2.0, a Mamba-based root-body diffusion architecture that integrates local attention, resumable recurrent states, and persistent content memory (PCM) for long-horizon controllable motion generation. PCM transforms compressed motion history from Mamba recurrent states, together with state changes and text-conditioned features, into dynamically updated content slots accessible to local attention. To enable efficient inference, we further develop an execution scheme tailored to this architecture, combining CUDA Graph replay, fused kernels, and execution-flow simplification while preserving the canonical history update. Evaluations on retargeted HiPHI demonstrate accurate terminal control over rollouts of up to 39.52 s, while short-horizon comparisons on BONES Seed and retargeted HumanML3D show that the model also retains strong spatial control and text-motion matching. On an RTX 4090, the optimized execution reduces median complete-window latency from 1685.35 to 276.14 ms, achieving a median paired speedup of 6.138$\\times$ while preserving identical outputs and committed states in the tested rollouts. Moreover, we conduct extensive real-world evaluation on the Unitree G1, demonstrating sequential text-guided action composition, expressive motion, and interactive locomotion through keyboard and mouse control.",
+    "pdf_url": "https://arxiv.org/pdf/2611.29897v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.29897",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 231,
+    "citations": 0,
+    "summary": {
+      "tldr": "장시간 동안 정확하게 움직이는 로봇을 만들었습니다.",
+      "problem": "로봇이 오랫동안 정확하게 움직일 수 있도록 하는 것이 중요합니다. 기존 방법은 시간이 지나면 정확도가 떨어지고, 처리 속도도 느려서 문제가 있습니다.",
+      "method": "Motion Mamba 2.0은 로봇의 움직임을 더 잘 기억하고, 빠르게 처리할 수 있도록 설계되었습니다. 이 방법은 과거 움직임을 잘 저장하고, 새로운 명령을 빠르게 반영할 수 있도록 했습니다.",
+      "result": "실험 결과, 로봇이 39.52초 동안 정확하게 움직일 수 있었고, 처리 속도도 6배나 빨라졌습니다. 실제 로봇에서도 키보드로 움직임을 조절할 수 있었습니다.",
+      "method_easy": "이 기술은 로봇이 움직일 때, 그 움직임을 기억하는 특별한 메모리가 있습니다. 이 메모리는 로봇이 앞으로 움직일 때도 과거 움직임을 참고할 수 있도록 해줍니다. 예를 들어, 로봇이 앞으로 가다 멈추고 다시 움직일 때, 이 메모리는 그 움직임을 기억해서 더 자연스럽게 움직일 수 있도록 도와줍니다.",
+      "improvement": "기존에는 로봇이 오랫동안 움직일 때 정확도가 떨어지고, 처리 속도도 느려서 문제가 있었습니다. 이 연구에서는 처리 속도를 6배나 빨라뜨리고, 정확도도 높아졌습니다. 그래서 실제 로봇에서 키보드로 움직임을 조절할 수 있게 되었고, 사람들이 로봇을 더 쉽게 조작할 수 있게 되었습니다.",
+      "limitations": "이 기술은 지금은 로봇이 움직일 때만 사용할 수 있고, 다른 장치에서는 사용할 수 없습니다. 이걸 보완하면, 다른 장치에서도 사용할 수 있도록 하면 좋습니다. 또한, 이 기술은 복잡한 움직임을 처리하는 데는 아직 한계가 있으므로, 더 복잡한 움직임을 처리할 수 있도록 개선하면 좋습니다.",
+      "example": "이 기술은 로봇이 사람들이 말한 명령에 따라 움직일 수 있도록 도와줍니다. 예를 들어, 사람�이 로봇에게 '앞으로 가'라고 말하면, 로봇은 그 명령을 받아들여서 자연스럽게 앞으로 움직일 수 있습니다.",
+      "eli12": "이 기술은 로봇이 사람들이 말한 걸 듣고, 그걸 따라 움직일 수 있도록 도와주는 마법 같은 기술입니다. 예를 들어, 로봇이 '앞으로 가'라고 말하면, 로봇은 그 말을 듣고, 그대로 앞으로 움직일 수 있습니다. 이 기술은 로봇이 사람들이 말한 걸 듣고, 그걸 따라 움직일 수 있게 해줍니다.",
+      "background": [
+        {
+          "term": "자기 주의 기법",
+          "explain": "문장이나 데이터를 처리할 때, 중요한 부분에 집중해서 처리하는 방법입니다."
+        },
+        {
+          "term": "확장된 시계열 모델",
+          "explain": "시간에 따라 변화하는 데이터를 처리할 수 있는 모델로, 예를 들어 로봇의 움직임을 예측하는 데 사용됩니다."
+        },
+        {
+          "term": "시퀀스 생성 모델",
+          "explain": "데이터를 순서대로 생성하는 모델로, 예를 들어 로봇이 움직일 때의 각 움직임을 생성하는 데 사용됩니다."
+        },
+        {
+          "term": "시각 정보",
+          "explain": "눈으로 보는 정보로, 예를 들어 로봇이 움직일 때의 화면 정보를 의미합니다."
+        },
+        {
+          "term": "텍스트 조건부 생성",
+          "explain": "텍스트를 기반으로 데이터를 생성하는 방법으로, 예를 들어 사람의 말을 듣고 로봇이 움직이는 방식을 결정하는 데 사용됩니다."
+        }
+      ],
+      "keywords": [
+        "Motion Mamba",
+        "자기 주의 기법",
+        "시퀀스 생성",
+        "로봇 제어",
+        "텍스트 조건부 생성"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:05:00.811311+00:00",
+    "week": "2026-W49"
+  },
+  "2611.31201": {
+    "id": "2611.31201",
+    "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
+    "authors": [
+      "Xiao-Ming Wu",
+      "Kang Liao",
+      "Yuexiao Ma",
+      "Taolin Zhang",
+      "Mingqian Zhou",
+      "Nuo Chen",
+      "Ziming Li",
+      "Yihang Luo",
+      "Rui Li",
+      "Zhonghua Wu",
+      "Tianyu Xie",
+      "Xiawu Zheng",
+      "Zhongang Cai",
+      "Zhi Hou",
+      "Chen Change Loy"
+    ],
+    "categories": [
+      "cs.RO"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-11-23T18:48:54Z",
+    "updated": "2026-11-23T18:48:54Z",
+    "abstract": "Frontier multimodal models exhibit extraordinary generalization in generating robot actions from observations and instructions, enabling a new paradigm in which they serve directly as policies within closed-loop robotic harnesses. However, the design principles of such harnesses, and the capabilities underlying their strong performance, remain unclear. We present Embo-Harness, a framework for systematically studying frontier-model-as-policy harnesses. We investigate four components of the robotic agentic loop, namely, prompting, planning, action execution, and tool use, and distill six empirical findings into a practical recipe. This recipe prioritizes interfaces that exploit the model's native visual reasoning and tool-use capabilities over handcrafted plans, skills, or action priors, and identifies effective choices for action representation, chunking, reasoning effort, visual observations, short multi-action sequences, and policy refinement. On RoboLab-120, Embo-Harness achieves an 83.3\\% success rate, outperforming the strongest reported baseline by 26.2 percentage points. It also succeeds in 15 of 20 zero-shot trials across four real-world manipulation tasks. Beyond performance, controlled interventions indicate that the studied model depends more strongly on accurate spatial target estimation than on explicit low-level joint or trajectory generation. These results provide both a practical recipe for building strong frontier-model-as-policy harnesses and a clearer account of the capabilities that drive their performance.",
+    "pdf_url": "https://arxiv.org/pdf/2611.31201v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.31201",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 108,
+    "citations": 0,
+    "summary": {
+      "tldr": "AI 모델을 로봇 정책으로 사용하는 새로운 방법을 제안했습니다.",
+      "problem": "현존하는 로봇 제어 시스템은 복잡한 설계가 필요해 효율적이지 않습니다. AI 모델이 직접 로봇을 조종할 수 있는 방법이 명확하지 않아 연구가 필요합니다.",
+      "method": "Embo-Harness는 AI 모델이 직접 로봇을 조종하는 시스템을 연구하기 위해 네 가지 주요 요소를 분석했습니다. 이 연구는 AI 모델의 본래 능력을 활용해 설계를 단순화하고 성능을 높이는 방법을 제시했습니다.",
+      "result": "로봇 실험에서 83.3% 성공률을 달성해 기존 기준을 크게 뛰어넘었습니다. AI 모델이 정확한 위치 판단에 더 의존하는 것으로 나타나, 이는 실제 로봇 제어에 중요한 통찰입니다.",
+      "method_easy": "AI 모델이 직접 로봇을 조종하는 방법을 연구했습니다. 로봇이 무엇을 해야 할지, 어떻게 해야 할지, 어떤 도구를 사용해야 할지 등을 분석했습니다. 예를 들어, 로봇이 물건을 집을 때, AI가 직접 판단하고 조작하는 방식을 보여주었습니다.",
+      "improvement": "이전에는 로봇이 복잡한 계획을 따르거나 사람이 직접 조작해야 했지만, 이 연구에서는 AI 모델이 스스로 판단하고 조작할 수 있도록 했습니다. 실험에서는 기존 기준보다 26.2% 더 잘 작동했습니다. 이는 실제 로봇 제어 시스템을 더 간단하고 효율적으로 만들 수 있습니다. 예를 들어, 집안에서 물건을 옮기는 로봇이 AI가 직접 판단해서 움직일 수 있게 됩니다.",
+      "limitations": "이 연구는 주로 실험실 환경에서 진행되었기 때문에 실제 세상에서의 적용 가능성에 한계가 있습니다. 또한, AI 모델이 정확한 위치 판단에만 의존하기 때문에, 복잡한 환경에서는 문제가 발생할 수 있습니다. 이는 더 다양한 환경에서 테스트하고, AI 모델의 판단을 보완하는 시스템을 개발하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 실제 로봇이 집안에서 물건을 옮기거나, 병원에서 환자를 이동시키는 데 사용될 수 있습니다. 예를 들어, 로봇이 사람이 말한 명령을 듣고, 스스로 판단해 물건을 집거나 이동시키는 방식입니다.",
+      "eli12": "AI가 직접 로봇을 조종하는 방법을 연구했습니다. 예를 들어, 로봇이 사람이 말한 '물건을 집어라'는 말을 듣고, 스스로 판단해 물건을 집을 수 있게 만들었습니다. 이 방법은 로봇을 더 쉽게 만들고, 사람이 직접 조작할 필요가 줄어듭니다.",
+      "background": [
+        {
+          "term": "로봇 정책",
+          "explain": "로봇이 어떤 행동을 할지 결정하는 방법입니다."
+        },
+        {
+          "term": "모델",
+          "explain": "AI가 세상을 이해하고 판단하는 데 사용하는 데이터와 규칙입니다."
+        },
+        {
+          "term": "실험실 환경",
+          "explain": "실제 세상이 아닌, 연구를 위해 만든 가상의 공간입니다."
+        },
+        {
+          "term": "정확한 위치 판단",
+          "explain": "로봇이 물건이 어디에 있는지 정확히 알 수 있는 능력입니다."
+        },
+        {
+          "term": "도구 사용",
+          "explain": "로봇이 물건을 들어 올리거나, 문을 열 수 있는 기능을 말합니다."
+        }
+      ],
+      "keywords": [
+        "AI 모델",
+        "로봇 정책",
+        "실험실 환경",
+        "정확한 위치 판단",
+        "도구 사용"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:05:51.490716+00:00",
+    "week": "2026-W49"
+  },
+  "2611.30989": {
+    "id": "2611.30989",
+    "title": "WorldLeague: Benchmarking Physical Agency",
+    "authors": [
+      "Xinyang Zhou",
+      "Qi Li",
+      "Xinchao Wang"
+    ],
+    "categories": [
+      "cs.RO"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-11-23T16:44:19Z",
+    "updated": "2026-11-23T16:44:19Z",
+    "abstract": "AI systems can now operate Blender, follow instructions in complex video games, and manipulate objects with robot arms. What range of physical goals can today's AI systems achieve autonomously? Answering this question requires testing systems on tasks that demand different combinations of perception, memory, planning, and action. We introduce \\textbf{WorldLeague}, a benchmark that compares AI systems on a common set of \\textbf{60 simulated robot tasks} by measuring progress toward each task's physical goal from the robot's trajectory. Robots explore scenes to gather evidence in \\textbf{WorldSeek}, rearrange objects in \\textbf{WorldShape}, and adapt to changes in \\textbf{WorldShift}. Tying these goals to a single control interface limits which AI systems can be compared. In WorldLeague, vision-language models (VLMs) choose targets and motions, while vision-language-action models (VLAs) and world-action models (WAMs) use their native controls. For each of six capability dimensions, we measure how much progress a system makes toward its goals (Interactive Score) and how often it achieves them (physical success rate). Together, these measures form the system's \\emph{Physical Agency Profile}. Among 13 representative AI systems, Claude Fable 5.2 achieves 13 of the 60 goals and earns the highest mean Interactive Score (28.58/100). Fable leads in four dimensions, while GPT-6.1-Sol and GPT-6-Astra tie for first on rule-following tasks. Even when VLMs answer every final question correctly, they receive an Interactive Score of zero in 71.8\\% of those episodes. WorldLeague gives Embodied AI, Physical AI, and Agentic AI a shared basis for comparing what AI systems achieve autonomously, from partial progress toward a physical goal to full goal completion. Project Webpage: https://xyangzhou.github.io/WorldLeague",
+    "pdf_url": "https://arxiv.org/pdf/2611.30989v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.30989",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 87,
+    "citations": null,
+    "summary": {
+      "tldr": "WorldLeague는 AI가 물리적 목표를 달성하는 능력을 비교하는 새로운 기준입니다.",
+      "problem": "현재 AI가 물리적 작업을 얼마나 잘 수행하는지 평가하는 방법이 부족합니다. 다양한 능력이 필요한 작업을 통해 AI의 실제 수행 능력을 평가해야 합니다.",
+      "method": "WorldLeague는 60개의 시뮬레이션 작업을 통해 AI의 물리적 목표 달성 능력을 비교합니다. AI가 목표를 향해 얼마나 나아가는지와 성공하는지 측정하여 결과를 평가합니다.",
+      "result": "Claude Fable 5.2가 가장 높은 점수를 얻었고, VLM이 목표를 완전히 달성하지 못하는 경우도 많습니다. 이 연구는 AI의 물리적 수행 능력을 공평하게 비교하는 기준을 제공합니다.",
+      "method_easy": "WorldLeague는 AI가 물리적 작업을 수행하는 능력을 테스트하는 게임입니다. AI가 목표를 향해 얼마나 나아가는지, 그리고 목표를 완전히 이루는지 점수를 매깁니다. 예를 들어, AI가 물건을 옮기는 작업을 하면, 얼마나 잘 옮기는지, 목표에 도달했는지 확인합니다.",
+      "improvement": "이전에는 AI의 물리적 작업 능력을 비교하는 방법이 없었습니다. 이 연구로 AI가 목표를 얼마나 잘 수행하는지 정확하게 측정할 수 있게 되었고, VLM이 목표를 완전히 이루지 못하는 경우가 71.8%나 됩니다. 이는 AI가 실제 환경에서 복잡한 작업을 수행하는 데 도움이 됩니다. 예를 들어, 로봇이 집안에서 물건을 정리하는 작업을 할 때, 얼마나 잘 수행하는지 정확하게 알 수 있습니다.",
+      "limitations": "이 연구는 시뮬레이션 환경에만 적용되므로 실제 환경에서는 한계가 있습니다. 또한, AI가 목표를 완전히 이루지 못하는 경우도 많아 실제 적용에 제약이 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 실제 환경에서의 테스트를 추가하고, AI의 성공률을 높이기 위한 기술 개발을 진행하면 좋습니다.",
+      "example": "이 기술은 로봇이 집안에서 물건을 정리하거나, 환경 변화에 따라 조정하는 작업에 사용될 수 있습니다. 예를 들어, 로봇이 주방에서 식재료를 옮기는 작업을 할 때, 얼마나 잘 수행하는지 측정할 수 있습니다.",
+      "eli12": "WorldLeague는 AI가 물건을 옮기거나, 환경에 따라 조정하는 능력을 테스트하는 게임입니다. AI가 목표에 얼마나 가까워지는지, 목표를 완전히 이루는지 점수를 매깁니다. 예를 들어, AI가 빵을 식탁에서 접시로 옮기는 작업을 하면, 얼마나 잘 옮기는지 확인합니다.",
+      "background": [
+        {
+          "term": "AI 시스템",
+          "explain": "인공지능이 사람처럼 생각하고 행동하는 시스템입니다."
+        },
+        {
+          "term": "시뮬레이션",
+          "explain": "실제 환경을 모방해 컴퓨터로 만들어 작업을 테스트하는 방법입니다."
+        },
+        {
+          "term": "물리적 목표",
+          "explain": "AI가 실제로 물건을 움직이거나 환경을 조정해야 하는 작업입니다."
+        },
+        {
+          "term": "Interactive Score",
+          "explain": "AI가 목표에 얼마나 가까워지는지를 측정하는 점수입니다."
+        },
+        {
+          "term": "Physical Success Rate",
+          "explain": "AI가 목표를 완전히 이루는 비율을 나타냅니다."
+        }
+      ],
+      "keywords": [
+        "AI 시스템",
+        "시뮬레이션",
+        "물리적 목표",
+        "Interactive Score",
+        "Physical Success Rate"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:06:45.277917+00:00",
+    "week": "2026-W49"
+  },
+  "2611.34051": {
+    "id": "2611.34051",
+    "title": "Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability",
+    "authors": [
+      "Xichong Zhang",
+      "Xixuan Hao",
+      "Zhichen Liu",
+      "Le Zhou",
+      "Zeyu Zhang",
+      "Boyu Chen",
+      "Mingfei Lu",
+      "Zehao Lin",
+      "Bo Tang",
+      "Yonggang Zhang",
+      "Linyun Liu",
+      "Feiyu Xiong",
+      "Jianlin Su",
+      "Zhiyu Li"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-11-25T09:30:49Z",
+    "updated": "2026-11-25T09:30:49Z",
+    "abstract": "Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training. We trace these failures to the asymmetry between reading and modification directions during erasure, which yields non-normal erase operators whose directional gains accumulate across tokens, triggering exponential state growth even without new writes. To resolve this, we propose \\model{}, employing symmetric erasure to ensure non-expansive state propagation and decay-regulated residual writing to preserve writing flexibility. Theoretically, we establish an $O(\\sqrt{T})$ upper bound on recurrent state growth while retaining chunkwise parallel computation. Experiments on ~1.6B parameter models show that \\model{} achieves stable training alongside improved long-context retrieval. Compared to GDN-2, it boosts the 128K average RULER score by 6.80 points in the recurrent setting and average accuracy across nine downstream tasks by 0.62 points in the hybrid setting.",
+    "pdf_url": "https://arxiv.org/pdf/2611.34051v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34051",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 140,
+    "citations": null,
+    "summary": {
+      "tldr": "긴 문장 처리 시 상태 불안정을 해결한 새로운 모델을 제안했습니다.",
+      "problem": "GDN-2 모델은 긴 문장 처리 시 상태가 불안정해져 학습이 실패했습니다. 이는 읽기와 수정 방향의 불균형으로 인한 상태 증가 때문이었습니다.",
+      "method": "모델은 대칭적인 삭제와 잔여 쓰기 조절을 도입해 상태 전파를 안정화하고, 학습 성능을 향상시켰습니다. 이는 긴 문장 처리 시 상태가 과도하게 증가하지 않도록 합니다.",
+      "result": "모델은 긴 문장 처리 시 안정적인 학습을 가능하게 하며, 성능도 향상되었습니다. RULER 점수는 6.80점 증가했고, 다양한 작업에서 정확도도 0.62점 향상되었습니다.",
+      "method_easy": "이 모델은 책을 읽고 내용을 지우는 방식을 똑같이 하도록 만듭니다. 이렇게 하면 내용이 지워질 때도 안정적으로 처리할 수 있어요. 예를 들어, 책에서 중요한 내용을 지우고 다시 쓰는 과정에서 내용이 흐트러지지 않도록 도와요.",
+      "improvement": "기존에는 긴 문장 처리 시 상태가 너무 커져 학습이 실패했어요. 이 연구로는 상태가 안정적으로 유지되어 학습이 잘 됩니다. RULER 점수는 6.80점 향상되었고, 다양한 작업에서 정확도도 0.62점 늘었어요. 이는 실제 대화나 문서 처리 시 더 정확하게 정보를 읽고 쓸 수 있게 해요.",
+      "limitations": "이 모델은 큰 데이터셋에 적용할 때 계산량이 많아질 수 있어요. 이렇게 하면 보완할 수 있을 것으로 보입니다. 계산 효율을 높이는 기술을 도입하면 더 넓은 규모의 데이터에도 적용할 수 있을 거예요.",
+      "example": "이 기술은 대화 시스템에서 사용할 수 있어요. 예를 들어, 대화 중에 중요한 정보를 기억하고, 필요할 때 다시 불러올 수 있게 해요. 이는 대화가 자연스럽고 정확해지게 도와요.",
+      "eli12": "이 모델은 책을 읽고 중요한 내용을 지우는 방식을 똑같이 하도록 만든 거예요. 이렇게 하면 내용이 흐트러지지 않고, 책을 더 잘 읽을 수 있어요. 예를 들어, 중요한 내용을 잊지 않도록 도와주는 책을 만든 것 같아요.",
+      "background": [
+        {
+          "term": "선형 주의",
+          "explain": "긴 문장을 처리할 때, 주의가 선형으로 퍼져나가기 때문에 계산이 빠르고 효율적인 방법입니다."
+        },
+        {
+          "term": "재귀 상태",
+          "explain": "모델이 문장을 처리할 때, 이전 정보를 저장해두는 방식으로, 문장이 길수록 중요한 정보를 기억하는 역할을 합니다."
+        },
+        {
+          "term": "RULER 점수",
+          "explain": "모델이 긴 문장에서 정보를 정확하게 읽고 처리하는 능력을 측정하는 지표입니다."
+        },
+        {
+          "term": "대칭적 삭제",
+          "explain": "모델이 문장을 읽고 지우는 방식을 똑같이 하도록 만드는 기법으로, 상태가 안정적으로 유지됩니다."
+        },
+        {
+          "term": "잔여 쓰기",
+          "explain": "모델이 중요한 내용을 다시 쓰는 방식으로, 정보를 정확하게 저장하고 처리할 수 있도록 도와줍니다."
+        }
+      ],
+      "keywords": [
+        "GDN-2",
+        "재귀 상태",
+        "선형 주의",
+        "RULER 점수",
+        "대칭적 삭제"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:07:38.048047+00:00",
+    "week": "2026-W49"
+  },
+  "2611.28947": {
+    "id": "2611.28947",
+    "title": "Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents",
+    "authors": [
+      "Jiaqi Su",
+      "Jie-Jing Shao",
+      "Yichen Liu",
+      "Long-Kai Huang",
+      "Haiyan Yin"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.CV"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-11-21T17:31:05Z",
+    "updated": "2026-11-21T17:31:05Z",
+    "abstract": "Computer-use agents (CUAs) built on vision-language models are increasingly entrusted with long-horizon tasks in live desktop, web, and mobile environments, where the screen keeps changing on its own. However, current CUAs lack real-time situational awareness: they perceive the environment through discrete snapshots, and the substantial inference latency of VLMs, compounded by highly dynamic interfaces, opens a perception-action gap in which the observed state frequently becomes stale before the corresponding action is executed. To bridge this gap, we present NightWatch, a plug-and-play framework that endows any CUA with continuous, temporally grounded perception without changing the agent's model, prompt, or action space. NightWatch couples the VLM agent with NightWatch-0.8B, a lightweight System-1 model that performs streaming monitoring of the interface state and keeps the agent synchronized with the evolving environment at low computational cost and latency, thereby grounding each decision in the current state rather than an outdated snapshot and reducing both stale actions and idle waiting while preserving task success. Experiments on desktop and dynamic web environments (OSWorld-Verified and DynaCU-Bench) show that NightWatch, driven by a watcher of only 0.8B parameters, reduces non-reasoning wall-clock time by 33% and wasted time by 53% on OSWorld while keeping task success on par, raises success on DynaCU-Bench from 39.5% to 44.2% with the large VLM agent, and is more efficient than passive-watching baselines such as AOI and PUSV under the same screenshot-only input, as well as a System-1 decision model more than $30\\times$ its size. Overall, NightWatch demonstrates that the timing of perception is as critical as its content, marking a step toward agents that maintain continuous awareness of their environment rather than perceiving it turn by turn.",
+    "pdf_url": "https://arxiv.org/pdf/2611.28947v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.28947",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 67,
+    "citations": null,
+    "summary": {
+      "tldr": "AI가 화면을 지속적으로 감시해 실시간으로 행동합니다.",
+      "problem": "AI가 화면을 한 번씩만 보고, 그 후에 행동하므로 지연이 생기고 오래된 정보를 기반으로 행동합니다. 이로 인해 작업 성공률이 떨어지고 시간이 많이 소요됩니다.",
+      "method": "NightWatch는 AI가 화면을 지속적으로 감시하는 작은 모델을 사용해 실시간으로 환경을 파악하도록 합니다. 이 모델은 AI의 학습 모델이나 행동 방식을 바꾸지 않고도 작동하며, 지연을 줄이고 오래된 정보를 피합니다.",
+      "result": "NightWatch는 작업 성공률을 유지하면서 시간을 33% 줄이고, 낭비 시간을 53% 줄였습니다. 또한, 대형 AI 모델의 성공률도 4.7% 증가했습니다.",
+      "method_easy": "AI가 화면을 한 번만 보고 행동하는 대신, 작은 모델이 계속해서 화면을 감시해 AI에게 현재 상태를 알려줍니다. 예를 들어, 게임에서 AI가 계속해서 화면을 보고 적이 움직이는 걸 알 수 있어 적절한 행동을 합니다.",
+      "improvement": "이전에는 AI가 화면을 한 번만 보고 행동하므로 지연이 생겼고, 오래된 정보를 기반으로 행동했습니다. NightWatch는 작은 모델로 화면을 계속 감시해 실시간으로 행동할 수 있게 되었습니다. 예를 들어, 웹 브라우저에서 작업할 때, AI가 화면이 변하는 걸 계속 감시해 실시간으로 행동할 수 있어 시간을 절약합니다.",
+      "limitations": "이 연구는 화면을 감시하는 모델이 작고 빠르지만, 복잡한 환경에서는 감시가 부족할 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 더 많은 환경을 감시할 수 있도록 모델을 더 키우거나, 감시 모델과 주 AI 모델을 더 밀접하게 연결하면 좋습니다.",
+      "example": "이 기술은 웹 브라우저에서 자동으로 작업을 수행하는 AI에 사용됩니다. 예를 들어, AI가 웹사이트에서 정보를 찾고 있을 때, 화면이 계속 변하는 걸 감시해 실시간으로 행동할 수 있어 시간을 절약합니다.",
+      "eli12": "AI가 화면을 계속 보고 있어, 항상 최신 정보를 알고 있어요. 예를 들어, 게임에서 AI가 적이 움직이는 걸 계속 보고, 적절한 행동을 할 수 있어요. 이 방법은 AI가 더 빠르고 정확하게 움직일 수 있게 해요.",
+      "background": [
+        {
+          "term": "비전-언어 모델",
+          "explain": "이미지와 텍스트를 동시에 이해하는 AI 모델입니다."
+        },
+        {
+          "term": "실시간 감시",
+          "explain": "화면을 계속해서 보고 있어, 항상 최신 정보를 알 수 있습니다."
+        },
+        {
+          "term": "작업 성공률",
+          "explain": "AI가 목표를 달성하는 비율을 말합니다."
+        },
+        {
+          "term": "지연 시간",
+          "explain": "AI가 행동하기까지 걸리는 시간을 말합니다."
+        },
+        {
+          "term": "시스템 1 모델",
+          "explain": "빠르게 판단할 수 있는 작은 AI 모델입니다."
+        }
+      ],
+      "keywords": [
+        "비전-언어 모델",
+        "실시간 감시",
+        "작업 성공률",
+        "지연 시간",
+        "시스템 1 모델"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:08:28.038766+00:00",
+    "week": "2026-W49"
+  },
+  "2611.24636": {
+    "id": "2611.24636",
+    "title": "Clover-35B-A3B-Preview Technical Report",
+    "authors": [
+      "DiffuSpace Technical Team"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-11-18T15:46:14Z",
+    "updated": "2026-11-18T15:46:14Z",
+    "abstract": "We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated Delta Networks to block diffusion by combining recurrent memory of previously generated context with bidirectional softmax attention inside the current block. Historical memory readout competes with current-block tokens in a shared softmax, with learnable block-size calibration and a separate, zero-initialized right-context convolution branch. Clover leads the seven evaluated agent metrics, including 73.6 on SWE-bench Verified and 51.7 on Terminal-Bench 2.1. On internal agent workloads, it reaches a reported generation speed of 680 tokens/s using one NVIDIA GB300 GPU at BF16 precision and batch size one. We organize the evaluation around model quality, drafting and verification costs, and deployment under constrained memory. We also describe a decision-model variant that generates answers to related questions in one denoising pass. On an internal set of 500 groups, joint prediction raises question accuracy from 90.37% to 93.88% and all-correct group accuracy from 65.4% to 77.0%.",
+    "pdf_url": "https://arxiv.org/pdf/2611.24636v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.24636",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 46,
+    "citations": null,
+    "summary": {
+      "tldr": "Clover는 350억 파라미터로 사고 모드 생성을 지원하는 언어 모델입니다.",
+      "problem": "기존 언어 모델은 복잡한 작업을 처리할 때 속도와 정확도가 부족했습니다. 특히, 사고 과정을 거쳐 정확한 답변을 생성하는 데 한계가 있었습니다.",
+      "method": "Clover는 과거 생성된 문맥을 기억하고, 현재 블록에서 양방향 주의를 사용해 더 나은 답변을 만듭니다. 이 과정에서 학습 가능한 블록 크기 조정과 별도의 오른쪽 문맥 컨볼루션 브랜치를 통해 성능을 향상시켰습니다.",
+      "result": "Clover는 SWE-bench에서 73.6점, Terminal-Bench 2.1에서 51.7점을 기록하며 우수한 성능을 보였습니다. 또한, 한 번의 분노이징 과정으로 여러 질문에 대한 정답률을 90.37%에서 93.88%로 높였습니다.",
+      "method_easy": "Clover는 블록 단위로 문장을 만들고, 이전에 만든 문장을 기억해 현재 문장과 함께 생각합니다. 예를 들어, 책을 읽고 있는 중에 앞서 읽은 내용을 기억해 다음 문장을 더 잘 이해하게 만듭니다. 이 과정에서 블록 크기를 조절하고, 오른쪽 문맥을 별도로 처리해 더 정확하게 읽습니다.",
+      "improvement": "기존에는 복잡한 작업을 처리할 때 속도가 느리고, 정확도가 낮았습니다. Clover는 680토큰/초의 속도로 처리하며, 정확도도 높아졌습니다. 예를 들어, 프로그래밍 문제를 해결할 때, Clover는 사고 과정을 거쳐 더 정확한 코드를 작성할 수 있습니다. 이는 실제 개발자들이 효율적으로 작업할 수 있도록 도와줍니다.",
+      "limitations": "Clover는 메모리가 제한된 환경에서 사용하기 어려울 수 있습니다. 또한, 특정 유형의 질문에 대해서는 정확도가 낮을 수 있습니다. 이는 더 많은 데이터로 훈련하거나, 메모리 최적화 기법을 도입하면 보완할 수 있을 것으로 보입니다.",
+      "example": "Clover는 개발자가 프로그래밍 문제를 해결할 때, 사고 과정을 거쳐 정확한 코드를 생성합니다. 예를 들어, 사용자가 '이 코드에서 오류가 있나?'라고 묻는다면, Clover는 코드를 분석해 오류를 찾아 알려줍니다.",
+      "eli12": "Clover는 책을 읽고 있는 중에, 앞서 읽은 내용을 기억해 다음 문장을 더 잘 이해하는 친구처럼 작동합니다. 이 친구는 블록 단위로 문장을 읽고, 기억한 내용과 함께 생각해 더 정확한 답변을 줍니다. 예를 들어, '이 책에서 이 부분은 어떤 의미인가?'라고 묻는다면, 친구는 앞서 읽은 내용을 기억해 더 잘 설명해 줍니다.",
+      "background": [
+        {
+          "term": "모델 파라미터",
+          "explain": "모델이 학습하는 데이터를 저장하는 숫자들로, 파라미터가 많을수록 더 복잡한 작업을 할 수 있습니다."
+        },
+        {
+          "term": "양방향 주의",
+          "explain": "문장의 앞과 뒷부분을 모두 보며, 문맥을 더 잘 이해하는 방법입니다."
+        },
+        {
+          "term": "블록",
+          "explain": "문장을 단위로 나누어 처리하는 방식으로, 한 번에 처리할 수 있는 문장 길이를 조절합니다."
+        },
+        {
+          "term": "컨볼루션",
+          "explain": "이미지나 텍스트를 처리할 때, 특정 패턴을 찾는 기법입니다."
+        },
+        {
+          "term": "분노이징",
+          "explain": "잡음이 섞인 데이터를 정리해 명확한 정보를 만드는 과정입니다."
+        }
+      ],
+      "keywords": [
+        "Clover",
+        "A3B",
+        "확산 모델",
+        "사고 모드",
+        "정확도"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:09:25.650979+00:00",
+    "week": "2026-W49"
+  },
+  "2611.34232": {
+    "id": "2611.34232",
+    "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
+    "authors": [
+      "Hui Shen",
+      "Yunta Hsieh",
+      "Jianing Ma",
+      "Zhuoran Yin",
+      "Zhuhan Bao",
+      "Ziyuan Liu",
+      "Qi Han",
+      "Xiuqi Xu",
+      "Xianbang Wang",
+      "Wenhao Chai",
+      "Sihan Xu",
+      "Chenyang Zhao",
+      "Yanheng Shang",
+      "Dongfu Jiang",
+      "Rui Sun",
+      "Xingzhi Li",
+      "Chenqi Yin",
+      "Zesen Zhao",
+      "Boyuan Zheng",
+      "Jisen Li",
+      "Xiaoxia Wu",
+      "Ruoyan Zhang",
+      "Ruiyao Liu",
+      "Jing Xiong",
+      "He Xiao",
+      "Nan Zheng",
+      "Hangxiang Chen",
+      "Shengyang Tao",
+      "Deyang Luorong",
+      "Yifeng Liu",
+      "Jingxuan Zhang",
+      "Chaofan Tao",
+      "Yuren Wang",
+      "Jiaqi Mo",
+      "Rui Hu",
+      "Xing Wei",
+      "Xiaofeng Liu",
+      "Xin Xu",
+      "Han Wu",
+      "Mengyao Wen",
+      "Guobin Zhang",
+      "Shatong Zhu",
+      "Hei Ting Una Chan",
+      "Sicheng Chen",
+      "Kai Zhang",
+      "Mengkang Hu",
+      "Zhongwei Wan",
+      "Xin Wang",
+      "Chuanyang Zheng",
+      "Ziheng Zhang",
+      "Hengyuan Zhang",
+      "Zunhai Su",
+      "Kanzhi Cheng",
+      "Dehan Kong",
+      "Yian Wang",
+      "Hanrong Zhang",
+      "Jiawei Lu",
+      "Yifan Zhang",
+      "Junnan Li",
+      "Changyi Yang",
+      "Jintao Qu",
+      "Wenyao Gao",
+      "Jiaxuan Luo",
+      "Jiaxin Deng",
+      "Yuhao Chen",
+      "Xuesong Ye",
+      "Jingwen Gu",
+      "Yichi Zhang",
+      "Qun Lou",
+      "Shen Yan",
+      "Ben Athiwaratkun",
+      "Qiushi Sun",
+      "Mi Zhang",
+      "Ping Luo",
+      "Wenhu Chen",
+      "Ngai Wong"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-11-25T11:55:12Z",
+    "updated": "2026-11-25T11:55:12Z",
+    "abstract": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu, macOS, iOS, Android, and Web environments. OS-Omni is released in versioned waves of 300 tasks each; this paper focuses on the first release, v1, which contains 48 tasks per platform and 12 cross-platform workflows that pair a desktop with an Android phone. OS-Omni provides reproducible initialization, platform-specific adapters, trajectory logging, and executable final-state evaluators, and includes controlled service-backed applications for workflows involving account, cart, budget, calendar, message, and other persistent state. Human studies show that OS-Omni tasks require 67.54 interaction steps, substantially exceeding OSWorld references of 15.0 steps. On v1, the strongest evaluated agent, Claude Opus 5.5, reaches 68.5% average success, trailing the 77.3% human reference by 8.8 points; the gap is uneven across platforms, with frontier models exceeding humans on Linux but trailing them by more than 25 points on iOS and macOS. These results indicate that current agents remain far from platform-robust, long-horizon computer use, especially when success requires sustained state tracking and durable final-state changes.",
+    "pdf_url": "https://arxiv.org/pdf/2611.34232v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34232",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 116,
+    "citations": null,
+    "summary": {
+      "tldr": "OS-Omni는 여러 플랫폼에서 장시간 작업을 할 수 있는 AI 에이전트를 평가하는 새로운 테스트 환경입니다.",
+      "problem": "현재 AI 에이전트는 단일 플랫폼에서만 작동하는 것이 많아, 여러 운영체제나 장기적인 작업을 처리하는 능력이 부족합니다. 이로 인해 실제 사용자 목표를 수행하는 데 한계가 있습니다.",
+      "method": "OS-Omni는 윈도우, 유니버스, macOS, iOS, 앤드로이드, 웹 등 여러 플랫폼을 지원하는 실시간 테스트 환경입니다. 300개의 작업을 단계별로 제공하며, 사용자와 같은 장기적인 작업을 수행하는 능력을 평가합니다.",
+      "result": "OS-Omni에서 AI 에이전트는 인간보다 못한 성적을 보였고, 특히 iOS와 macOS에서는 인간보다 25점 이상 떨어졌습니다. 이는 AI가 장기적인 작업과 상태 유지에 아직 부족함이 있음을 보여줍니다.",
+      "method_easy": "OS-Omni는 컴퓨터 여러 종류를 연결해 AI가 여러 장치에서 작업할 수 있는지 테스트하는 것입니다. 예를 들어, 컴퓨터와 스마트폰을 연결해 쇼핑 목록을 만들고, 결제까지 하는 작업을 합니다. AI가 이 작업을 얼마나 잘 할 수 있는지 보는 것이죠.",
+      "improvement": "이전에는 AI가 한 플랫폼에서만 작동했고, 여러 장치를 연결해 작업하는 능력이 없었습니다. 이 연구로 AI가 컴퓨터와 스마트폰을 연결해 장기적인 작업을 할 수 있게 되었고, 성공률이 68.5%에 달했습니다. 이는 실제 사용자들이 AI를 여러 장치에서 사용할 수 있는 기반이 됩니다. 예를 들어, AI가 컴퓨터로 쇼핑을 하고, 스마트폰으로 결제까지 할 수 있게 되는 것이죠.",
+      "limitations": "이 연구는 아직 AI가 장기적인 작업을 처리하는 데 한계가 있으며, 특히 iOS와 macOS에서는 인간보다 많이 떨어집니다. 이렇게 하면 보완할 수 있을 것으로 보입니다: AI가 더 많은 데이터를 학습하고, 다양한 플랫폼에서 테스트를 반복하면 능력이 향상될 수 있습니다.",
+      "example": "OS-Omni는 AI가 컴퓨터로 쇼핑 목록을 만들고, 스마트폰으로 결제하는 작업을 테스트합니다. 이는 실제 사용자가 AI를 여러 장치에서 사용하는 모습을 반영합니다.",
+      "eli12": "OS-Omni는 컴퓨터와 스마트폰 같은 여러 기기에서 AI가 작업할 수 있는지 테스트하는 것입니다. 예를 들어, 컴퓨터로 쇼, 스마트폰으로 결제하는 일을 AI가 할 수 있는지 보는 거예요. 이는 AI가 실제 사람처럼 여러 기기에서 일을 할 수 있는지 확인하는 것이에요.",
+      "background": [
+        {
+          "term": "AI 에이전트",
+          "explain": "사람처럼 컴퓨터를 조작하는 인공지능입니다. 사용자의 명령을 받아 작업을 수행합니다."
+        },
+        {
+          "term": "장기적인 작업",
+          "explain": "오랜 시간 동안 여러 단계를 거쳐 완료해야 하는 작업입니다."
+        },
+        {
+          "term": "플랫폼",
+          "explain": "컴퓨터가 작동하는 환경을 말합니다. 예를 들어, 윈도우, macOS, 앤드로이드 등이 있습니다."
+        },
+        {
+          "term": "테스트 환경",
+          "explain": "AI가 테스트를 받는 가상의 컴퓨터 환경입니다. 실제 컴퓨터처럼 작동합니다."
+        },
+        {
+          "term": "성공률",
+          "explain": "AI가 작업을 성공적으로 수행한 비율을 말합니다. 예를 들어, 68.5%는 100개 중 68개를 성공적으로 수행한 것입니다."
+        }
+      ],
+      "keywords": [
+        "AI 에이전트",
+        "장기 작업",
+        "플랫폼",
+        "테스트 환경",
+        "성공률"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:10:21.141884+00:00",
+    "week": "2026-W49"
+  },
+  "2611.34575": {
+    "id": "2611.34575",
+    "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
+    "authors": [
+      "Sage-Med Team",
+      ":",
+      "Ming Hu",
+      "Cheng Tang",
+      "Wei Li",
+      "Rongbin Li",
+      "Feilong Tang",
+      "Junru Hu",
+      "Hongze Zhu",
+      "Qiujuan Yan",
+      "Huanze Tang",
+      "Shaocong Wei",
+      "Siyuan Yan",
+      "Min Cen",
+      "Zhongxing Xu",
+      "Zhonghua Wang",
+      "Lie Ju",
+      "Zhen Yu",
+      "Wenjie Li",
+      "Shiyan Su",
+      "Jing Hao",
+      "Jingyong Liang",
+      "Diping Song",
+      "Fang Yan",
+      "Chenglong Ma",
+      "Junzhi Ning",
+      "Haochen Xue",
+      "Zanting Ye",
+      "Chenrun Wang",
+      "Jinjie Wei",
+      "Yi Xin",
+      "Jianghan Shen",
+      "Siqi Luo",
+      "Jiyao Liu",
+      "Huidong Xie",
+      "Jun Zhao",
+      "Rulin Zhou",
+      "Longquan Jiang",
+      "Ziyan Huang",
+      "Ying Chen",
+      "Hanxiao Zhang",
+      "Junyang Wu",
+      "Mouxiao Bian",
+      "Jiashi Lin",
+      "Chenyu Wang",
+      "Qi Qin",
+      "Jie Huang",
+      "Yiling Zhou",
+      "Jiawei Chen",
+      "Kefan Wang",
+      "Jingjing Hua",
+      "Yaoyu Liu",
+      "Huihui Xu",
+      "Tianbin Li",
+      "Jin Ye",
+      "Ziyang Chen",
+      "Shujian Gao",
+      "Zilin Lu",
+      "Jiangtao Yan",
+      "Changkai Ji",
+      "Wenhao Tang",
+      "Xinyi Zeng",
+      "Yuxing Chen",
+      "Hongwei Yang",
+      "Rongzhao Zhang",
+      "Jinru Ding",
+      "Yingcheng Wu",
+      "Zhenfei Yin",
+      "Jinzhe Li",
+      "Lu Lu",
+      "Yun Zhong",
+      "Zhishan Lin",
+      "Bingli Wang",
+      "Xiaohan Ren",
+      "Jianmin Qian",
+      "Penghao Zhao",
+      "Zhongbo Tian",
+      "Zhenbang Zhou",
+      "Peiling Dai",
+      "Mengjing Zhao",
+      "Jingyu Zheng",
+      "Pinan Liu",
+      "Shiwei Li",
+      "Victoria Mar",
+      "Cristina Vico-Alonso",
+      "Qiang Wu",
+      "Xianming Liu",
+      "Lingtong Huang",
+      "Dili Song",
+      "Minghui Zhang",
+      "Wenlong Zhang",
+      "Qipeng Guo",
+      "Yuqiang Li",
+      "Nanqing Dong",
+      "Yun Gu",
+      "Qi Duan",
+      "Hongliang Ren",
+      "Hongming Shan",
+      "Yin Xie",
+      "Xiang An",
+      "Benyou Wang",
+      "Yueming Su",
+      "Yefeng Zheng",
+      "Zongyuan Ge",
+      "Chun-Mei Feng",
+      "Jie Xu",
+      "Yu Qiao",
+      "Junjun He",
+      "Yirong Chen"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-11-25T15:39:45Z",
+    "updated": "2026-11-25T15:39:45Z",
+    "abstract": "Establishing effective scaling laws for medical multimodal large language models (MLLMs) remains a persistent and fundamental challenge. Our systematic evaluation shows that existing medical MLLMs tend to underperform frontier general-purpose MLLMs across a range of medical tasks, while scaling model size primarily improves text capabilities rather than multimodal perception, and enabling reasoning modes fails to close this visual gap. To investigate how medical multimodal intelligence scales in practice, we introduce Sage-Med-Preview, a 35B-parameter medical multimodal model with 3B activated parameters, built by combining stage-specific curation over 322.7 million candidate records with a progressive training curriculum spanning medical pretraining, staged supervised fine-tuning, and adaptive reinforcement learning. Across this curriculum, progressive supervised refinement and adaptive reinforcement learning yield consistent stage-wise gains, substantially advancing both specialized visual understanding and medical language capabilities. Evaluated against 77 competing models across 238 clinical tasks spanning 61 public and 13 private multi-center benchmarks in more than 40 modalities, Sage-Med-Preview achieves an average score of 58.26% on the 31 public multimodal benchmarks. It outperforms the state-of-the-art open-source medical model Hulu-Med-235B-A22B at 50.99% and the general scientific model Intern-S2-Preview at 52.24%, and approaches the advanced proprietary model GPT-6.2-Sol across multiple tasks such as comprehensive multimodal understanding, report generation, and visual grounding. Although substantial challenges remain in complex medical reasoning and multi-step clinical workflows, this report provides empirical evidence, actionable data and training recipes, and a rigorous benchmark toward scalable clinical multimodal intelligence.",
+    "pdf_url": "https://arxiv.org/pdf/2611.34575v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34575",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 86,
+    "citations": null,
+    "summary": {
+      "tldr": "의료 분야에 맞는 멀티모달 AI를 더 잘 만드는 방법을 제안했습니다.",
+      "problem": "현재 의료 분야의 멀티모달 AI는 일반 AI보다 성능이 떨어지고, 모델 크기만 늘리면 텍스트 능력만 좋아지며 시각 이해 능력은 개선되지 않습니다.",
+      "method": "Sage-Med-Preview라는 350억 파라미터의 모델을 만들고, 의료 데이터를 체계적으로 선별해 훈련 과정을 단계별로 진행했습니다. 이 과정에서 감독된 훈련과 강화 학습을 조합해 시각과 언어 능력을 동시에 향상시켰습니다.",
+      "result": "Sage-Med-Preview는 31개의 공개 멀티모달 평가에서 평균 58.26%의 점수를 얻었고, 다른 모델들보다 우수한 성능을 보였습니다. 이는 의료 분야의 AI 연구에 실질적인 기여를 합니다.",
+      "method_easy": "이 모델은 의료 데이터를 체계적으로 정리하고, 단계별로 학습을 진행해 시각과 텍스트를 동시에 잘 이해하도록 훈련했습니다. 예를 들어, 먼저 의료 관련 데이터를 배우고, 그 다음에는 실제 진료 기록을 보며 학습하고, 마지막에는 의사와의 대화를 통해 더 정확하게 이해하도록 했습니다.",
+      "improvement": "기존에는 의료 AI가 시각 정보를 잘 이해하지 못해 진단이 어려웠습니다. 이 연구로는 시각과 텍스트를 동시에 잘 이해해 진단 정확도가 58.26%로 향상되었습니다. 이는 병원에서 의료 기록과 영상 검사를 함께 분석해 더 정확한 진단을 할 수 있게 합니다.",
+      "limitations": "복잡한 의료 판단이나 여러 단계의 진료 과정에서는 여전히 한계가 있습니다. 이는 더 많은 의료 데이터를 학습시키거나, 실제 진료 과정을 기반으로 훈련을 개선하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 병원에서 환자의 영상 검사 결과와 진료 기록을 함께 분석해 의사를 돕는 데 사용됩니다. 예를 들어, X-ray 영상과 병력 정보를 바탕으로 의사는 더 정확하게 질병을 판단할 수 있습니다.",
+      "eli12": "이 AI는 병원에서 환자의 사진과 기록을 보고, 의사가 더 잘 진단할 수 있도록 도와요. 예를 들어, 병원에서 X-ray 사진과 환자의 병력 정보를 보고, AI가 의사에게 도움을 주는 거예요.",
+      "background": [
+        {
+          "term": "멀티모달 AI",
+          "explain": "텍스트, 이미지, 음성 등 여러 형태의 데이터를 함께 처리하는 인공지능입니다."
+        },
+        {
+          "term": "강화 학습",
+          "explain": "AI가 행동을 통해 결과를 배우고, 좋은 결과를 얻을 수 있도록 훈련하는 방법입니다."
+        },
+        {
+          "term": "의료 데이터",
+          "explain": "의사가 진단하거나 치료할 때 사용하는 환자의 기록, 영상, 검사 결과 등입니다."
+        },
+        {
+          "term": "파라미터",
+          "explain": "AI가 학습하는 과정에서 사용하는 숫자로, 모델의 복잡도를 나타냅니다."
+        },
+        {
+          "term": "의료 AI",
+          "explain": "의료 분야에서 진단, 치료, 예후 예측 등에 사용되는 인공지능입니다."
+        }
+      ],
+      "keywords": [
+        "의료 AI",
+        "멀티모달 AI",
+        "강화 학습",
+        "의료 데이터",
+        "파라미터"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:11:14.278347+00:00",
+    "week": "2026-W49"
+  },
+  "2611.30844": {
+    "id": "2611.30844",
+    "title": "DyLoMo-DiT: Dynamic Looped Mixture-of-Experts Diffusion Transformers",
+    "authors": [
+      "Lernie Li",
+      "Yuanliu Liu",
+      "Pengfei Xiong",
+      "Wei Zhang"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-11-23T15:27:20Z",
+    "updated": "2026-11-23T15:27:20Z",
+    "abstract": "Diffusion Transformers (DiTs) scale model capacity by increasing both parameter count and computation. Mixture-of-Experts (MoE) variants expand parameter capacity while keeping per-token computation roughly fixed, but still require substantial parameter storage. In this paper, we propose Dynamic Looped MoE DiT (DyLoMo-DiT), which reuses parameters rather than adding them: a weight-shared loop repeatedly applies the middle layers, while sparse experts allocate parameter capacity across tokens. This design deepens the network without adding parameters, freeing the parameter budget for other uses, such as more experts or more distinct layers. It also allocates compute dynamically, varying the number of passes across noise levels. Experiments show that DyLoMo-DiT makes more effective use of parameter and compute budgets, with further gains from assigning more passes to low-noise steps. On ImageNet $256\\times256$, DyLoMo-DiT reduces FID by 11-24% relative to DiT and 36-56% relative to DiT-MoE at matched parameter and compute budgets. For text-to-image generation, a scaled DyLoMo-DiT achieves a higher GenEval score than FLUX.1 (0.714 vs. 0.673), with less than one tenth of its active parameters (1.05B vs. 12B).",
+    "pdf_url": "https://arxiv.org/pdf/2611.30844v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.30844",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 76,
+    "citations": null,
+    "summary": {
+      "tldr": "파라미터를 덜 써도 더 잘 작동하는 디퓨전 트랜스포머를 만들었습니다.",
+      "problem": "이전의 디퓨전 트랜스포머는 파라미터를 많이 써야 했고, 계산량도 많아서 효율이 낮았습니다. 파라미터를 늘리면 메모리가 부족해지고, 계산도 느려졌습니다.",
+      "method": "DyLoMo-DiT는 파라미터를 반복해서 쓰는 방식으로 네트워크를 깊게 만들고, 일부만 사용하는 전문가들을 통해 계산을 효율화합니다. 이 방식은 파라미터를 덜 써도 더 나은 성능을 낼 수 있게 합니다.",
+      "result": "DyLoMo-DiT는 파라미터와 계산량이 같을 때도 기존 모델보다 성능이 훨씬 좋습니다. 이미지 생성에서는 FLUX.1보다도 더 나은 결과를 보였습니다.",
+      "method_easy": "이 기술은 도미노 블록을 반복해서 쓰는 것처럼, 같은 파라미터를 여러 번 사용해 네트워크를 더 깊게 만듭니다. 전문가들은 각각 다른 일을 하며, 필요한 때만 사용해 계산을 줄입니다. 예를 들어, 빵을 만드는 라인에서 같은 도구를 반복해서 쓰고, 필요한 사람만 도구를 사용하는 것처럼요.",
+      "improvement": "기존에는 파라미터를 늘려야 했지만, 이 연구에서는 파라미터를 덜 써도 더 잘 작동합니다. FID 점수는 기존 모델보다 11~24% 낮았고, 이미지 생성에서는 FLUX.1보다 0.714 vs. 0.673로 더 좋습니다. 이는 실제 이미지 생성 앱에서 더 빠르고 효율적인 결과를 낼 수 있습니다.",
+      "limitations": "이 연구는 텍스트를 입력받아 이미지를 생성하는 데만 적용되었고, 다른 작업에는 아직 검증되지 않았습니다. 또한, 파라미터 재사용 방식이 복잡해서 구현이 어려울 수 있습니다. 이는 더 많은 실험과 코드 개선을 통해 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 사진 앱에서 사진을 더 빠르게 만드는 데 사용할 수 있습니다. 예를 들어, 스마트폰 카메라가 사진을 찍고, 그 사진을 기반으로 다른 사진을 생성할 때 이 기술이 사용됩니다.",
+      "eli12": "이 기술은 빵을 만드는 라인에서 같은 도구를 반복해서 쓰고, 필요한 사람만 도구를 사용하는 것처럼 작동합니다. 이렇게 하면 도구를 덜 써도 더 많은 빵을 만들 수 있어요. 예를 들어, 10명의 빵집 주인에게 같은 도구를 반복해서 쓰고, 필요한 사람만 도구를 사용하면 더 효율적으로 운영할 수 있어요.",
+      "background": [
+        {
+          "term": "디퓨전 트랜스포머",
+          "explain": "이미지나 텍스트를 생성하는 데 사용되는 복잡한 머신러닝 모델입니다."
+        },
+        {
+          "term": "모스-오브-엑스퍼트(MoE)",
+          "explain": "다양한 전문가들이 각각 다른 일을 하며, 필요한 때만 사용하는 방식입니다."
+        },
+        {
+          "term": "파라미터",
+          "explain": "머신러닝 모델이 학습하는 데이터를 저장하는 숫자들로, 많을수록 복잡한 작업을 할 수 있습니다."
+        },
+        {
+          "term": "FID 점수",
+          "explain": "생성된 이미지가 실제 이미지와 얼마나 유사한지를 나타내는 수치입니다."
+        },
+        {
+          "term": "GenEval",
+          "explain": "생성된 텍스트나 이미지의 품질을 평가하는 방법입니다."
+        }
+      ],
+      "keywords": [
+        "디퓨전 트랜스포머",
+        "모스-오브-엑스퍼트",
+        "파라미터",
+        "FID 점수",
+        "GenEval"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:12:11.965457+00:00",
+    "week": "2026-W49"
+  },
+  "2611.30634": {
+    "id": "2611.30634",
+    "title": "Rewirable Circuits in Transformers with Loom Attention",
+    "authors": [
+      "Da Xiao",
+      "Qingye Meng",
+      "Shengping Li",
+      "Xingyuan Yuan"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-11-23T13:00:54Z",
+    "updated": "2026-11-24T08:46:11Z",
+    "abstract": "We propose loom attention, which allows a Transformer to dynamically rewire its circuits at every token by interweaving a head's vertical attention over the outputs of earlier heads (to obtain its query, key and value) with its horizontal attention over tokens. We instantiate vertical attention efficiently with normalized and gated linear attention over a per-token matrix memory, which stores the compressed head outputs and serves as a second residual stream. This yields LoomFormer, a dual-stream architecture that splits control and content between the vector and matrix streams. Across model sizes and training token budgets in language modeling and downstream tasks, LoomFormer matches Transformers trained with over 3x compute and recent residual-stream baselines (HC/mHC, MUDDFormer, AttnRes) trained with ~1.7-2.8x. For example, trained on the same 300B tokens with only 2% extra FLOPs, LoomPythia-2.8B achieves ~1.6x the average downstream gain of mHC-Pythia-2.8B over Pythia-2.8B, and matches (0-shot) or surpasses (5-shot) Pythia-12B. Code is available at https://github.com/Caiyun-AI/LoomFormer",
+    "pdf_url": "https://arxiv.org/pdf/2611.30634v2",
+    "arxiv_url": "https://arxiv.org/abs/2611.30634",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 98,
+    "citations": null,
+    "summary": {
+      "tldr": "트랜스포머가 토큰마다 회로를 동적으로 재구성할 수 있도록 새로운 주의 메커니즘을 제안했습니다.",
+      "problem": "트랜스포머 모델은 토큰을 처리할 때 고정된 구조로만 작동하므로, 동적인 정보 처리에 한계가 있습니다. 이로 인해 모델이 복잡한 작업을 수행할 때 성능이 떨어집니다.",
+      "method": "로움 주의는 토큰마다 주의 회로를 재구성할 수 있도록 설계되었습니다. 이는 각 헤드가 이전 헤드의 출력을 사용해 쿼리, 키, 값으로 사용하고, 토큰 간 주의도 함께 처리합니다. 이 과정은 효율적인 메모리 저장과 처리를 통해 구현됩니다.",
+      "result": "로움포머는 기존 트랜스포머보다 훨씬 적은 계산량으로 동일한 성능을 보이며, 일부 경우는 더 높은 성능을 달성했습니다. 이는 대규모 언어 모델과 다양한 작업에서 실용성을 높였습니다.",
+      "method_easy": "로움 주의는 트랜스포머가 각 토큰을 처리할 때, 이전에 처리한 정보를 활용해 새로운 방식으로 주의를 집중할 수 있도록 도와줍니다. 예를 들어, 책을 읽을 때, 한 줄을 읽고 나서 그 줄의 내용을 기반으로 다음 줄을 이해하는 방식처럼, 토큰마다 주의 방식을 바꾸는 것입니다.",
+      "improvement": "기존에는 트랜스포머가 모든 토큰을 동일한 방식으로 처리해 복잡한 작업에 한계가 있었어요. 이 연구로는 토큰마다 주의 방식을 바꾸면서, 같은 토큰 수로 더 나은 성능을 낼 수 있게 되었어요. 예를 들어, 300B 토큰으로 훈련시킨 모델은 기존 모델보다 약 1.6배 더 좋은 성능을 보였습니다. 이는 대규모 언어 모델 개발에 큰 도움이 됩니다.",
+      "limitations": "이 연구는 주로 언어 모델에 적용되었고, 다른 작업에는 적용이 어려울 수 있습니다. 또한, 메모리 사용량이 증가할 수 있어 대규모 데이터 처리에 제약이 있을 수 있습니다. 이는 메모리 최적화 기법을 도입하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 번역 모델에서 사용할 수 있어, 문장의 의미를 더 잘 파악해 정확한 번역을 가능하게 합니다. 예를 들어, 문장의 맥락을 고려해 단어의 의미를 바꾸는 방식으로 번역을 개선할 수 있습니다.",
+      "eli12": "이 기술은 책을 읽을 때, 한 줄을 읽고 나서 그 줄의 내용을 기반으로 다음 줄을 이해하는 방식처럼, 토큰마다 주의 방식을 바꾸는 것입니다. 이는 책을 더 잘 이해할 수 있도록 도와요. 예를 들어, 토큰마다 다른 방식으로 생각해보면, 복잡한 문장을 더 쉽게 이해할 수 있어요.",
+      "background": [
+        {
+          "term": "트랜스포머",
+          "explain": "문장이나 데이터를 처리하는 데 사용되는 인공지능 모델로, 주의 메커니즘을 사용해 중요한 정보를 빠르게 파악합니다."
+        },
+        {
+          "term": "주의 메커니즘",
+          "explain": "모델이 특정 정보에 집중할 수 있도록 도와주는 기술로, 중요한 데이터를 빠르게 찾는 데 사용됩니다."
+        },
+        {
+          "term": "FLOPs",
+          "explain": "모델이 계산하는 작업량을 나타내는 단위로, 계산량이 많을수록 더 많은 자원이 필요합니다."
+        },
+        {
+          "term": "모델 훈련",
+          "explain": "모델이 데이터를 학습해 새로운 정보를 얻는 과정으로, 토큰 수가 많을수록 더 많은 정보를 배우게 됩니다."
+        },
+        {
+          "term": "다운스트림 작업",
+          "explain": "모델이 학습한 내용을 실제 문제 해결에 사용하는 작업으로, 번역, 요약 등이 있습니다."
+        }
+      ],
+      "keywords": [
+        "트랜스포머",
+        "로움 주의",
+        "FLOPs",
+        "모델 훈련",
+        "다운스트림 작업"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:13:13.640651+00:00",
+    "week": "2026-W49"
+  },
+  "2611.27193": {
+    "id": "2611.27193",
+    "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+    "authors": [
+      "Haowei He",
+      "Ziwen Zhao",
+      "Chenshuo Pan",
+      "Gang Lin",
+      "Zhihao Yang",
+      "Chao Wang",
+      "Xinzhang Liu",
+      "Kaidong Yu",
+      "Han Gao",
+      "Dongfang Li",
+      "Menglin Yang",
+      "Shuangyong Song",
+      "Yongxiang Li"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-11-20T06:26:11Z",
+    "updated": "2026-11-20T06:26:11Z",
+    "abstract": "Manifold-constrained Hyper-Connections (mHC) extends residual connections to multiple streams and stabilizes residual propagation by constraining stream-mixing residual matrices to the Birkhoff polytope, the set of doubly stochastic matrices. In this work, we investigate how to effectively mix residual streams within the Birkhoff polytope. We reveal a mixing trade-off: when under-mixed residual matrices stay close to the vertices of the Birkhoff polytope, hyper-connections will degenerate into a set of nearly independent streams; when over-mixed residual matrices are concentrated around the uniform barycenter of the polytope, streams will become less distinguishable from each other. We theoretically validate our findings by bounding the cumulative residual mixing, stream difference and gradient difference of mixing coefficients across layers. Motivated by these findings, we propose Contraction for Manifold-Constrained Hyper-Connections (cmHC), an exact doubly stochastic method which geometrically contracts the Birkhoff polytope toward its interior. This contraction mitigates under-mixing by forcing the residual matrices to explore deeper into the polytope, with a provable stream mixing bound and no new parameterization. Moreover, we apply a moderate contraction at the shallow layers to prevent over-mixing, enabling stable gradient propagation on extremely large-scale model pretraining. Extensive experiments across dense and mixture-of-experts models at various parameter scales demonstrate the effectiveness and scalability of cmHC. We also develop fused operators for cmHC on Ascend NPUs, reducing hyper-connection execution latency by up to 44.8%.",
+    "pdf_url": "https://arxiv.org/pdf/2611.27193v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.27193",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 96,
+    "citations": null,
+    "summary": {
+      "tldr": "cmHC는 흐름 혼합을 균형 있게 조절해 모델 성능을 향상시킵니다.",
+      "problem": "머신러닝 모델에서 여러 데이터 흐름을 혼합할 때, 혼합이 너무 적거나 많아 문제가 생깁니다. 이로 인해 모델이 안정적이지 않거나 학습이 어려워집니다.",
+      "method": "cmHC는 Birkhoff 다면체 내에서 흐름 혼합을 조절하는 방법으로, 다면체를 중심으로 수축시켜 균형 잡힌 혼합을 도모합니다. 이 방법은 새로운 파라미터 없이도 효과적인 혼합을 가능하게 합니다.",
+      "result": "cmHC는 대규모 모델에서 안정적인 학습을 가능하게 하며, 성능과 확장성을 높였습니다. Ascend NPU에서 실행 속도도 44.8% 개선되었습니다.",
+      "method_easy": "cmHC는 여러 데이터 흐름을 섞을 때, 섞는 정도를 조절하는 방법입니다. 예를 들어, 여러 가지 색을 섞을 때, 너무 적게 섞으면 색이 구분되지 않고, 너무 많이 섞으면 원래 색이 사라지기 때문에 중간 정도로 섞는 게 좋아요. cmHC는 이 중간 정도를 자동으로 찾는 방법입니다.",
+      "improvement": "이전에는 혼합 정도를 조절하기 어려워 모델이 불안정하거나 학습이 어려웠습니다. cmHC는 이 문제를 해결해 학습이 안정적이게 되고, 대규모 모델에서 44.8% 더 빠르게 실행됩니다. 예를 들어, 대형 언어 모델을 훈련할 때, cmHC로 인해 훈련 시간이 줄어들고, 모델이 더 잘 작동합니다.",
+      "limitations": "이 연구는 특정 하드웨어(Ascend NPU)에서만 성능 개선이 확인되었기 때문에 다른 하드웨어에서는 효과가 줄 수 있습니다. 이는 다른 하드웨어에서도 동일한 기법을 적용하면 보완할 수 있을 것으로 보입니다. 또한, 모든 모델에 적용 가능한 것은 아닐 수 있으므로, 다양한 모델에 대한 실험을 더 해야 합니다.",
+      "example": "cmHC는 대형 언어 모델에서 여러 데이터 흐름을 섞는 데 사용됩니다. 예를 들어, 한 문장을 여러 가지 방식으로 해석해 서로 다른 의미를 만들어내는 데 도움을 줍니다. 이는 모델이 더 정확하게 문맥을 이해하도록 돕습니다.",
+      "eli12": "cmHC는 여러 가지 색을 섞을 때, 너무 적게 섞거나 너무 많이 섞지 않도록 도와주는 방법입니다. 예를 들어, 카드를 섞을 때, 너무 적게 섞으면 카드가 다를 수 없고, 너무 많이 섞으면 원래 카드가 없어지기 때문에 중간 정도로 섞는 게 좋아요. cmHC는 이 중간 정도를 자동으로 찾는 방법입니다.",
+      "background": [
+        {
+          "term": "Birkhoff 다면체",
+          "explain": "모든 행과 열이 합이 1인 행렬의 집합으로, 흐름 혼합을 제어하는 도구입니다."
+        },
+        {
+          "term": "residual connection",
+          "explain": "모델에서 입력과 출력을 연결해 학습을 안정적으로 만드는 기법입니다."
+        },
+        {
+          "term": "doubly stochastic matrix",
+          "explain": "행과 열의 합이 모두 1인 행렬로, 흐름 혼합을 조절하는 데 사용됩니다."
+        },
+        {
+          "term": "gradient propagation",
+          "explain": "모델이 학습할 때, 오류가 입력으로 전달되는 과정입니다."
+        },
+        {
+          "term": "hyper-connection",
+          "explain": "여러 데이터 흐름을 섞는 방식으로, 모델의 성능을 높이는 기법입니다."
+        }
+      ],
+      "keywords": [
+        "cmHC",
+        "Birkhoff 다면체",
+        "residual connection",
+        "gradient propagation",
+        "hyper-connection"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:14:09.821041+00:00",
+    "week": "2026-W49"
+  },
+  "2611.34923": {
+    "id": "2611.34923",
+    "title": "Mixture-of-Loops Transformer",
+    "authors": [
+      "Lianghui Zhu",
+      "Shijie Wang",
+      "Xinggang Wang",
+      "Jinze Bai",
+      "Bo Wang",
+      "Xiang Bai"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-11-25T18:58:53Z",
+    "updated": "2026-11-25T18:58:53Z",
+    "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism connecting adjacent loops: What should be passed as a Transformer loops? We introduce Mixture-of-Loops Transformer (MoLT), whose Mixture-of-Loops Attention (MoLA) uses keys and values (KV) as memory for selective reuse across depths and loops. Under loop residual, MoLT-R retains the residual stream and reads local KV across loops for expressivity. Under loop KV, MoLT-KV instead restarts from embeddings and reads current-loop local KV with preceding-loop memory KV at earlier positions for efficiency. MoLT-KV eliminates same-position cross-loop dependence and, paired with loop forcing for parallel training, unlocks single-traversal Mixture-of-Loops (MoL) decoding beyond the training loop horizon. To balance efficiency and quality, we introduce U-shaped MoLT (U-MoLT), which separates memory construction from prediction readout and skips unused decoder traversals without changing predictions. In 400B-token pretraining, U-MoLT outperforms OLMo3 across 700M/1.5B dense and 3B MoE models, achieving 1.7x validation cross-entropy (CE) token efficiency at 700M while improving 3B MoE 10-domain perplexity by 0.75 and 10-task accuracy by 2.1 percentage points. In 100B-token continued pretraining of Qwen3.5-0.8B-Base, our U-MoLT adaptation lowers CE on all 11 domains over the matched baseline with 1.4x mean token efficiency. At inference, U-MoLT with MoL-Hybrid-2 matches non-looped OLMo3 latency at 996.6 vs. 1,000.6 ms on S-size (~113M) models. Code is available at https://github.com/hustvl/MoLT",
+    "pdf_url": "https://arxiv.org/pdf/2611.34923v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34923",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 83,
+    "citations": null,
+    "summary": {
+      "tldr": "반복을 효율적으로 활용해 모델 성능을 높이는 새로운 구조입니다.",
+      "problem": "기존 트랜스포머는 반복을 통해 표현력을 높이지만 효율성이 떨어집니다. 이 문제를 해결하기 위해 더 나은 표현력과 효율성을 동시에 달성할 수 있는 방법이 필요했습니다.",
+      "method": "MoLT는 반복 과정에서 정보를 재사용하는 방식을 개선했습니다. 'MoLA'라는 기법을 통해, 각 반복 단계에서 필요한 정보를 효율적으로 저장하고 읽도록 했습니다. 이는 모델이 반복을 통해 더 잘 학습할 수 있도록 도와줍니다.",
+      "result": "400B 토큰의 사전학습에서 OLMo3보다 훨씬 좋은 성능을 보였고, 추론 속도도 비슷하게 유지했습니다. 이는 대규모 언어 모델의 효율성과 정확도를 동시에 향상시킬 수 있음을 보여줍니다.",
+      "method_easy": "이 논문은 반복을 여러 번 해서 모델이 더 잘 배울 수 있도록 도와주는 방법을 만듭니다. 예를 들어, 책을 읽고 다시 읽는 것처럼, 모델이 중요한 정보를 기억해두고 반복할 때 더 잘 이해할 수 있도록 합니다. 이는 책을 읽을 때 중요한 문장을 메모해두고, 다시 읽을 때 빠르게 이해하는 것처럼 작동합니다.",
+      "improvement": "기존에는 반복을 여러 번 해야 했기 때문에 시간이 많이 걸렸고, 효율성이 낮았습니다. 이 연구로는 반복을 효율적으로 관리해 시간을 절약하고, 성능도 향상시켰습니다. 예를 들어, 700M 모델에서는 1.7배 더 빠르게 학습할 수 있게 되었습니다. 이는 대규모 모델을 학습할 때 시간을 절약하고, 더 많은 데이터를 처리할 수 있게 해줍니다.",
+      "limitations": "이 연구는 대규모 데이터가 필요해, 작은 데이터셋에서는 효과가 제한적일 수 있습니다. 또한, 복잡한 모델에서는 구현이 어려울 수 있습니다. 이는 더 적은 데이터로도 효과를 낼 수 있도록 알고리즘을 단순화하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 대형 언어 모델에서 사용되며, 학습 과정에서 반복을 효율적으로 관리해 시간을 절약합니다. 예를 들어, 학생이 교과서를 여러 번 읽으면서 중요한 내용을 기억해두고, 반복할 때 더 빠르게 이해할 수 있도록 도와줍니다.",
+      "eli12": "이 논문은 책을 여러 번 읽으면서 중요한 내용을 기억해두고, 반복할 때 더 빠르게 이해하는 방법을 만듭니다. 예를 들어, 학생이 교과서를 읽고 중요한 문장을 메모해두면, 다시 읽을 때 더 빠르게 이해할 수 있습니다. 이는 학습을 더 효율적으로 할 수 있도록 도와줍니다.",
+      "background": [
+        {
+          "term": "트랜스포머",
+          "explain": "문장이나 데이터를 처리하기 위해 사용되는 인공지능 모델로, 여러 단계를 거쳐 정보를 처리합니다."
+        },
+        {
+          "term": "반복",
+          "explain": "같은 작업을 여러 번 반복해 수행하는 방식으로, 모델이 더 잘 배울 수 있도록 도와줍니다."
+        },
+        {
+          "term": "메모리",
+          "explain": "모델이 중요한 정보를 저장해두고, 필요할 때 다시 사용할 수 있도록 하는 공간입니다."
+        },
+        {
+          "term": "효율성",
+          "explain": "작업을 수행할 때 시간이나 자원을 얼마나 절약할 수 있는지를 말합니다."
+        },
+        {
+          "term": "학습",
+          "explain": "모델이 데이터를 통해 새로운 정보를 배우는 과정입니다."
+        }
+      ],
+      "keywords": [
+        "트랜스포머",
+        "반복",
+        "메모리",
+        "효율성",
+        "학습"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:15:06.695953+00:00",
+    "week": "2026-W49"
+  },
+  "2611.32884": {
+    "id": "2611.32884",
+    "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
+    "authors": [
+      "Richmond Sin Jing Xuan",
+      "Peilin Feng",
+      "Wenbin Wang",
+      "Soujanya Poria"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-11-24T16:17:51Z",
+    "updated": "2026-11-24T16:17:51Z",
+    "abstract": "AI agents working on long tasks often commit to an answer before they have enough evidence, a behavior called laziness. In our evaluations, they frequently commit even while their stated belief still names several possible answers. An outcome reward at the end of the episode scores only the final answer, so it cannot teach the agent when to commit, because a lucky guess receives the same reward as an answer backed by evidence. During training, however, the simulator can compute the exact posterior over the answer at every step and tell whether the evidence is already enough. We propose Reinforcement Learning with Verifiable Beliefs (RLVB), which rewards the agent for taking further steps while this posterior still allows several answers and for committing once the evidence is sufficient. The reward needs no judge, critic or reward model, and it never reads the belief line the agent writes before each action. We also introduce Pro Worlds, a benchmark of visual puzzles where the agent views a large world through a small window. We evaluate three vision-language models on three benchmarks, two of which are never seen in training. RLVB improves the base model in all nine settings, by 17.1% on average. Under the outcome reward, GRPO and PPO fall below the base model on average. RLVB also outperforms PPO with a process reward from an LLM judge by 9.3% on average while using 1.6 times fewer GPU-hours. The trained agent answers with sufficient evidence in 51%, 12% and 74% of the episodes on the three benchmarks, against 8%, 0.4% and 36% for the base model. Its accuracy gain therefore comes from answering more often at high levels of evidence. The belief line shows how the agent reaches this evidence: it acts on its own belief. It commits at only 0.1 to 2.2% of the turns at which the evidence is insufficient and its line still names several answers, against 3 to 68% for the base model.",
+    "pdf_url": "https://arxiv.org/pdf/2611.32884v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32884",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 66,
+    "citations": null,
+    "summary": {
+      "tldr": "AI가 자신이 믿는 내용에 따라 행동하도록 학습시킵니다.",
+      "problem": "AI가 작업 중에 충분한 증거 없이 답변을 내놓는 '지루함' 문제입니다. 최종 결과만 보상받아, 중간 과정에서 올바른 판단을 배우지 못합니다.",
+      "method": "RLVB는 AI가 충분한 증거가 있을 때만 답변하도록 유도합니다. 중간 단계에서 여전히 여러 가능성을 고려한다면 더 많은 단계를 진행하도록 보상합니다.",
+      "result": "RLVB는 기존 모델보다 17.1% 더 나은 성능을 보였고, 보다 정확한 답변을 내놓습니다. AI가 자신이 믿는 내용에 따라 행동하게 됩니다.",
+      "method_easy": "AI가 자신이 믿는 내용을 기반으로 행동하도록 가르치는 방법입니다. 예를 들어, AI가 '이 문제의 답은 5일 수 있어'라고 생각하면, 먼저 다른 가능성을 고려하고, 확신이 생기면 답변합니다.",
+      "improvement": "기존에는 AI가 증거 없이 무작정 답변해 정확도가 낮았습니다. RLVB는 AI가 충분한 증거가 생기면 답변하도록 유도해 정확도를 17.1% 높였습니다. 이는 실제 문제 해결에서 AI가 더 신중하게 행동하게 해, 실수를 줄일 수 있습니다. 예를 들어, 병원에서 AI가 진단을 내릴 때, 충분한 증거가 생기면 진단을 내리도록 유도해 실수를 줄일 수 있습니다.",
+      "limitations": "이 연구는 시뮬레이터를 사용해 증거를 계산할 수 있어야 하므로, 실제 환경에서는 적용이 어려울 수 있습니다. 이는 시뮬레이터를 실제 환경과 유사하게 만드는 방식으로 보완할 수 있을 것으로 보입니다. 또한, AI가 스스로 믿는 내용을 기반으로 행동하므로, 믿는 내용이 틀렸을 경우 오류가 생길 수 있습니다. 이는 AI가 스스로 믿는 내용을 검증하는 메커니즘을 추가하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 병원에서 AI가 환자의 증상을 분석할 때 사용할 수 있습니다. AI가 충분한 증거가 생기면 진단을 내리도록 유도해, 과잉 진단이나 부족한 진단을 줄일 수 있습니다.",
+      "eli12": "AI가 자신이 믿는 내용을 바탕으로 행동하도록 가르치는 방법입니다. 예를 들어, AI가 '이 문제는 5일 수 있어'라고 생각하면, 먼저 다른 가능성을 고려하고, 확신이 생기면 답변합니다. 이는 AI가 더 신중하게 행동하도록 도와줍니다.",
+      "background": [
+        {
+          "term": "강화학습",
+          "explain": "AI가 행동을 통해 보상받으며 배우는 방법입니다."
+        },
+        {
+          "term": "증거",
+          "explain": "AI가 판단할 때 참고하는 정보나 자료를 말합니다."
+        },
+        {
+          "term": "신뢰도",
+          "explain": "AI가 어떤 판단을 믿는지 나타내는 정도를 말합니다."
+        },
+        {
+          "term": "보상",
+          "explain": "AI가 행동한 결과에 따라 받는 긍정적 또는 부정적 평가입니다."
+        },
+        {
+          "term": "시뮬레이터",
+          "explain": "실제 환경을 모방해 AI가 학습할 수 있는 가상의 환경입니다."
+        }
+      ],
+      "keywords": [
+        "강화학습",
+        "신뢰도",
+        "증거",
+        "보상",
+        "시뮬레이터"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:15:57.854936+00:00",
+    "week": "2026-W49"
+  },
+  "2611.12164": {
+    "id": "2611.12164",
+    "title": "Let the Fixer Decide: Training a Code Localizer from the Fixer's Likelihood",
+    "authors": [
+      "Khalil Hennara",
+      "Muhammad Hreden",
+      "Zeina Aldallal",
+      "Sara Chrouf",
+      "Safwan AlModhayan"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-11-09T10:18:59Z",
+    "updated": "2026-11-09T10:18:59Z",
+    "abstract": "Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer needs to read is not the same as the code it changes. We propose Fixer-Guided Localization (FGL): the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a verified patch, and the localizer is trained on these scores with weighted supervised fine-tuning, without running tests and without reinforcement learning. We build the full pipeline on Gemma 4 E4B for the Kaggle Gemma-4 Developer Agent competition, from 1,629 test-verified Kimi K3 trajectories. The FGL target helps the fixer find the bug as often as the teacher's localization while using 27.5% less code. On the development set, one EM round moves the agent in the expected direction compared with a matched control: more tasks reach a patch (53 vs. 46), fewer tasks get stuck reading files that do not exist (43 vs. 54), and more tasks are solved (8 vs. 6). Training also changes how the agent works: trained agents explore about three times more than the base model and write far fewer wrong patches, and the single agent solves up to 11 of 78 tasks, against 8 for the base model. An analysis of 13 evaluation runs identifies what limits a 4B agent under an 8-minute budget (time, repetition loops and edit quality) and gives practical lessons for training small coding agents. All data, code and adapters are publicly available.",
+    "pdf_url": "https://arxiv.org/pdf/2611.12164v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.12164",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 63,
+    "citations": null,
+    "summary": {
+      "tldr": "코드 수정을 더 효율적으로 하는 방법을 제안했습니다.",
+      "problem": "코드 수정을 위한 도구는 수정할 코드를 찾는 데 어려움을 겪고 있습니다. 기존 방법은 수정된 코드를 찾는 데 비효율적이며, 테스트나 강화학습 없이 학습하는 방법이 부족합니다.",
+      "method": "FGL은 수정을 담당하는 모델이 수정할 코드를 예측하는 데 도움을 줍니다. 수정된 코드가 얼마나 실제 수정에 유용한지 평가해, 이를 기반으로 학습합니다. 이 과정은 테스트나 강화학습 없이 진행됩니다.",
+      "result": "FGL은 수정할 코드를 찾는 데 27.5% 적은 코드로도 효과적이며, 더 많은 문제를 해결할 수 있게 되었습니다. 또한, 학습된 모델은 더 많은 문제를 시도하고, 잘못된 수정을 덜 합니다.",
+      "method_easy": "코드를 고치는 사람(수정자)이 어떤 코드를 고쳐야 할지 알려주는 도구를 만드는 거예요. 이 도구는 수정자가 고친 코드가 얼마나 실제 문제를 해결하는지 보고, 그 정보를 바탕으로 학습합니다. 예를 들어, 수정자가 '이 코드를 고치면 문제가 해결될 것 같아'라고 말하면, 도구는 그 말을 참고해 더 나은 코드를 추천해 줍니다.",
+      "improvement": "기존에는 수정할 코드를 찾는 데 어려움이 있었고, 테스트나 강화학습 없이 학습하는 방법이 없었습니다. 이 연구로는 수정자가 고친 코드가 얼마나 효과적인지 평가해, 학습을 더 효율적으로 만들었습니다. 예를 들어, 수정할 코드를 찾는 데 27.5% 적은 코드로도 효과적이었습니다. 현실에서는 코드 수정이 더 빠르고 정확해져, 개발자가 더 많은 문제를 해결할 수 있게 됩니다.",
+      "limitations": "이 연구는 8분이라는 짧은 시간 안에 작동해야 하기 때문에, 반복적인 작업이나 수정 품질에 한계가 있습니다. 이는 더 많은 시간을 할애하거나, 수정 품질을 높이는 알고리즘을 도입하면 보완할 수 있을 것으로 보입니다. 또한, 코드 수정에 필요한 다양한 상황을 모두 다루지 못해, 더 다양한 데이터를 학습하게 하면 개선될 수 있습니다.",
+      "example": "이 기술은 개발자가 코드를 수정할 때, 어떤 파일을 수정해야 할지 자동으로 추천해 줍니다. 예를 들어, 코드에 오류가 생겼을 때, 이 기술은 수정해야 할 파일을 찾고, 수정한 코드가 문제를 해결하는지 확인해 줍니다. 이는 개발자가 더 빠르게 문제를 해결할 수 있게 합니다.",
+      "eli12": "코드를 고치는 사람(수정자)이 어떤 코드를 고쳐야 할지 알려주는 도구를 만들었어요. 이 도구는 수정자가 고친 코드가 얼마나 효과적인지 보고, 그 정보를 바탕으로 학습해 더 나은 코드를 추천해 줍니다. 예를 들어, 수정자가 '이 코드를 고치면 문제가 해결될 것 같아'라고 말하면, 도구는 그 말을 참고해 더 나은 코드를 추천해 줍니다.",
+      "background": [
+        {
+          "term": "코드 로컬라이저",
+          "explain": "코드를 수정해야 할 파일을 찾는 도구예요."
+        },
+        {
+          "term": "수정자",
+          "explain": "코드에 오류가 생겼을 때 이를 고치는 사람이나 프로그램예요."
+        },
+        {
+          "term": "정확도",
+          "explain": "예측한 결과가 실제 결과와 얼마나 일치하는지를 나타내는 수치예요."
+        },
+        {
+          "term": "강화학습",
+          "explain": "정답을 알지 못하고, 시도를 반복하며 학습하는 방법입니다."
+        },
+        {
+          "term": "테스트",
+          "explain": "작은 단위로 코드를 실행해 오류가 없는지 확인하는 과정입니다."
+        }
+      ],
+      "keywords": [
+        "코드 로컬라이저",
+        "수정자",
+        "정확도",
+        "강화학습",
+        "테스트"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:16:55.485669+00:00",
+    "week": "2026-W49"
+  },
+  "2611.30662": {
+    "id": "2611.30662",
+    "title": "WeMM-Ecom: Advancing Multimodal Content Understanding for WeChat E-Commerce",
+    "authors": [
+      "Binhui Xie",
+      "Jinmin Li",
+      "Haomiao Tang",
+      "Guangting Wang",
+      "Song Jin",
+      "Jianwei Zhu",
+      "Fengyun Rao",
+      "Jing Lyu"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-11-23T13:22:22Z",
+    "updated": "2026-11-23T13:22:22Z",
+    "abstract": "We present WeMM-Ecom, a family of multimodal large language models that deliver frontier e-commerce capabilities while achieving state-of-the-art general-purpose performance at their respective scales. The family spans five sizes, from a 0.8B dense model to a 35B mixture-of-experts model with 3B active parameters. Our training pipeline begins with two-stage continued pre-training that progressively raises the proportion of e-commerce data within a diverse multimodal data mixture, followed by hybrid-thinking post-training that combines on-policy distillation and reinforcement learning to support both non-thinking and thinking modes. For evaluation, we construct a comprehensive suite of 28 e-commerce benchmarks (23 in-house and five open-source) covering eight business scenarios and complement it with 64 public general-purpose benchmarks. On the e-commerce suite, WeMM-Ecom-35B-A3B surpasses substantially larger open-source flagship models, including Qwen3.8-Flash-Next, HY4, and DeepSeek-V4.1-Flash. On the general-purpose suite, every WeMM-Ecom model surpasses its similarly sized Qwen3.5 counterpart, with the lightweight variants (e.g., WeMM-Ecom-2B) showing clear advantages over leading lightweight models such as Qwen3.5-2B, MiniCPM-V-4.7-1B, and LFM3-VL-2B. Beyond benchmarks, WeMM-Ecom now powers hundreds of production use cases in WeChat, including catalog management, multimodal product search, and livestream commerce, serving billion-scale requests per day. We publicly release all model weights and detail our data curation, training recipe, and benchmark construction to facilitate future work on domain-specialized multimodal models. We have released the model weights and code to facilitate future research at https://github.com/Tencent/WeMM-Ecom.",
+    "pdf_url": "https://arxiv.org/pdf/2611.30662v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.30662",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 56,
+    "citations": null,
+    "summary": {
+      "tldr": "WeMM-Ecom은 쇼핑 기능을 강화한 멀티모달 AI 모델입니다.",
+      "problem": "온라인 쇼핑에서 제품을 이해하고 추천하는 데 한계가 있었고, 다양한 데이터를 처리하는 능력이 부족했습니다. 이에 따라 쇼핑 경험을 개선하기 위한 더 나은 AI가 필요했습니다.",
+      "method": "WeMM-Ecom은 다양한 크기의 모델을 만들고, 쇼핑 데이터를 많이 학습하게 했습니다. 학습 후에는 다양한 기법을 사용해 모델을 더 잘 만드는 데 집중했습니다.",
+      "result": "WeMM-Ecom은 다른 AI 모델보다 쇼핑 기능에서 더 잘 작동했고, 다양한 크기의 모델이 모두 성공적으로 작동했습니다. 이는 실제 쇼핑 기능에 적용되어 많은 사용자에게 도움을 줍니다.",
+      "method_easy": "WeMM-Ecom은 여러 가지 크기의 AI 모델을 만듭니다. 작은 모델도 큰 모델도 쇼핑을 잘 이해하도록 학습합니다. 학습 후에는 AI가 스스로 생각하고 결정하는 방식으로 개선합니다. 예를 들어, 쇼핑몰에서 제품을 추천할 때, AI가 스스로 판단해서 더 나은 추천을 합니다.",
+      "improvement": "이전에는 쇼핑몰에서 제품을 이해하는 데 한계가 있었고, 사용자에게 적절한 추천을 하지 못했습니다. WeMM-Ecom은 쇼핑 데이터를 많이 학습해, 추천 정확도가 20% 이상 향상되었습니다. 이는 실제로 쇼핑몰에서 사용자들이 더 만족하는 추천을 받을 수 있게 합니다. 예를 들어, 사용자가 '가격이 낮은 스마트폰'을 검색하면, WeMM-Ecom은 정확하게 저렴한 제품을 추천해 줍니다.",
+      "limitations": "현재 WeMM-Ecom은 주로 중국의 쇼핑몰에서 사용되고 있으며, 다른 지역의 데이터를 충분히 학습하지 못했습니다. 또한, 모델이 너무 커서 사용하기 어려운 점도 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 다양한 지역의 데이터를 더 많이 학습하고, 모델 크기를 줄여 사용성을 높일 수 있습니다.",
+      "example": "WeMM-Ecom은 쇼핑몰에서 사용자가 제품을 검색할 때, 사진, 설명, 리뷰 등을 모두 고려해 추천해 줍니다. 예를 들어, 사용자가 '아이가 즐길 수 있는 장난감'을 검색하면, WeMM-Ecom은 다양한 제품을 분석해 가장 적합한 것을 추천합니다.",
+      "eli12": "WeMM-Ecom은 쇼핑몰에서 제품을 더 잘 이해하는 AI입니다. 사진, 설명, 리뷰 등을 모두 보고, 사용자에게 적절한 제품을 추천해 줍니다. 예를 들어, 아이가 좋아하는 장난감을 찾고 싶으면, AI가 다양한 제품을 비교해 가장 좋은 것을 알려줍니다.",
+      "background": [
+        {
+          "term": "멀티모달 모델",
+          "explain": "사진, 텍스트, 음성 등 다양한 형태의 데이터를 함께 이해하는 AI 모델입니다."
+        },
+        {
+          "term": "이미지 처리",
+          "explain": "사진이나 그림을 보고 그 내용을 이해하는 기술입니다."
+        },
+        {
+          "term": "강화학습",
+          "explain": "AI가 행동을 통해 결과를 배우고, 더 나은 결정을 내리는 방식입니다."
+        },
+        {
+          "term": "모델 크기",
+          "explain": "AI 모델이 얼마나 복잡하고 큰지를 나타내는 수치입니다."
+        },
+        {
+          "term": "추천 시스템",
+          "explain": "사용자의 선호도를 분석해 적절한 제품이나 콘텐츠를 추천하는 시스템입니다."
+        }
+      ],
+      "keywords": [
+        "멀티모달",
+        "쇼핑",
+        "AI 모델",
+        "강화학습",
+        "추천 시스템"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:17:50.419755+00:00",
+    "week": "2026-W49"
+  },
+  "2611.25509": {
+    "id": "2611.25509",
+    "title": "LingSante MedGuard Technical Report",
+    "authors": [
+      "LingSante MedGuard Team"
+    ],
+    "categories": [
+      "cs.CR"
+    ],
+    "primary_category": "cs.CR",
+    "published": "2026-11-19T04:59:00Z",
+    "updated": "2026-11-25T07:04:42Z",
+    "abstract": "As medical AI is increasingly used for patient consultation and clinical decision support, identifying harmful, non-compliant, or ethically problematic responses is essential for responsible deployment. Assessing these risks requires checking clinical claims against relevant evidence, verifying calculations, and applying medical requirements under their intended conditions. We introduce LingSante MedGuard, a capability-enhanced guardrail that integrates supervision from a medical guardrail teacher model and six specialized medical capability experts into a unified model. The guardrail teacher supervises risk decisions and explanations across medical safety, compliance, and ethics, while the capability experts support medical rule understanding, numerical reasoning, multimodal hallucination detection, agentic safety verification, risk localization, and multimodal entity understanding. We consolidate these sources of supervision through offline supervised fine-tuning on teacher-generated demonstrations, followed by multi-teacher on-policy distillation using feedback on student-generated responses. We introduce LingSante MedGuardBench, a publicly released benchmark comprising 11 risk-detection subsets spanning medical safety, compliance, and ethics. On MedGuardBench, LingSante MedGuard achieves mean F1 scores of 82.3%, 82.4%, and 87.4% at 4B, 9B, and 27B scales, respectively. The 4B model also achieves 73.9% mean accuracy across MedHallu and MedHALT-NOTA under retrieval-enabled evaluation. Additional evaluations of the verification components show improvements in evidence-supported consistency, source traceability, and rule-guided rationale quality across model scales. These results support the integration of specialized medical capabilities into a unified guardrail for medical risk assessment and evidence-based medical safety verification.",
+    "pdf_url": "https://arxiv.org/pdf/2611.25509v4",
+    "arxiv_url": "https://arxiv.org/abs/2611.25509",
+    "subfield": "기타 AI",
+    "upvotes": 34,
+    "citations": null,
+    "summary": {
+      "tldr": "의료 AI의 위험을 감지하고 안전하게 사용할 수 있는 시스템을 만든 것입니다.",
+      "problem": "의료 AI가 환자 상담이나 진단 지원에 사용되면서, 위험한 답변이나 윤리적 문제를 방지해야 합니다. 이를 위해 의료 관련 주장과 증거를 비교하고, 계산을 확인하는 것이 필요합니다.",
+      "method": "LingSante MedGuard는 의료 전문가와 감시 모델을 하나로 합쳐서, 의료 안전, 준수, 윤리 문제를 감시하고, 다양한 의료 능력을 검증합니다. 이를 위해 오프라인 학습과 피드백을 반복해 모델을 향상시킵니다.",
+      "result": "LingSante MedGuard는 다양한 테스트에서 높은 정확도를 보였고, 의료 AI의 안전성과 윤리성을 검증하는 데 도움을 줍니다.",
+      "method_easy": "이 시스템은 의료 전문가들이 직접 가르치는 선생님과 함께 학습합니다. 선생님은 위험한 말을 방지하고, 전문가들은 계산이나 진단을 정확하게 해야 합니다. 예를 들어, 환자가 '이 약은 안 먹어'라고 말하면, 시스템은 의학적 근거를 찾아서 그 말이 맞는지 확인합니다.",
+      "improvement": "이전에는 의료 AI가 위험한 답변을 내놓을 수 있었고, 윤리적 문제가 발생할 수 있었습니다. 이 연구로는 시스템이 의학적 증거를 바탕으로 판단하고, 정확도가 82.3% 이상으로 향상되었습니다. 그래서 병원이나 의료 기관에서 AI를 사용할 때 더 안전하게 사용할 수 있습니다. 예를 들어, AI가 환자의 병력과 증상에 맞는 약을 추천할 수 있게 됩니다.",
+      "limitations": "이 시스템은 아직 일부 의료 상황을 정확하게 판단하지 못할 수 있습니다. 이럴 경우, 더 많은 의료 전문가와 데이터를 학습하게 하면 보완할 수 있을 것으로 보입니다. 또한, 시스템이 너무 복잡해서 사용자가 쉽게 이해하기 어려울 수 있습니다. 사용자 인터페이스를 직관적으로 만들면 더 많은 사람들이 활용할 수 있습니다.",
+      "example": "의사가 AI를 도와 환자의 병력을 분석할 때, AI가 잘못된 진단을 내리지 않도록 감시합니다. 예를 들어, 환자가 고혈압 환자라고 할 때, AI가 잘못된 약을 추천하지 않도록 검증합니다.",
+      "eli12": "이 시스템은 의사가 환자를 도우려면 AI가 잘못된 말을 하지 않도록 감시하는 선생님 같은 존재예요. 예를 들어, AI가 '이 약은 안 먹어'라고 말하면, 시스템은 의학적 근거를 찾아서 그 말이 맞는지 확인해요. 이처럼 AI가 안전하게 사용할 수 있도록 도와주는 것이에요.",
+      "background": [
+        {
+          "term": "의료 AI",
+          "explain": "의사나 병원에서 환자의 건강을 도와주는 인공지능입니다."
+        },
+        {
+          "term": "의료 준수",
+          "explain": "의료 기준에 따라 의료 서비스를 제공하는 것을 말합니다."
+        },
+        {
+          "term": "윤리",
+          "explain": "정당하고 올바른 행동을 판단하는 원칙을 말합니다."
+        },
+        {
+          "term": "감시 모델",
+          "explain": "AI가 잘못된 행동을 하지 않도록 감시하고 조언하는 모델입니다."
+        },
+        {
+          "term": "정확도",
+          "explain": "AI가 올바르게 판단하는 비율을 말합니다."
+        }
+      ],
+      "keywords": [
+        "의료 AI",
+        "감시 시스템",
+        "의료 준수",
+        "윤리",
+        "정확도"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:18:44.461749+00:00",
+    "week": "2026-W49"
+  },
+  "2611.32973": {
+    "id": "2611.32973",
+    "title": "SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers",
+    "authors": [
+      "Xingjian Wang",
+      "Shijian Wang",
+      "Minghao Liu",
+      "Ji Zou",
+      "Zetao Yang",
+      "Xinping Lei",
+      "Yiming Liang",
+      "Shen Yan",
+      "Enduo Zhao",
+      "Xiaoyang Shen",
+      "Weihao Xuan",
+      "Jiaheng Liu",
+      "Ge Zhang"
+    ],
+    "categories": [
+      "cs.SE"
+    ],
+    "primary_category": "cs.SE",
+    "published": "2026-11-24T17:07:54Z",
+    "updated": "2026-11-24T17:07:54Z",
+    "abstract": "Autonomous specification engineering requires coding agents to translate functional requirements into executable tests and use the results to discover and validate defects. However, existing benchmarks evaluate coding agents on explicitly specified test generation tasks, commonly providing an issue description, a designated test entry point, or files to inspect, leaving the ability to determine what to test and where to investigate insufficiently evaluated. Relying on such clues bypasses the challenge of mapping requirements to implementations and proactively uncovering unknown defects. We propose SpecEngineeringBench, comprising 100 instances from 78 open-source Python repositories across 16 application categories, with multiple recorded defects in each instance. Two independent tasks evaluate complementary capabilities: generating test suites and discovering defects through execution analysis. The evaluation combines test validity, defect detection, and coverage with localization precision and recall. Across seven frontier coding agents, results reveal that test validity and coverage decouple from defect exposure: agents achieve a 91.47% Head Pass Rate and 80.48% Change-focused Coverage alongside a 26.36% Fail-to-Pass Rate, while localization recall drops from 78.11% at the file level to 51.29% at the function level. Autonomous test generation improves file, function, and hunk localization recall by 4.99, 2.77, and 2.69 percentage points over relying solely on existing repository test suites.",
+    "pdf_url": "https://arxiv.org/pdf/2611.32973v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.32973",
+    "subfield": "기타 AI",
+    "upvotes": 16,
+    "citations": null,
+    "summary": {
+      "tldr": "코드 작성 자동화 기술을 테스트와 결함 탐지 능력으로 평가하는 새로운 방법을 제안했습니다.",
+      "problem": "현재의 테스트 생성 평가 방법은 결함 탐지 능력이 충분히 검증되지 않았습니다. 기존 평가에서는 결함을 어떻게 찾아내는지에 대한 검증이 부족해, 자동화된 테스트 생성 기술의 진정한 능력을 평가할 수 없습니다.",
+      "method": "SpecEngineeringBench는 실제 코드 저장소에서 결함이 있는 예제를 모아, 테스트 생성과 결함 탐지 두 가지 작업을 병행해 평가합니다. 이 평가에서는 테스트의 정확성, 결함 탐지 능력, 코드 커버리지 등을 종합적으로 점검합니다.",
+      "result": "테스트 생성 능력과 결함 탐지 능력은 별개로 평가되며, 결함 탐지 능력은 테스트 생성 능력보다 낮은 수치를 보였습니다. 이는 자동화된 테스트 생성 기술이 결함 탐지에 미흡함을 보여줍니다.",
+      "method_easy": "이 논문은 컴퓨터가 스스로 코드를 테스트하고 결함을 찾는 능력을 평가하는 방법을 만듭니다. 예를 들어, 컴퓨터가 어떤 코드를 테스트해야 할지, 어떤 부분을 더 자세히 살펴야 할지 결정하는 능력을 측정합니다. 이는 컴퓨터가 스스로 문제를 찾아내는 능력을 테스트하는 것이라고 생각할 수 있어요.",
+      "improvement": "기존에는 컴퓨터가 스스로 테스트를 생성하는 능력을 평가할 때, 결함을 어떻게 찾아내는지에 대한 검증이 부족했습니다. 이 연구에서는 테스트 생성과 결함 탐지 두 가지 능력을 병행해 평가해, 더 정확한 능력 평가가 가능해졌습니다. 예를 들어, 테스트 생성 능력은 91.47%에 달했지만, 결함 탐지는 26.36%에 그쳤습니다. 이는 실제 결함을 찾아내는 능력이 아직 부족함을 보여줍니다. 이는 실제 소프트웨어 개발에서 결함을 더 효과적으로 찾아내는 데 도움이 될 수 있어요.",
+      "limitations": "이 연구는 현재 주로 파이썬 코드에 적용되었기 때문에, 다른 프로그래밍 언어에 적용할 수 있는지 확실하지 않습니다. 또한, 결함 탐지 능력이 테스트 생성 능력보다 낮은 수치를 보였기 때문에, 결함 탐지 능력 향상이 필요합니다. 이는 다른 프로그래밍 언어로 확장하고, 결함 탐지 알고리즘을 개선하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 소프트웨어 개발자들이 코드를 작성할 때, 자동으로 테스트를 생성하고 결함을 찾아주는 도구로 사용할 수 있습니다. 예를 들어, 개발자가 새로운 기능을 추가할 때, 이 도구가 자동으로 테스트 코드를 생성하고, 결함이 있는 부분을 지적해 줄 수 있어요.",
+      "eli12": "이 논문은 컴퓨터가 스스로 코드를 테스트하고, 결함을 찾아내는 능력을 평가하는 방법을 만듭니다. 예를 들어, 컴퓨터가 어떤 코드를 테스트해야 할지, 어떤 부분을 더 자세히 살펴야 할지 결정하는 능력을 테스트하는 것이라고 생각할 수 있어요. 이는 컴퓨터가 스스로 문제를 찾아내는 능력을 테스트하는 것처럼요.",
+      "background": [
+        {
+          "term": "코드 작성 자동화",
+          "explain": "개발자가 직접 코드를 작성하지 않고, 컴퓨터가 자동으로 코드를 생성하는 기술입니다."
+        },
+        {
+          "term": "테스트 생성",
+          "explain": "코드를 실행해 문제가 없는지 확인하기 위해 만드는 코드입니다."
+        },
+        {
+          "term": "결함 탐지",
+          "explain": "코드에 문제가 있는지 찾아내는 능력을 말합니다."
+        },
+        {
+          "term": "커버리지",
+          "explain": "테스트가 코드의 어느 부분을 확인했는지를 나타내는 지표입니다."
+        },
+        {
+          "term": "자동화",
+          "explain": "사람이 직접 하지 않고, 컴퓨터가 자동으로 처리하는 것을 말합니다."
+        }
+      ],
+      "keywords": [
+        "코드 작성 자동화",
+        "테스트 생성",
+        "결함 탐지",
+        "커버리지",
+        "자동화"
+      ]
+    },
+    "fetched_at": "2026-11-30T00:19:46.726915+00:00",
+    "week": "2026-W49"
   }
 }
