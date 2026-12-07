@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-W50 주간 이슈 · AI 논문 요약</title>
+<script>
+(function(){var k='apd-theme',r=document.documentElement,s=localStorage.getItem(k);
+if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var c=r.getAttribute('data-theme');
+var n=c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+r.setAttribute('data-theme',n);localStorage.setItem(k,n);};})();
+</script>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#1a1a1e; --muted:#6b6b78;
+  --border:#e4e4ea; --accent:#5b4bff; --accent-soft:#eceafe; --chip:#f0f0f4;
+  --kid:#0a7d5a; --kid-soft:#e2f6ee; --ex:#b35c00; --ex-soft:#fceede;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+  "Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.title{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);font-weight:600}
+#search{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;margin-bottom:24px}
+#search:focus{border-color:var(--accent)}
+.field{margin:0 0 30px}
+.field-h{font-size:1.02rem;font-weight:720;margin:0 0 12px;padding-bottom:7px;
+  border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+.field-h .cnt{font-size:.75rem;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:.15s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:1.04rem;font-weight:680;margin:0 0 7px;letter-spacing:-.01em}
+.tldr{color:var(--text);font-size:.92rem;margin:0 0 11px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600}
+.kw{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.pop{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-weight:600}
+.date{color:var(--muted);font-size:.75rem;margin-left:auto}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:36px 0}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+/* archive */
+.issue-row{display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:.15s}
+.issue-row:hover{border-color:var(--accent)}
+.issue-row .wk{font-weight:700;font-size:1rem}
+.issue-row .sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+/* detail */
+.back{display:inline-block;color:var(--accent);font-size:.88rem;margin-bottom:16px}
+.authors{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;margin-bottom:13px;box-shadow:var(--shadow)}
+.section h4{margin:0 0 8px;font-size:.8rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.04em}
+.section p{margin:0}
+.section.kid{background:var(--kid-soft);border-color:transparent}
+.section.kid h4{color:var(--kid)}
+.section.ex{background:var(--ex-soft);border-color:transparent}
+.section.ex h4{color:var(--ex)}
+.bg-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none;padding-bottom:0}
+.bg-item b{display:block;font-size:.92rem;margin-bottom:2px}
+.bg-item span{color:var(--muted);font-size:.88rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.abstract{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../archive.html">← 아카이브로</a>
+<header style="padding-top:8px">
+  <h1 class="title">2026-W50 주간 이슈</h1>
+  <p class="subtitle">2026.12.07 발행 · 총 15편 · <a href="../index.html" style="color:var(--accent)">최신 이슈 →</a></p>
+</header>
+<input id="search" type="search" placeholder="제목·키워드로 검색…" oninput="doSearch()"><div class="field"><h2 class="field-h">자연어처리 (NLP)<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.03907.html" data-search="recurloop transformer: superposition across depth and tokens 대규모 언어 모델의 효율성을 높이기 위한 새로운 방법을 제안했습니다. recurloop transformer 슈퍼포지션 flop 효율 코드 실행 모델 성능 자연어처리 (nlp)">
+  <h3>Recurloop Transformer: Superposition Across Depth and Tokens</h3>
+  <p class="tldr">대규모 언어 모델의 효율성을 높이기 위한 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 131</span><span class="kw">Recurloop Transformer</span><span class="kw">슈퍼포지션</span><span class="kw">FLOP 효율</span><span class="date">2026.12.02</span></div>
+</a>
+<a class="card" href="../paper/2611.38132.html" data-search="skill-venus: towards agent-oriented skill search ai 에이전트가 필요로 하는 기술을 더 잘 찾아주는 방법을 제안했습니다. skill-venus 기술 검색 에이전트 마스크된 대비 학습 트라젝토리 자연어처리 (nlp)">
+  <h3>Skill-Venus: Towards Agent-Oriented Skill Search</h3>
+  <p class="tldr">AI 에이전트가 필요로 하는 기술을 더 잘 찾아주는 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 94</span><span class="kw">Skill-Venus</span><span class="kw">기술 검색</span><span class="kw">에이전트</span><span class="date">2026.11.27</span></div>
+</a>
+<a class="card" href="../paper/2611.36706.html" data-search="memrsi: learning self-improving memory agents via recursive policy-harness evolution 메모리 관리하는 ai가 스스로 개선하는 방법을 찾았습니다. 메모리 관리 강화학습 정책 재귀적 진화 멀티모달 자연어처리 (nlp)">
+  <h3>MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution</h3>
+  <p class="tldr">메모리 관리하는 AI가 스스로 개선하는 방법을 찾았습니다.</p>
+  <div class="badges"><span class="badge">자연어처리</span>
+    <span class="pop">👍 38</span><span class="kw">메모리 관리</span><span class="kw">강화학습</span><span class="kw">정책</span><span class="date">2026.11.26</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">컴퓨터비전 (CV)<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.41659.html" data-search="time to ground: can gui grounding match human efficiency? gui 작업 효율성 비교를 위한 새로운 평가 기준을 제안했습니다. gui 효율성 지표 모델 하드웨어 컴퓨터비전 (cv)">
+  <h3>Time to Ground: Can GUI Grounding Match Human Efficiency?</h3>
+  <p class="tldr">GUI 작업 효율성 비교를 위한 새로운 평가 기준을 제안했습니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 275</span><span class="kw">GUI</span><span class="kw">효율성</span><span class="kw">지표</span><span class="date">2026.11.30</span></div>
+</a>
+<a class="card" href="../paper/2612.02428.html" data-search="video models as generative renderers: foundations, interfaces, systems, and beyond 동영상 생성이 조건부 렌더링으로 바뀌고 있습니다. 생성적 렌더링 지정서 계단 실시간 스트리밍 3d 모델 게임 엔진 컴퓨터비전 (cv)">
+  <h3>Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</h3>
+  <p class="tldr">동영상 생성이 조건부 렌더링으로 바뀌고 있습니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 124</span><span class="kw">생성적 렌더링</span><span class="kw">지정서 계단</span><span class="kw">실시간 스트리밍</span><span class="date">2026.12.01</span></div>
+</a>
+<a class="card" href="../paper/2611.35081.html" data-search="eponax: recipes for training and deploying world-action models in the real world eponax는 실제 차량에서 안전하게 운전하기 위한 인공지능 모델을 개발했습니다. world-action models eponax 시각 정보 압축 운전 경로 예측 실시간 처리 컴퓨터비전 (cv)">
+  <h3>EponaX: Recipes for Training and Deploying World-Action Models in the Real World</h3>
+  <p class="tldr">EponaX는 실제 차량에서 안전하게 운전하기 위한 인공지능 모델을 개발했습니다.</p>
+  <div class="badges"><span class="badge">컴퓨터비전</span>
+    <span class="pop">👍 118</span><span class="kw">World-Action Models</span><span class="kw">EponaX</span><span class="kw">시각 정보 압축</span><span class="date">2026.11.25</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">머신러닝 (ML)<span class="cnt">3편</span></h2><a class="card" href="../paper/2611.34821.html" data-search="looptitan: what does parameter revisit buy a mixture-of-experts? looptitan은 moe의 성능 향상 요소를 분석해 더 나은 기준을 제시합니다. looptitan moe parameter revisit optimizer kv cache 머신러닝 (ml)">
+  <h3>LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?</h3>
+  <p class="tldr">LoopTitan은 MoE의 성능 향상 요소를 분석해 더 나은 기준을 제시합니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 110</span><span class="kw">LoopTitan</span><span class="kw">MoE</span><span class="kw">parameter revisit</span><span class="date">2026.11.25</span></div>
+</a>
+<a class="card" href="../paper/2612.03900.html" data-search="diffusionpond: scalable and online reinforcement learning for few-step diffusion models 짧은 단계로 생성 모델을 훈련하는 새로운 방법을 제안했습니다. 강화학습 생성 모델 분포 매칭 단계 수 이미지 생성 머신러닝 (ml)">
+  <h3>DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</h3>
+  <p class="tldr">짧은 단계로 생성 모델을 훈련하는 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 64</span><span class="kw">강화학습</span><span class="kw">생성 모델</span><span class="kw">분포 매칭</span><span class="date">2026.12.02</span></div>
+</a>
+<a class="card" href="../paper/2611.37375.html" data-search="lightdecision-1: an open-vocabulary probabilistic multimodal decision model 시각 정보를 바탕으로 빠르게 결정하는 ai 모델을 개발했습니다. ai 강화학습 선택지 정확도 처리 속도 머신러닝 (ml)">
+  <h3>LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model</h3>
+  <p class="tldr">시각 정보를 바탕으로 빠르게 결정하는 AI 모델을 개발했습니다.</p>
+  <div class="badges"><span class="badge">머신러닝</span>
+    <span class="pop">👍 53</span><span class="kw">AI</span><span class="kw">강화학습</span><span class="kw">선택지</span><span class="date">2026.11.27</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">강화학습·로보틱스<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.00725.html" data-search="puzzlemixescape: let multimodal large language models explore, think, and act ai가 게임에서 스스로 탈출하는 방법을 개선했습니다. 멀티모달 대규모 언어 모델 3d 탈출 게임 ai 탐색 기억 구조 성공률 강화학습·로보틱스">
+  <h3>PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act</h3>
+  <p class="tldr">AI가 게임에서 스스로 탈출하는 방법을 개선했습니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 237</span><span class="kw">멀티모달 대규모 언어 모델</span><span class="kw">3D 탈출 게임</span><span class="kw">AI 탐색</span><span class="date">2026.12.01</span></div>
+</a>
+<a class="card" href="../paper/2612.04362.html" data-search="embodiverse: benchmarking general physical intelligence for open-world embodiments embodiverse는 다양한 로봇이 실제 환경에서 잘 움직일 수 있는 능력을 평가하는 새로운 테스트입니다. embodiverse 물리적 ai 로봇 테스트 시뮬레이션 실시간 적응 강화학습·로보틱스">
+  <h3>EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments</h3>
+  <p class="tldr">EmbodiVerse는 다양한 로봇이 실제 환경에서 잘 움직일 수 있는 능력을 평가하는 새로운 테스트입니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 217</span><span class="kw">EmbodiVerse</span><span class="kw">물리적 AI</span><span class="kw">로봇 테스트</span><span class="date">2026.12.02</span></div>
+</a>
+<a class="card" href="../paper/2612.02557.html" data-search="neso: unlocking robot-use capability in llms efficiently via reinforcement learning llm에 로봇 조작 능력을 효과적으로 부여하는 방법을 제안했습니다. llm 로봇 조작 강화학습 시뮬레이션 트리 구조 강화학습·로보틱스">
+  <h3>Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</h3>
+  <p class="tldr">LLM에 로봇 조작 능력을 효과적으로 부여하는 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge">로보틱스</span>
+    <span class="pop">👍 49</span><span class="kw">LLM</span><span class="kw">로봇 조작</span><span class="kw">강화학습</span><span class="date">2026.12.01</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">AI 일반·에이전트<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.02442.html" data-search="freehand: the bitter lesson comes to agent harnesses 모델이 스스로 결정하도록 하는 새로운 프레임워크를 제안했습니다. ai 에이전트 freehand 모델 헤르스 코드 ai 일반·에이전트">
+  <h3>Freehand: The Bitter Lesson Comes to Agent Harnesses</h3>
+  <p class="tldr">모델이 스스로 결정하도록 하는 새로운 프레임워크를 제안했습니다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 185</span><span class="kw">AI 에이전트</span><span class="kw">Freehand</span><span class="kw">모델</span><span class="date">2026.12.01</span></div>
+</a>
+<a class="card" href="../paper/2611.41434.html" data-search="agentdog2: an efficient alignment framework for emergent risk in long-horizon agent tasks agentdog2는 장기 작업에서 위험을 효과적으로 감지하고 해결하는 프레임워크입니다. agentdog2 장기 작업 위험 감지 안전 자율 학습 ai 일반·에이전트">
+  <h3>AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks</h3>
+  <p class="tldr">AgentDoG2는 장기 작업에서 위험을 효과적으로 감지하고 해결하는 프레임워크입니다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 113</span><span class="kw">AgentDoG2</span><span class="kw">장기 작업</span><span class="kw">위험 감지</span><span class="date">2026.11.30</span></div>
+</a>
+<a class="card" href="../paper/2611.38800.html" data-search="aaaworld: how far are we from generating aaa games with a single prompt? llm이 aaa 게임을 하나의 명령으로 만들 수 있는지 테스트했습니다. llm 게임 생성 참고 게임 평가자 플레이어 경험 ai 일반·에이전트">
+  <h3>AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?</h3>
+  <p class="tldr">LLM이 AAA 게임을 하나의 명령으로 만들 수 있는지 테스트했습니다.</p>
+  <div class="badges"><span class="badge">인공지능</span>
+    <span class="pop">👍 112</span><span class="kw">LLM</span><span class="kw">게임 생성</span><span class="kw">참고 게임</span><span class="date">2026.11.28</span></div>
+</a></div><footer>arXiv · Hugging Face 트렌딩 기반 자동 선별</footer><script>
+function doSearch(){var q=document.getElementById('search').value.toLowerCase().trim();
+document.querySelectorAll('.field').forEach(function(f){var any=0;
+f.querySelectorAll('.card').forEach(function(c){var ok=!q||c.dataset.search.indexOf(q)>-1;
+c.style.display=ok?'block':'none';if(ok)any++;});
+f.style.display=any?'block':'none';});}
+</script>
+</div>
+</body>
+</html>

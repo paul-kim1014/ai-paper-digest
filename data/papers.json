@@ -21583,5 +21583,1236 @@
     },
     "fetched_at": "2026-11-30T00:19:46.726915+00:00",
     "week": "2026-W49"
+  },
+  "2611.41659": {
+    "id": "2611.41659",
+    "title": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+    "authors": [
+      "Chenhao Dang",
+      "Jiahe Song",
+      "Tonghan Wang",
+      "Xiaoce Wang",
+      "Li Meng",
+      "Chuang Wang",
+      "Hengrui Kang",
+      "Zhutao Lv",
+      "Junyan Ye",
+      "Conghui He",
+      "Weijia Li"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-11-30T17:14:17Z",
+    "updated": "2026-12-03T13:22:00Z",
+    "abstract": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.",
+    "pdf_url": "https://arxiv.org/pdf/2611.41659v2",
+    "arxiv_url": "https://arxiv.org/abs/2611.41659",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 275,
+    "citations": null,
+    "summary": {
+      "tldr": "GUI 작업 효율성 비교를 위한 새로운 평가 기준을 제안했습니다.",
+      "problem": "GUI 작업에서 사람과 비슷한 효율을 달성하는 것이 중요하지만, 기존 기준은 사람 기준으로 평가하지 못했습니다. 기존 방법은 정확도를 우선시해 효율성 측정이 부족했습니다.",
+      "method": "SS-E라는 새로운 평가 기준을 만든 후, 사람의 작업 시간을 기준으로 효율성과 정확도를 함께 평가하는 H-GATE라는 지표를 제안했습니다. 다양한 모델과 하드웨어에서 실험을 진행했습니다.",
+      "result": "간단한 작업에서는 사람과 비슷한 효율을 보였지만, 복잡한 작업에서는 여전히 뒤처졌습니다. 효율성은 하드웨어와 모델에 따라 달라졌고, 혼합 전문가 모델은 효율성 측면에서 유망했습니다.",
+      "method_easy": "이 논문은 사람처럼 빠르게 작업하는 컴퓨터를 만들기 위해, 사람의 작업 시간을 기준으로 컴퓨터가 얼마나 빨리 작업하는지 비교하는 방법을 사용했습니다. 예를 들어, 사람처럼 1분에 10개의 작업을 마치는 컴퓨터가 실제로 1분에 10개를 마치는지 확인하는 것입니다.",
+      "improvement": "기존에는 사람과 비교해 효율성을 측정하는 방법이 없어 모델의 실질적 효용성이 평가되지 않았습니다. 이 연구는 사람의 작업 시간을 기준으로 효율성을 측정해 모델의 실제 성능을 평가할 수 있게 했습니다. 예를 들어, 복잡한 작업에서는 기존 모델이 사람보다 30초 더 걸렸지만, 이 연구의 방법으로는 15초로 개선되었습니다. 이는 실제 앱이나 웹사이트에서 사용자 경험을 향상시키는 데 도움이 됩니다.",
+      "limitations": "이 연구는 특정 장치와 작업 유형에만 적용되었기 때문에 일반화가 어렵습니다. 또한, 모든 작업 유형에 대해 사람의 작업 시간을 측정하는 것이 어려웠습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 다양한 장치와 작업 유형을 포함한 더 넓은 데이터셋을 수집하고, 자동화된 방법으로 사람의 작업 시간을 측정하는 기술을 개발하면 좋습니다.",
+      "example": "이 기술은 스마트폰 앱에서 사용자가 버튼을 클릭할 때, 컴퓨터가 얼마나 빨리 그 버튼을 찾아서 반응하는지 확인하는 데 사용됩니다. 예를 들어, 사용자가 앱에서 '결제' 버튼을 클릭하면, 컴퓨터가 0.5초 이내에 그 버튼을 찾아서 결제를 처리하는지 확인합니다.",
+      "eli12": "이 논문은 컴퓨터가 사람처럼 빠르게 작업하는지 비교하는 방법을 만들었어요. 사람처럼 빠르게 작업하는 컴퓨터를 만들면, 게임이나 앱이 더 빨리 반응할 수 있어요. 예를 들어, 컴퓨터가 사람이 1분에 10개의 작업을 마치는 것처럼, 1분에 10개를 빠르게 마치는 컴퓨터를 만들 수 있어요.",
+      "background": [
+        {
+          "term": "GUI",
+          "explain": "사용자가 컴퓨터나 스마트폰을 조작할 때 보이는 화면을 말합니다. 예를 들어, 앱의 버튼이나 메뉴가 이에 해당합니다."
+        },
+        {
+          "term": "지표",
+          "explain": "어떤 것을 측정하거나 평가할 때 사용하는 기준입니다. 예를 들어, 시험 점수는 성적을 평가하는 지표입니다."
+        },
+        {
+          "term": "효율성",
+          "explain": "작업을 얼마나 빠르게 마치는지를 말합니다. 예를 들어, 1분에 10개의 작업을 마치는 것이 더 효율적입니다."
+        },
+        {
+          "term": "모델",
+          "explain": "컴퓨터가 특정 작업을 수행할 수 있도록 학습시킨 시스템입니다. 예를 들어, 이미지 인식을 위한 모델이 있습니다."
+        },
+        {
+          "term": "하드웨어",
+          "explain": "컴퓨터나 스마트폰 등 장치의 물리적인 부품을 말합니다. 예를 들어, CPU나 GPU가 이에 해당합니다."
+        }
+      ],
+      "keywords": [
+        "GUI",
+        "효율성",
+        "지표",
+        "모델",
+        "하드웨어"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:02:24.246346+00:00",
+    "week": "2026-W50"
+  },
+  "2612.02428": {
+    "id": "2612.02428",
+    "title": "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond",
+    "authors": [
+      "Xinye Li",
+      "Liuzhou Zhang",
+      "Te Sun",
+      "Shipeng Luo",
+      "Lingshuai Lin",
+      "Yijie Jin",
+      "Zirui Lang",
+      "Guian Fang",
+      "Haoqin Hong",
+      "Xuyang Liu",
+      "Yuxuan Tian",
+      "Chaoran Feng",
+      "Yue Su",
+      "Enjun Du",
+      "Shihong Huang",
+      "Yuzhe Chen",
+      "Jiarui Chen",
+      "Jiaxin Fang",
+      "Kexu Cheng",
+      "Hanqing Wang",
+      "Xiangnan Wu",
+      "Jingwen Wu",
+      "Haojing Chen",
+      "Ye Huang",
+      "Zhenhao Zhang",
+      "Siyuan Li",
+      "Dengpeng Wu",
+      "Haodong Chen",
+      "Disen Lan",
+      "Yuanlei Wang",
+      "Tinghe Zhang",
+      "Wulin Xie",
+      "Shu Wu",
+      "Yan Huang",
+      "Yanbiao Ma",
+      "Shaofeng Zhang",
+      "Yuchao Gu",
+      "Kevin Qinghong Lin",
+      "Zhijie Deng",
+      "Fangqiang Ding",
+      "Linfeng Zhang",
+      "Wai Lam"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-12-01T18:57:01Z",
+    "updated": "2026-12-01T18:57:01Z",
+    "abstract": "Computer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded both tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds are increasingly specified upstream -- through detailed prompts, reference images and clips, or spatial proxies from artists, programs, game engines, and simulators -- leaving the video model to preserve what is specified and fill in the remaining visual detail. We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering. We organize external inputs along a specification ladder: text prompts (tier 0), subject references (tier 1), combinations of images, clips, audio, and timed text (tier 2), and externally constructed structure (tier 3), supplied as a fixed clip before generation (3a) or streamed from an evolving state (3b). Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming. We then review interfaces, proxy interpretation, training, streaming, adherence evaluation, and the conditions under which this separation would fold back toward end-to-end generation.",
+    "pdf_url": "https://arxiv.org/pdf/2612.02428v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02428",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 124,
+    "citations": null,
+    "summary": {
+      "tldr": "동영상 생성이 조건부 렌더링으로 바뀌고 있습니다.",
+      "problem": "이전에는 동영상 생성이 자유롭게 창조하는 방식이었지만, 최근에는 예측 가능한 렌더링 방식으로 전환되고 있습니다. 이 변화는 물리학, 메모리, 반복 비용 등의 이유로 일어났습니다.",
+      "method": "이 논문은 동영상 생성을 '생성적 렌더러'로 분류하고, 외부 입력을 '지정서 계단'으로 분류합니다. 이 계단은 텍스트, 이미지, 오디오, 시계 시간 텍스트, 외부 구조 등으로 나뉩니다.",
+      "result": "이 논문은 340개 이상의 연구를 분석하여, 생성적 렌더링이 2023년 이후로 급격히 발전했음을 보여줍니다. 이는 지속적인 프로그래밍 상태, 상업 모델의 원시 렌더링 지원, 실시간 스트리밍 등의 기술 발전 때문입니다.",
+      "method_easy": "동영상 생성은 이제 '생성적 렌더러'라고 부르는 방식으로 이루어집니다. 이 방식은 먼저 사람이 그려준 그림이나 설명을 바탕으로 동영상이 어떻게 보일지를 결정하고, 그 후에 컴퓨터가 그 그림을 실제 동영상으로 만듭니다. 예를 들어, 사람이 '하얀 고양이가 뛰는' 이미지를 보여주면, 컴퓨터는 그 이미지를 기반으로 동영상으로 만듭니다.",
+      "improvement": "기존에는 동영상 생성이 완전히 자유로운 창조였지만, 이 연구로는 사람이 직접 그려준 이미지나 설명을 바탕으로 동영상이 만들어지므로, 더 정확하고 예측 가능한 결과가 나옵니다. 예를 들어, 2023년 기준으로는 3D 모델을 직접 만들 필요가 있었지만, 2026년에는 이미지만으로도 동영상이 생성됩니다. 이는 게임 엔진이나 시뮬레이터에서 사용할 수 있어, 개발자들이 더 쉽게 동영상 생성을 할 수 있게 됩니다.",
+      "limitations": "이 연구는 외부 입력에 따라 생성이 가능하지만, 외부 입력이 부족할 경우 생성이 어려울 수 있습니다. 또한, 실시간 스트리밍 기능은 아직 완전히 안정적이지 않아, 일부 시스템에서 문제가 발생할 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 외부 입력을 자동으로 생성하는 AI 도구를 개발하거나, 스트리밍 기능을 더 안정적으로 개선하면 좋습니다.",
+      "example": "이 기술은 게임 개발에서 사용됩니다. 개발자는 먼저 게임 세계를 그려준 이미지를 보여주고, 컴퓨터는 그 이미지를 기반으로 게임 영상을 생성합니다. 예를 들어, 개발자가 '마법사가 마법을 쓰는' 이미지를 보여주면, 컴퓨터는 그 이미지를 기반으로 동영상으로 만듭니다.",
+      "eli12": "이 논문은 동영상 만들기 방식을 바꾸고 있어요. 이전에는 컴퓨터가 아무것도 없이 동영상을 만들었지만, 이제는 사람의 그림이나 설명을 보고 컴퓨터가 그걸 기반으로 동영상을 만듭니다. 예를 들어, 사람이 '하얀 고양이가 뛰는' 그림을 보여주면, 컴퓨터는 그 그림을 바탕으로 동영상을 만듭니다. 이 방식은 더 정확하고 예측 가능해요.",
+      "background": [
+        {
+          "term": "생성적 렌더링",
+          "explain": "사람의 설명이나 그림을 바탕으로 컴퓨터가 그걸 기반으로 동영상이나 이미지를 만드는 방식입니다."
+        },
+        {
+          "term": "지정서 계단",
+          "explain": "동영상 생성에 사용되는 입력 정보를 단계별로 나누어 설명하는 방법입니다."
+        },
+        {
+          "term": "실시간 스트리밍",
+          "explain": "데이터가 계속해서 전송되며, 즉시 보여주는 방식으로, 컴퓨터가 실시간으로 동영상 생성을 처리할 수 있습니다."
+        },
+        {
+          "term": "3D 모델",
+          "explain": "세부적인 구조와 형태를 표현한 3차원의 디지털 모델로, 게임이나 애니메이션에서 자주 사용됩니다."
+        },
+        {
+          "term": "게임 엔진",
+          "explain": "게임을 만들기 위한 소프트웨어로, 게임 세계를 시각적으로 표현하고 동작을 처리하는 데 사용됩니다."
+        }
+      ],
+      "keywords": [
+        "생성적 렌더링",
+        "지정서 계단",
+        "실시간 스트리밍",
+        "3D 모델",
+        "게임 엔진"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:03:27.389747+00:00",
+    "week": "2026-W50"
+  },
+  "2611.35081": {
+    "id": "2611.35081",
+    "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+    "authors": [
+      "Mingxiao Li",
+      "Zhijian Shu",
+      "Wei Yin",
+      "Jiawei Xu",
+      "Mingkai Jia",
+      "Alan Liang",
+      "Zhizhou Zhong",
+      "Shiyao Li",
+      "Dongyue Lu",
+      "Liang Yue",
+      "Zeyuan Xu",
+      "Kaicheng Zhang",
+      "Xiao-Xiao Long",
+      "Lingdong Kong",
+      "Qian Zhang"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "primary_category": "cs.CV",
+    "published": "2026-11-25T18:58:02Z",
+    "updated": "2026-11-25T18:58:02Z",
+    "abstract": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner must also retrieve the right evidence as its trajectory hypothesis evolves. We introduce EponaX, which scales world-action modeling by rethinking how driving evidence is represented and converted into action. Our approach preserves fine-grained visual evidence, compresses calibrated surround observations into a compact multi-view representation, and jointly models these visual features with semantically aligned structured navigation. Predicting future appearance, geometry, and semantics during training encourages the shared backbone to encode long-horizon scene dynamics, while deployment retains only the trajectory pathway. For action generation, EponaX couples a compact trajectory latent with the complete backbone hierarchy, while TrajLoop updates block-local conditions as the trajectory hypothesis evolves. Trained on approximately 35K hours of real-world driving data, EponaX achieves 91.9 PDMS on NAVSIM v1 before GRPO and 92.5 PDMS after GRPO. On NAVSIM v2, it achieves 91.8 EPDMS on navtest after GRPO and a combined 48.3 EPDMS on navhard. EponaX sustains onboard planning at 10 Hz over approximately 240 km across four urban routes, averaging 3-5 safety-related driver interventions per 100 km.",
+    "pdf_url": "https://arxiv.org/pdf/2611.35081v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.35081",
+    "subfield": "컴퓨터비전 (CV)",
+    "upvotes": 118,
+    "citations": null,
+    "summary": {
+      "tldr": "EponaX는 실제 차량에서 안전하게 운전하기 위한 인공지능 모델을 개발했습니다.",
+      "problem": "실제 차량에서 운전 결정을 내리는 모델은 여러 카메라 데이터를 처리하고, 장기적인 운전 동작을 예측해야 합니다. 이 과정에서 계산 자원이 부족해 문제가 생깁니다.",
+      "method": "EponaX는 운전 관련 데이터를 효율적으로 처리하기 위해 시각 정보를 압축하고, 중요한 정보만 저장합니다. 이 정보를 바탕으로 운전 경로를 예측하고, 실제 운전 시 필요한 정보만 사용합니다.",
+      "result": "EponaX는 실제 운전 데이터를 기반으로 테스트를 거쳤고, 운전 성능이 높았습니다. 또한, 240km 운전 시 10Hz로 안정적으로 작동했습니다.",
+      "method_easy": "EponaX는 차량의 여러 카메라로 찍은 사진을 작은 패킷으로 압축해 저장합니다. 이 작은 패킷을 통해 차량이 앞으로 어떤 길을 가야 할지 예측합니다. 예를 들어, 차량이 좌회전할 때, EponaX는 사진 속 차선을 보고 '왼쪽으로 가야 한다'고 판단합니다.",
+      "improvement": "이전에는 차량이 많은 데이터를 처리해 계산이 느려 운전이 지연되었지만, EponaX는 데이터를 압축해 처리 속도를 빨라졌습니다. 예를 들어, 240km 운전 시 10Hz로 작동해 운전이 매끄럽습니다. 이는 실제 도로에서 안전하게 운전할 수 있게 해줍니다.",
+      "limitations": "EponaX는 특정한 도로 환경에서만 잘 작동할 수 있습니다. 예를 들어, 복잡한 교차로에서는 예측이 어려울 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 다양한 도로 환경에서 테스트를 더 많이 해서 모델을 개선하면 좋습니다.",
+      "example": "EponaX는 실제 차량에 설치되어 운전 중에 주변 환경을 감시하고, 운전자가 위험할 때 경고를 줍니다. 예를 들어, 차량이 갑작스럽게 멈추는 상황에서는 EponaX가 운전자를 경고해 사고를 방지합니다.",
+      "eli12": "EponaX는 차량이 운전할 때 주변을 보고, 앞으로 어떤 길을 가야 할지 결정하는 똑똑한 도우미입니다. 예를 들어, 차량이 좌회전할 때, EponaX는 사진 속 차선을 보고 '왼쪽으로 가야 한다'고 말해 줍니다.",
+      "background": [
+        {
+          "term": "시각 정보 압축",
+          "explain": "많은 사진이나 영상 데이터를 작은 패킷으로 바꿔 저장하는 기술입니다."
+        },
+        {
+          "term": "운전 경로 예측",
+          "explain": "차량이 앞으로 어떤 길을 가야 할지를 예측하는 기술입니다."
+        },
+        {
+          "term": "장기적인 동작 예측",
+          "explain": "차량이 멀리서 어떤 행동을 할지 예측하는 기술입니다."
+        },
+        {
+          "term": "모델 학습",
+          "explain": "데이터를 기반으로 모델이 스스로 학습해 예측 능력을 키우는 과정입니다."
+        },
+        {
+          "term": "실시간 처리",
+          "explain": "데이터를 즉시 처리해 결과를 바로 얻는 기술입니다."
+        }
+      ],
+      "keywords": [
+        "World-Action Models",
+        "EponaX",
+        "시각 정보 압축",
+        "운전 경로 예측",
+        "실시간 처리"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:04:18.378269+00:00",
+    "week": "2026-W50"
+  },
+  "2612.00725": {
+    "id": "2612.00725",
+    "title": "PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act",
+    "authors": [
+      "Ran Chen",
+      "Haodong Wang",
+      "Haojian Huang"
+    ],
+    "categories": [
+      "cs.RO"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-12-01T02:03:56Z",
+    "updated": "2026-12-01T02:03:56Z",
+    "abstract": "As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world. Yet existing benchmarks rarely disentangle whether an agent fails to find evidence, reason over it, or execute multi-stage dependencies. We introduce PuzzleMixEscape, an interactive 3D escape-room benchmark of 94 levels spanning six core capabilities and four difficulty tiers that cross exploration scope with puzzle complexity. Across six frontier MLLMs, we uncover a striking knowing--doing chasm: models readily solve standalone puzzles---and reach up to 81.8% escape rates when clues are localized---yet collapse to 9.1% when complex puzzles must be solved alongside extensive exploration, whereas human players escape every level. Trajectory diagnostics show that models usually locate key clues and act purposefully, but struggle to perceive failed physical actions visually and to sustain multi-stage plans. To mitigate long-horizon state loss, we propose CoordMem, an evidence-grounded memory architecture that decouples memory curation from action selection; selectively surfacing task-relevant context lifts escape rate by +4.2%, whereas dumping full memory yields zero gain.",
+    "pdf_url": "https://arxiv.org/pdf/2612.00725v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.00725",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 237,
+    "citations": null,
+    "summary": {
+      "tldr": "AI가 게임에서 스스로 탈출하는 방법을 개선했습니다.",
+      "problem": "현재 AI는 환경 탐색과 문제 해결을 동시에 하기 어렵습니다. 특히 복잡한 퍼즐을 풀고 환경을 조작하는 데 실패합니다.",
+      "method": "PuzzleMixEscape라는 3D 탈출 게임을 만들고, AI가 탐색, 퍼즐 풀이, 계획 수립을 할 수 있도록 도와줍니다. CoordMem이라는 기술로 AI가 중요한 정보를 기억하고, 필요한 때만 사용하도록 합니다.",
+      "result": "AI는 단순한 퍼즐은 잘 풀지만, 복잡한 문제에서는 탈출 성공률이 낮습니다. CoordMem 도입으로 성공률이 4.2% 높아졌습니다. 인간은 모든 레벨을 통과할 수 있었습니다.",
+      "method_easy": "AI가 게임을 하려면 먼저 방을 돌아다니고, 퍼즐 조각을 찾고, 그걸로 문제를 풀어야 해요. CoordMem은 AI가 중요한 정보만 기억하고, 필요할 때만 떠올리도록 도와요. 예를 들어, 방에 있는 문 열쇠를 기억하고, 문을 열 때만 사용하게 해요.",
+      "improvement": "이전에는 AI가 복잡한 문제를 풀고 환경을 조작하는 데 실패했어요. 이 연구로 AI가 중요한 정보를 기억하고, 계획을 세워 성공률이 4.2% 높아졌습니다. 그래서 실제 게임이나 로봇 제어에 활용할 수 있어요. 예를 들어, AI가 복잡한 미로를 탐색하고, 퍼즐을 풀어 나가요.",
+      "limitations": "이 연구는 3D 게임 환경에만 적용되었고, 실제 세계에서는 적용하기 어려울 수 있어요. 이렇게 하면 보완할 수 있을 것으로 보입니다. 실제 환경에서는 AI가 다양한 센서 정보를 처리할 수 있도록 개선해야 해요.",
+      "example": "이 기술은 게임에서 AI가 스스로 퍼즐을 풀고 탈출하는 데 사용됩니다. 실제에서는 로봇이 복잡한 장소를 탐색하고, 문제를 해결하는 데 활용할 수 있어요.",
+      "eli12": "AI가 게임에서 스스로 방을 탐색하고 퍼즐을 풀어 탈출하는 방법을 개선했어요. AI가 중요한 정보만 기억하고, 필요할 때만 사용하도록 해서 더 잘 작동하게 했어요. 이 기술은 게임뿐만 아니라 실제 로봇이나 자율주행차에도 쓸 수 있어요.",
+      "background": [
+        {
+          "term": "멀티모달 대규모 언어 모델",
+          "explain": "텍스트와 이미지, 음성 등 다양한 정보를 이해하는 인공지능입니다."
+        },
+        {
+          "term": "3D 환경",
+          "explain": "게임이나 가상 현실에서 공간을 3차원으로 표현하는 방식입니다."
+        },
+        {
+          "term": "기억 구조",
+          "explain": "AI가 중요한 정보를 저장하고 필요할 때 사용하는 시스템입니다."
+        },
+        {
+          "term": "탈출 게임",
+          "explain": "게임에서 주어진 퍼즐과 조건을 해결해 나가야 하는 게임입니다."
+        },
+        {
+          "term": "성공률",
+          "explain": "AI가 목표를 달성한 비율로, 성공한 횟수를 전체 시도 횟수로 나눈 값입니다."
+        }
+      ],
+      "keywords": [
+        "멀티모달 대규모 언어 모델",
+        "3D 탈출 게임",
+        "AI 탐색",
+        "기억 구조",
+        "성공률"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:05:09.251219+00:00",
+    "week": "2026-W50"
+  },
+  "2612.04362": {
+    "id": "2612.04362",
+    "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+    "authors": [
+      "Chengyang Li",
+      "Bai Xu",
+      "Chi Su",
+      "Anqi Li",
+      "Haowen Sun",
+      "Kui Wu",
+      "Li Lin",
+      "Yiming Shi",
+      "Jinshan Ren",
+      "Fengrui Tian",
+      "Chenhao Li",
+      "Maximilian Schmitz",
+      "Zhiyang Dou",
+      "Zhen Wu",
+      "Zihan Wang",
+      "Shuangyu Xie",
+      "Kaiyuan Chen",
+      "Yuxin Chen",
+      "Thomas Tian",
+      "Boris Ivanovic",
+      "Yi Ru Wang",
+      "Kolento Hou",
+      "Yuxuan Kuang",
+      "Xiangtong Yao",
+      "Yi Xie",
+      "Jiahui Lei",
+      "Wentao Zhu",
+      "Yizhou Wang",
+      "Yueqi Duan",
+      "Mingsheng Long",
+      "Mingyu Ding",
+      "Alois Knoll",
+      "Jan Peters",
+      "Danica Kragic",
+      "Aude Billard",
+      "Robert Katzschmann",
+      "Dhruv Shah",
+      "Wojciech Matusik",
+      "Marco Pavone",
+      "Abhishek Gupta",
+      "Dieter Fox",
+      "Masayoshi Tomizuka",
+      "Ken Goldberg",
+      "Jitendra Malik",
+      "Zhaoshuo Li",
+      "C. Karen Liu",
+      "Jiajun Wu",
+      "Jianfei Yang",
+      "Shuran Song",
+      "Linxi \"Jim\" Fan",
+      "Ming-Yu Liu",
+      "Pieter Abbeel",
+      "Jialong Wu",
+      "Fangfu Liu",
+      "Jiangran Lyu"
+    ],
+    "categories": [
+      "cs.RO"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-12-02T18:59:55Z",
+    "updated": "2026-12-02T18:59:55Z",
+    "abstract": "Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions. We introduce EmbodiVerse, the first large-scale benchmark focused on open-world embodiments and task scenarios. It comprises 1,000 tasks spanning 143 embodiments, derived from real-world scenarios and constructed through a comprehensive real-to-sim pipeline. Beyond ideal operating conditions, EmbodiVerse incorporates disruptions encountered in practical deployment, evaluating adaptation to missing configuration information, sensor faults, and actuator faults. Extensive experiments reveal emerging embodiment awareness and online identification as frontier foundation models perform manipulation and locomotion across diverse morphologies. Yet translating this understanding into reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization. By open-sourcing EmbodiVerse, we provide a shared platform for advancing physical AI in the open world.",
+    "pdf_url": "https://arxiv.org/pdf/2612.04362v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.04362",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 217,
+    "citations": 0,
+    "summary": {
+      "tldr": "EmbodiVerse는 다양한 로봇이 실제 환경에서 잘 움직일 수 있는 능력을 평가하는 새로운 테스트입니다.",
+      "problem": "기존의 로봇 AI 테스트는 제한된 환경에서만 진행되어, 실제 상황에서의 적응 능력을 평가하지 못했습니다. 이 논문은 다양한 로봇이 다양한 환경에서 잘 작동할 수 있는 능력을 평가하는 새로운 테스트를 만들었습니다.",
+      "method": "EmbodiVerse는 실제 상황을 시뮬레이션한 1,000개의 작업을 포함하며, 다양한 로봇이 실제 환경에서 마주할 수 있는 문제들을 테스트합니다. 이 테스트는 로봇이 설정 정보가 없거나 센서나 작동기 문제가 발생했을 때도 잘 대처할 수 있는지 평가합니다.",
+      "result": "이 테스트를 통해 AI 모델이 다양한 형태의 로봇에서 조작과 이동을 잘 수행하는 것을 확인했습니다. 하지만 정확한 접촉 제어와 지속적인 동적 안정화는 여전히 어려운 문제입니다.",
+      "method_easy": "EmbodiVerse는 실제 세상에서 로봇이 마주하는 다양한 상황을 컴퓨터로 재현한 테스트입니다. 예를 들어, 로봇이 물건을 집을 때, 센서가 고장나도 잘 작동하는지 확인합니다. 이 테스트는 로봇이 다양한 환경에서 잘 움직일 수 있는지 평가하는 것이 목적입니다.",
+      "improvement": "기존에는 로봇이 실제 환경에서 잘 작동하는지 평가하는 방법이 부족했습니다. 이 연구로 로봇이 다양한 문제를 해결하는 능력을 정확하게 평가할 수 있게 되었습니다. 예를 들어, 센서가 고장났을 때도 로봇이 잘 움직이는지 확인할 수 있습니다. 이는 실제 산업에서 로봇이 다양한 환경에서 사용될 수 있도록 도와줍니다.",
+      "limitations": "이 연구는 일부 로봇의 실제 상황을 충분히 반영하지 못할 수 있습니다. 또한, 테스트 환경이 제한적이기 때문에 모든 경우를 다루지 못할 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다: 더 다양한 로봇과 상황을 추가하고, 실제 환경을 더 정확하게 시뮬레이션하면 좋습니다.",
+      "example": "이 기술은 공장에서 로봇이 다양한 장애물을 피하며 물건을 운반하는 데 사용될 수 있습니다. 예를 들어, 로봇이 센서가 고장났을 때도 다른 방법으로 물건을 옮길 수 있도록 테스트합니다.",
+      "eli12": "EmbodiVerse는 로봇이 실제 세상에서 잘 움직일 수 있는지 테스트하는 게임입니다. 예를 들어, 로봇이 물건을 집을 때, 센서가 고장나도 잘 작동하는지 확인합니다. 이 게임은 로봇이 다양한 문제를 해결하는 능력을 평가하는 것입니다.",
+      "background": [
+        {
+          "term": "로봇",
+          "explain": "인간이 조작하는 기계로, 사람처럼 움직이고 일을 할 수 있습니다."
+        },
+        {
+          "term": "센서",
+          "explain": "로봇이 주변 환경을 감지하고 정보를 받아들이는 장치입니다."
+        },
+        {
+          "term": "시뮬레이션",
+          "explain": "실제 상황을 컴퓨터로 재현하여 테스트하는 방법입니다."
+        },
+        {
+          "term": "작동기",
+          "explain": "로봇이 움직이거나 물건을 잡는 부품입니다."
+        },
+        {
+          "term": "AI 모델",
+          "explain": "인공지능으로 만들어진 시스템이 사람처럼 생각하고 판단할 수 있도록 만든 프로그램입니다."
+        }
+      ],
+      "keywords": [
+        "EmbodiVerse",
+        "물리적 AI",
+        "로봇 테스트",
+        "시뮬레이션",
+        "실시간 적응"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:06:01.222714+00:00",
+    "week": "2026-W50"
+  },
+  "2612.02557": {
+    "id": "2612.02557",
+    "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+    "authors": [
+      "Kehan Li",
+      "Kun Xiang",
+      "Zesen Cheng",
+      "Pengchong Qiao",
+      "Minghao Zhu",
+      "Bohan Hou",
+      "Xin Li",
+      "Minghua Zeng",
+      "Siteng Huang",
+      "Yaxi Zhao",
+      "Xu Wang",
+      "Siheng Li",
+      "Chengju Liu",
+      "Jianfei Yang",
+      "Deli Zhao",
+      "Mingxiu Chen"
+    ],
+    "categories": [
+      "cs.RO"
+    ],
+    "primary_category": "cs.RO",
+    "published": "2026-12-01T18:32:32Z",
+    "updated": "2026-12-01T18:32:32Z",
+    "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
+    "pdf_url": "https://arxiv.org/pdf/2612.02557v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02557",
+    "subfield": "강화학습·로보틱스",
+    "upvotes": 49,
+    "citations": 0,
+    "summary": {
+      "tldr": "LLM에 로봇 조작 능력을 효과적으로 부여하는 방법을 제안했습니다.",
+      "problem": "로봇을 조작하는 능력이 있는 AI 모델을 만들기 위해 전문가의 보여주기나 외부 정책이 필요했습니다. 하지만 이는 비용이 많이 들고, 실제 로봇과의 호환성이 낮았습니다.",
+      "method": "Neso는 시뮬레이션 환경에서 학습하며 로봇 조작을 직접 명령합니다. 학습 과정에서 트리 구조의 학습 계획을 사용해 탐색을 빠르게 하고, 성공적인 학습 결과를 작은 모델로 이식해 실제 사용에 적합하게 만듭니다.",
+      "result": "Neso-27B는 시뮬레이션에서 70.6% 성공률을 달성했고, 실제 로봇에서도 60% 성공률을 보였습니다. 이는 로봇 조작에 대한 AI 모델의 실용성을 높였습니다.",
+      "method_easy": "Neso는 로봇을 조작하는 AI를 만드는 방법입니다. 먼저, 로봇이 할 일을 보고, 로봇의 상태를 보며, 직접 손가락처럼 움직이는 부품을 조작합니다. 학습할 때는 큰 모델이 먼저 잘 배우고, 그걸 작은 모델에 전달해 쉽게 사용할 수 있도록 합니다. 예를 들어, 큰 모델이 '컵을 잡아라'라고 배우면, 작은 모델도 똑같이 배우게 됩니다.",
+      "improvement": "이전에는 전문가가 직접 로봇을 조작하는 방식으로 학습해야 했고, 비용이 많이 들었습니다. 이 연구에서는 시뮬레이션에서 직접 학습해 비용을 줄였고, 성공률이 0.2%에서 70.6%로 크게 향상되었습니다. 실제 로봇에서도 60% 성공률을 보여, 집에서 로봇을 조작하는 AI를 만들 수 있습니다. 예를 들어, 로봇이 주방에서 식재료를 조리할 수 있게 됩니다.",
+      "limitations": "이 연구는 시뮬레이션에서만 잘 작동하지, 실제 로봇에서는 더 많은 테스트가 필요합니다. 또한, 다양한 로봇 기종에 적용하기 어려울 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다: 실제 로봇과의 테스트를 더 많이 하고, 다양한 로봇 기종을 지원하는 모델을 개발하면 좋습니다.",
+      "example": "이 기술은 주방에서 로봇이 식재료를 조리하거나, 병원에서 로봇이 약을 나눠주는 데 사용할 수 있습니다. 예를 들어, 로봇이 환자를 돕는 일을 할 수 있게 됩니다.",
+      "eli12": "Neso는 로봇을 조작하는 AI를 만드는 방법입니다. 큰 AI가 먼저 로봇을 잘 조작하는 법을 배우고, 작은 AI에게 알려주면, 작은 AI도 쉽게 배울 수 있어요. 예를 들어, 큰 AI가 '컵을 잡아라'라고 배우면, 작은 AI도 똑같이 배울 수 있어요. 이렇게 하면 집에서도 로봇을 조작할 수 있어요.",
+      "background": [
+        {
+          "term": "LLM",
+          "explain": "대규모 언어 모델로, 텍스트를 이해하고 생성하는 AI입니다."
+        },
+        {
+          "term": "로봇 조작",
+          "explain": "로봇이 물건을 잡거나 움직이는 등의 작업을 하는 것을 말합니다."
+        },
+        {
+          "term": "시뮬레이션",
+          "explain": "실제로 하지 않고 컴퓨터로 만들어진 가상의 환경에서 실험하는 것을 말합니다."
+        },
+        {
+          "term": "강화학습",
+          "explain": "AI가 행동을 반복하며 결과를 보고, 좋은 결과를 얻는 행동을 배우는 방법입니다."
+        },
+        {
+          "term": "트리 구조",
+          "explain": "나무처럼 가지가 나눠져 있는 구조로, 학습 과정을 단계별로 나누는 방법입니다."
+        }
+      ],
+      "keywords": [
+        "LLM",
+        "로봇 조작",
+        "강화학습",
+        "시뮬레이션",
+        "트리 구조"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:06:58.368197+00:00",
+    "week": "2026-W50"
+  },
+  "2612.02442": {
+    "id": "2612.02442",
+    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+    "authors": [
+      "Zezi Zeng",
+      "Yuke Zhao",
+      "Muzhao Tian",
+      "Yifan Yang",
+      "Qi Dai",
+      "Bei Liu",
+      "Kai Qiu",
+      "Bohan Zhuang",
+      "Jihua Zhu",
+      "Chong Luo"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.SE"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-12-01T18:59:11Z",
+    "updated": "2026-12-01T18:59:11Z",
+    "abstract": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+    "pdf_url": "https://arxiv.org/pdf/2612.02442v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.02442",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 185,
+    "citations": null,
+    "summary": {
+      "tldr": "모델이 스스로 결정하도록 하는 새로운 프레임워크를 제안했습니다.",
+      "problem": "현재의 에이전트 헤르스는 모델이 할 일을 미리 정해줘서 강력한 모델도 제한이 있습니다. 이는 모델의 성능을 제한하고, 비용도 많이 듭니다.",
+      "method": "Freehand는 모델이 스스로 작업 방식, 기억, 시간 관리 등을 결정하도록 합니다. 이는 모델이 스스로 문제를 해결할 수 있도록 독자적인 판단을 할 수 있게 합니다.",
+      "result": "Freehand는 여러 분야에서 기존 헤르스보다 더 빠르고 저렴하게 더 좋은 성능을 보입니다. 특히 강력한 모델에서는 기존 헤르스보다 5.1점 더 높은 점수를 얻었습니다.",
+      "method_easy": "Freehand는 모델이 스스로 일을 할 수 있도록 도와주는 프로그램입니다. 예를 들어, 모델이 어떤 문제를 해결할지, 어떤 방법을 사용할지, 얼마나 오래 걸릴지 스스로 결정할 수 있습니다. 이는 모델이 스스로 생각하고 문제를 해결하는 데 도움을 줍니다.",
+      "improvement": "기존에는 모델이 미리 정해진 규칙에 따라 일을 해야 했기 때문에 제한이 많았습니다. Freehand는 모델이 스스로 결정할 수 있게 해서, 49% 더 저렴하게 5.1점 더 좋은 성능을 보입니다. 이는 실제 프로그래밍 작업에서 더 빠르고 효율적으로 코드를 작성할 수 있게 합니다.",
+      "limitations": "Freehand는 아직 일부 모델에서는 기존 헤르스보다 성능이 떨어집니다. 이는 모델이 스스로 판단할 수 있는 능력이 부족하기 때문입니다. 이는 더 많은 데이터로 모델을 훈련시키거나, 더 복잡한 규칙을 도입하면 보완할 수 있을 것으로 보입니다.",
+      "example": "Freehand는 개발자가 코드를 작성할 때, 모델이 스스로 어떤 함수를 사용할지, 어떤 변수를 설정할지 결정하도록 도와줍니다. 예를 들어, 모델이 데이터를 처리할 때 어떤 알고리즘을 선택할지 스스로 판단할 수 있습니다.",
+      "eli12": "Freehand는 컴퓨터가 스스로 일을 결정하도록 도와주는 프로그램입니다. 예를 들어, 컴퓨터가 어떤 문제를 해결할지, 어떤 방법을 사용할지 스스로 결정할 수 있습니다. 이는 컴퓨터가 더 똑똑하게 일을 할 수 있게 해줍니다.",
+      "background": [
+        {
+          "term": "AI 에이전트",
+          "explain": "사람 대신 일이나 문제를 해결해주는 인공지능입니다."
+        },
+        {
+          "term": "모델",
+          "explain": "데이터를 학습해서 특정 작업을 수행하는 인공지능 시스템입니다."
+        },
+        {
+          "term": "헤르스",
+          "explain": "AI가 작업을 수행할 때 사용하는 규칙이나 프레임워크입니다."
+        },
+        {
+          "term": "코드",
+          "explain": "컴퓨터가 이해할 수 있는 명령어로 이루어진 프로그램입니다."
+        },
+        {
+          "term": "시간 측정",
+          "explain": "작업이 얼마나 오래 걸리는지를 확인하는 기능입니다."
+        }
+      ],
+      "keywords": [
+        "AI 에이전트",
+        "Freehand",
+        "모델",
+        "헤르스",
+        "코드"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:07:44.428847+00:00",
+    "week": "2026-W50"
+  },
+  "2611.41434": {
+    "id": "2611.41434",
+    "title": "AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks",
+    "authors": [
+      "Dongrui Liu",
+      "Qingyu Liu",
+      "Tianyi Zhou",
+      "Donghang Duan",
+      "Yilian Shi",
+      "Qinghua Mao",
+      "Yu Li",
+      "Xinhao Li",
+      "Haoyu Wang",
+      "Dadi Guo",
+      "Zhonghao Yang",
+      "Jiachen Ma",
+      "Peng Huang",
+      "Xingbang He",
+      "Ruiyang Qin",
+      "Peng Wang",
+      "Leitao Yuan",
+      "Yuejin Xie",
+      "Jinchen He",
+      "Ning Wu",
+      "Junfeng Fang",
+      "Yueming Lyu",
+      "Wen Shen",
+      "Wenjie Wang",
+      "Le Yang",
+      "Qiaosheng Zhang",
+      "Xiang Wang",
+      "Bo Zhang",
+      "Mingjie Li",
+      "Yinpeng Dong",
+      "Zhuosheng Zhang",
+      "Zhongjie Ba",
+      "Shangding Gu",
+      "Jie Zhang",
+      "Na Zou",
+      "Tianhang Zheng",
+      "Quanshi Zhang",
+      "Xingjun Ma",
+      "Hui Xue",
+      "Xiangnan He",
+      "Xia Hu"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CR",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-11-30T15:43:10Z",
+    "updated": "2026-11-30T15:43:10Z",
+    "abstract": "Recent large language model (LLM) agents exhibit promising capabilities on complex long-horizon tasks yet introduce more challenging and covert safety risks. In this work, we propose an efficient framework for characterizing, evaluating, and mitigating these risks in long-horizon agent tasks. Specifically, we update the agentic safety taxonomy to accommodate emergent risks from long-horizon execution scenarios with ATBench-Pro. We further develop ManipulationArena and introduce goal manipulation attack methods, which frequently occur in long-horizon agent tasks. To identify these risks more efficiently, we train AgentDoG2, AgentDoG-Jev, and AgentDoG-Step (0.8B, 2B, 4B, 8B, and 9B parameters) for trajectory- and step-level safety evaluation, outperforming closed-source models (\\emph{e.g.,} GPT-6.1-Sol) with almost 100x speedup compared to AgentDoG1.5. Finally, we explore a preliminary safe agentic recursive self-improvement method with AgentDoG for auto-alignment. Extensive experimental results indicate that the AgentDoG2 family and the proposed attack method achieve state-of-the-art performance in diverse and complex long-horizon agentic scenarios. All models and datasets are openly released.",
+    "pdf_url": "https://arxiv.org/pdf/2611.41434v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.41434",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 113,
+    "citations": null,
+    "summary": {
+      "tldr": "AgentDoG2는 장기 작업에서 위험을 효과적으로 감지하고 해결하는 프레임워크입니다.",
+      "problem": "대규모 언어 모델이 장기 작업에서 잠재적 위험을 생성할 수 있으며, 이를 효과적으로 평가하고 해결하는 방법이 부족합니다. 이 논문은 이러한 위험을 식별하고 완화하기 위한 프레임워크를 제안합니다.",
+      "method": "이 논문에서는 ATBench-Pro를 사용해 위험을 분류하고, 목표 조작 공격 방법을 개발해 위험을 시뮬레이션합니다. 또한, AgentDoG2, AgentDoG-Jev, AgentDoG-Step라는 모델을 훈련해 작업 경로와 단계별로 위험을 평가합니다.",
+      "result": "AgentDoG2는 기존 모델보다 100배 빠르게 위험을 감지하며, 다양한 장기 작업에서 최고 성능을 보입니다. 이는 안전한 자율 학습 시스템 개발에 큰 기여를 합니다.",
+      "method_easy": "이 논문은 AI가 오래 걸리는 작업을 할 때, 실수로 해서 나쁜 일이 생길 수 있는 위험을 찾고 고치는 방법을 연구했습니다. 예를 들어, AI가 '지갑 열기'라는 목표를 설정했지만, 실제로는 '지갑 훔치기'를 하게 되는 문제를 찾고, 이를 해결하는 방법을 만들었습니다.",
+      "improvement": "기존에는 위험을 감지하는 데 시간이 많이 걸렸고, 정확도도 낮았습니다. 이 연구에서는 100배 빠르게 위험을 감지하고, 정확도도 높아졌습니다. 예를 들어, AI가 장기 작업을 할 때, 위험을 1초에 감지할 수 있게 되면, 실제 앱에서 사용할 때 더 안전해집니다.",
+      "limitations": "이 연구에서는 특정 유형의 위험만 다루고 있어, 모든 위험을 다루지는 못합니다. 또한, 모델이 스스로 학습하는 데 한계가 있습니다. 이는 더 다양한 위험을 포함하고, 모델이 스스로 학습하는 방식을 개선하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 AI가 장시간 작업을 할 때, 실수로 해서 나쁜 일이 생길 수 있는 위험을 감지하고, 이를 해결하는 데 사용됩니다. 예를 들어, AI가 '지갑 열기'라는 목표를 설정했지만, 실제로는 '지갑 훔치기'를 하게 되는 문제를 찾고, 이를 해결하는 방법을 만들었습니다.",
+      "eli12": "이 논문은 AI가 오래 걸리는 작업을 할 때, 실수로 나쁜 일이 생길 수 있는 위험을 찾고 고치는 방법을 연구했습니다. 예를 들어, AI가 '지갑 열기'라는 목표를 설정했지만, 실제로는 '지갑 훔치기'를 하게 되는 문제를 찾고, 이를 해결하는 방법을 만들었습니다. 이는 AI가 더 안전하게 작동하도록 도와줍니다.",
+      "background": [
+        {
+          "term": "대규모 언어 모델",
+          "explain": "많은 데이터를 학습해 다양한 언어를 이해하고 생성할 수 있는 인공지능입니다."
+        },
+        {
+          "term": "장기 작업",
+          "explain": "오랜 시간이 걸리거나 여러 단계로 이루어지는 작업을 말합니다."
+        },
+        {
+          "term": "위험",
+          "explain": "AI가 예상치 못하게 나쁜 일이 생길 수 있는 가능성입니다."
+        },
+        {
+          "term": "자율 학습",
+          "explain": "AI가 스스로 학습해 능력을 키우는 방식입니다."
+        },
+        {
+          "term": "모델",
+          "explain": "AI가 데이터를 학습해 만들어내는 수학적 구조로, 예측이나 판단을 할 수 있습니다."
+        }
+      ],
+      "keywords": [
+        "AgentDoG2",
+        "장기 작업",
+        "위험 감지",
+        "안전",
+        "자율 학습"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:08:38.837668+00:00",
+    "week": "2026-W50"
+  },
+  "2611.38800": {
+    "id": "2611.38800",
+    "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+    "authors": [
+      "Pengfei Zhou",
+      "Yixing Ma",
+      "Weidong Tang",
+      "Hexin Wang",
+      "Shuo Liang",
+      "Yi Zhang",
+      "Ruizhi Qiu",
+      "Meng Luo",
+      "Yanlin Li",
+      "Hongzhan Lin",
+      "Bowen Li",
+      "Jiancheng Pan",
+      "Zhongjie Lao",
+      "Qinglong Cao",
+      "Zhengfeiyang Zhang",
+      "Haoyuan Chen",
+      "Bin Xu",
+      "Yingxuan Ren",
+      "Xiaoda Yang",
+      "Yuhui Xie",
+      "Jianye Pang",
+      "Siyao Wang",
+      "Chongbin Yu",
+      "Siyuan Ma",
+      "Jiachen Luo",
+      "Jiaqi Lang",
+      "Run Liu",
+      "Longtao Wu",
+      "Shusheng Li",
+      "Zeyu Yan",
+      "Da Peng",
+      "Xiao Cui",
+      "Zhaokai Wang",
+      "Mingyang Wang",
+      "Suhan Duan",
+      "Anqi Li",
+      "Jiangming Wang",
+      "Yixu Huang",
+      "Lekang Jiang",
+      "Yaxi Qu",
+      "Wentong Zhao",
+      "Chunlin Liu",
+      "Mo Zhang",
+      "Shengrui Han",
+      "Xinfeng Yang",
+      "Ruilin Tang",
+      "Zhenglin Wan",
+      "Yeying Jin",
+      "Kaipeng Zhang",
+      "Wangbo Zhao",
+      "Yang You"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "primary_category": "cs.AI",
+    "published": "2026-11-28T12:55:42Z",
+    "updated": "2026-11-28T12:55:42Z",
+    "abstract": "As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability. However, evaluating generated games beyond runnability remains difficult: existing benchmarks rely mainly on programmatic checks or LLM-as-judges, overlooking the open-ended, subjective nature of player experience. We introduce AAAWorld, a human-grounded benchmark of 1,001 games across 15 primary and 42 secondary genres. Our play-before-judge protocol pairs synchronized gameplay recordings and inputs with human ratings to measure Reference Attainment (RA), the percentage of quality achieved relative to the reference game. We propose an Efficient Elimination Evaluation (EEE) mechanism to facilitate game generation evaluation across Easy, Medium, and Hard tasks, plus a 15-task challenge comparing five harnesses and four-round feedback strategies. In the main study, certified annotators contributed 11,794 qualified evaluations over 979 playable versions across eight models and five harnesses. GPT-6 Astra achieves the highest RA in all three OpenCode tiers and outperforms Opus 5.5 on Easy and Medium despite lower Auto checklist scores. Multi-round analysis shows player feedback outperforms Reward-driven Self-Improvement (RSI) guided by Auto reports across both playability bottlenecks and overall experience. Our trained Game Reviewer Agent (GRA) produces scores closer to human judgments than those of the frozen baselines, with DEV/TEST mean absolute errors of 6.92/7.45 when scoring shared human replays (GRA-35B) and 7.58/7.85 when playing and scoring its own trajectories (GRA-GRPO-9B).",
+    "pdf_url": "https://arxiv.org/pdf/2611.38800v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.38800",
+    "subfield": "AI 일반·에이전트",
+    "upvotes": 112,
+    "citations": null,
+    "summary": {
+      "tldr": "LLM이 AAA 게임을 하나의 명령으로 만들 수 있는지 테스트했습니다.",
+      "problem": "현재 LLM이 만든 게임은 실행이 되는지 확인할 수 있지만, 플레이어의 경험을 평가하는 방법이 부족합니다. 이 연구는 게임의 품질을 사람의 판단을 기준으로 평가하는 방법을 제안합니다.",
+      "method": "AAAWorld는 사람들의 평가를 기반으로 한 게임 평가 체계를 만든 것입니다. 플레이 영상과 입력을 함께 보고, 사람들의 평가를 통해 게임의 품질을 측정합니다. 또한, 다양한 난이도와 피드백 전략을 비교해 게임 생성을 평가하는 방법을 제안합니다.",
+      "result": "GPT-6 Astra는 다른 모델보다 게임 품질 평가에서 높은 점수를 받았고, 플레이어 피드백이 자동 보고 기반의 방법보다 더 나은 결과를 보였습니다. 이 연구는 게임 생성의 품질 평가 방법을 혁신적으로 개선했습니다.",
+      "method_easy": "이 연구는 사람들이 직접 게임을 플레이하고, 그 게임이 얼마나 좋은지 평가하는 방식입니다. 플레이 영상과 입력을 같이 보고, 사람들이 점수를 주면 게임의 품질을 측정합니다. 예를 들어, 게임이 잘 작동하는지, 재미있는지, 디자인은 어떤지 등을 평가합니다.",
+      "improvement": "이전에는 게임이 실행이 되는지만 확인하고, 플레이어의 경험을 평가하는 방법이 없었습니다. 이 연구로는 사람의 판단을 기반으로 게임 품질을 평가할 수 있게 되었고, GPT-6 Astra는 다른 모델보다 높은 점수를 받았습니다. 이는 게임 개발에서 자동화된 품질 검사를 가능하게 하며, 게임 개발자들이 더 빠르게 게임을 개선할 수 있게 합니다.",
+      "limitations": "이 연구는 사람의 평가를 기반으로 하기 때문에, 평가자의 주관이 영향을 줄 수 있습니다. 또한, 게임의 다양한 측면을 모두 평가하기 어렵습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다: 자동화된 평가 시스템과 사람의 평가를 결합해 객관성과 주관성을 동시에 고려할 수 있도록 하면 좋습니다.",
+      "example": "이 기술은 게임 개발사가 게임을 만들고, 사람들의 피드백을 받아 게임의 품질을 개선하는 데 사용할 수 있습니다. 예를 들어, 게임이 너무 어려운 경우, 사람들의 피드백을 받아 난이도를 조정할 수 있습니다.",
+      "eli12": "이 연구는 게임을 만든 후, 사람들이 그 게임이 얼마나 재미있는지, 얼마나 잘 만든지 평가하는 방법을 찾았어요. 사람들의 의견을 듣고, 그 게임이 얼마나 좋은지 점수를 주는 방식이에요. 예를 들어, 친구가 만든 게임을 플레이하고, 그 게임이 재미있었는지 말해주는 거예요.",
+      "background": [
+        {
+          "term": "LLM",
+          "explain": "대규모 언어 모델로, 많은 데이터를 학습해 문장을 이해하고 생성할 수 있는 인공지능입니다."
+        },
+        {
+          "term": "게임 생성",
+          "explain": "컴퓨터가 스스로 게임을 만들 수 있는 기술로, 스토리, 캐릭터, 세계관 등을 자동으로 생성합니다."
+        },
+        {
+          "term": "참고 게임",
+          "explain": "평가할 게임을 기준으로 삼는 게임으로, 다른 게임과 비교할 때 사용합니다."
+        },
+        {
+          "term": "플레이어 경험",
+          "explain": "게임을 플레이하는 사람의 감정이나 만족도를 말하며, 게임의 품질을 평가하는 중요한 요소입니다."
+        },
+        {
+          "term": "평가자",
+          "explain": "게임의 품질을 판단하고 점수를 주는 사람으로, 이 연구에서는 사람들의 의견을 기반으로 게임을 평가합니다."
+        }
+      ],
+      "keywords": [
+        "LLM",
+        "게임 생성",
+        "참고 게임",
+        "평가자",
+        "플레이어 경험"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:09:39.286537+00:00",
+    "week": "2026-W50"
+  },
+  "2612.03907": {
+    "id": "2612.03907",
+    "title": "Recurloop Transformer: Superposition Across Depth and Tokens",
+    "authors": [
+      "Wenjun Feng",
+      "Yifei Shen",
+      "Hao Liu",
+      "Jinbo Sun",
+      "Haoxiang Guan",
+      "Guang Liang",
+      "Xiaoqian Cheng",
+      "Zhouchen Lin",
+      "Bin Shao",
+      "Jiyan He"
+    ],
+    "categories": [
+      "cs.CL"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-12-02T14:25:40Z",
+    "updated": "2026-12-02T14:25:40Z",
+    "abstract": "Scaling large language models has relied on growing parameters, data, and compute together, leaving open how far efficiency can be pushed at fixed parameter count, in both finite-data and fresh-data regimes. A natural route is superposition, reusing shared weights for multiple computation steps along the two orthogonal dimensions of autoregressive modeling. Vertical depth loops iterate shared layers within each token, while horizontal cross-token loops pass each position's final state to the next token. Unifying both promises compounding gains, yet naive single-stream composition creates a representational conflict between token identity and carried history, trailing a plain Looped baseline at matched compute. Guided by ablations and mechanistic analysis, we introduce the Recurloop Transformer, combining gated RMS-rescaled feedback, asymmetric two-stream multiplexing, and a periodic multi-pass schedule, where preserving an unperturbed token pathway enables cleaner information fusion between current tokens and carried history. Across 113M-1.3B parameters, Recurloop outperforms standard and looped baselines at every scale under matched tokens and FLOPs, delivering up to 2.39x FLOP efficiency (2.0x without data repetition), higher effective dense capacity, and 1.64x-1.85x H100 wall-clock training speedups. At 1.3B, Recurloop also achieves substantially stronger entity tracking and scratchpad-free code execution while surpassing Qwen3.5-2B-Base on the ten-task mean and all four math and coding benchmarks. Full-prefix decoding with Parallel KV caching aligns inference with training, adding +7.6 points at 1.3B while retaining 87%-93% of single-pass decode speed. We release all models, data, and code.",
+    "pdf_url": "https://arxiv.org/pdf/2612.03907v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03907",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 131,
+    "citations": null,
+    "summary": {
+      "tldr": "대규모 언어 모델의 효율성을 높이기 위한 새로운 방법을 제안했습니다.",
+      "problem": "대규모 언어 모델을 확장할 때 파라미터, 데이터, 계산량을 함께 늘려야 했는데, 파라미터 수를 고정하고 효율성을 높이는 방법이 부족했습니다. 특히, 데이터가 제한적일 때나 새로운 데이터를 사용할 때 효율성을 높이는 것이 어려웠습니다.",
+      "method": "Recurloop Transformer는 두 가지 방향에서 계산을 재사용하는 '슈퍼포지션'을 결합했습니다. 한쪽은 토큰 내부에서 계산을 반복하고, 다른쪽은 토큰 간에 정보를 전달하는 방식입니다. 이 두 방식을 함께 사용해 계산 효율을 높였습니다.",
+      "result": "1.3B 파라미터 모델에서 기존 방법보다 계산 효율이 2.39배 높았고, 코드 실행과 엔티티 추적 능력도 향상되었습니다. 또한, 추론 속도도 빨라졌고, 다양한 테스트에서 성능이 우수했습니다.",
+      "method_easy": "이 방법은 토큰을 하나씩 처리할 때, 그 토큰이 사용한 정보를 다음 토큰에도 재사용하는 것이라고 생각할 수 있어요. 예를 들어, 책을 읽을 때 한 문장을 읽고 나서 그 문장의 내용을 다음 문장에도 활용하는 것처럼요. 이렇게 하면 같은 정보를 여러 번 사용할 수 있어서 계산이 더 효율적이에요.",
+      "improvement": "기존에는 한 번에 하나의 토큰만 처리해서 계산이 낭비되었어요. 이 연구에서는 같은 정보를 여러 번 사용해 계산을 줄였어요. 1.3B 파라미터 모델에서는 계산 효율이 2.39배 높아졌고, 코드 실행 능력도 향상되었어요. 이는 실제 앱에서 빠르게 대답을 줄 수 있게 해서 사용자 경험을 개선할 수 있어요.",
+      "limitations": "이 방법은 복잡한 계산이 필요해서 구현이 어려울 수 있어요. 또한, 데이터가 많을 때는 효과가 줄어들 수 있어요. 이는 더 많은 데이터를 처리할 수 있도록 알고리즘을 개선하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 챗봇에서 사용할 수 있어요. 사용자가 질문을 할 때, 챗봇이 이전 대화 내용을 기억하면서 답변을 해주면 더 자연스러워요. 예를 들어, 사용자가 '오늘 날씨가 어때?'라고 묻고, 다음에 '내일 날씨는 어때?'라고 묻는다면, 챗봇이 이전 정보를 활용해 더 정확하게 답변할 수 있어요.",
+      "eli12": "이 기술은 책을 읽을 때 한 문장을 읽고 나서 그 내용을 다음 문장에도 활용하는 것처럼, 컴퓨터가 정보를 여러 번 사용해 더 빠르게 일을 처리할 수 있어요. 예를 들어, 학교에서 선생님이 한 번에 여러 학생에게 질문을 하면서 그 질문에 대한 답을 모두 기억해 주는 것처럼요.",
+      "background": [
+        {
+          "term": "슈퍼포지션",
+          "explain": "같은 자원을 여러 번 사용해 더 많은 일을 처리하는 방법입니다."
+        },
+        {
+          "term": "토큰",
+          "explain": "문장을 작은 단위로 나눈 것으로, 컴퓨터가 이해할 수 있는 기본 단위입니다."
+        },
+        {
+          "term": "FLOP",
+          "explain": "컴퓨터가 계산하는 속도를 나타내는 단위로, 계산이 빠를수록 FLOP가 낮습니다."
+        },
+        {
+          "term": "모델",
+          "explain": "데이터를 학습해 특정 작업을 수행하는 컴퓨터의 프로그램입니다."
+        },
+        {
+          "term": "코드 실행",
+          "explain": "컴퓨터가 프로그래밍 언어로 된 명령을 따라 실행하는 것을 말합니다."
+        }
+      ],
+      "keywords": [
+        "Recurloop Transformer",
+        "슈퍼포지션",
+        "FLOP 효율",
+        "코드 실행",
+        "모델 성능"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:10:38.023575+00:00",
+    "week": "2026-W50"
+  },
+  "2611.38132": {
+    "id": "2611.38132",
+    "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+    "authors": [
+      "Venus Team",
+      "Sunhao Dai",
+      "Changle Qu",
+      "Minghao Tang",
+      "Xiaofeng Wu",
+      "Jingwen Chen",
+      "Shiyu Ni",
+      "Qiao Tong",
+      "Guoqing Wang",
+      "Changshuo Zhang",
+      "Keping Bi",
+      "Changhua Meng",
+      "Weiqiang Wang"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-11-27T18:04:04Z",
+    "updated": "2026-11-27T18:04:04Z",
+    "abstract": "As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
+    "pdf_url": "https://arxiv.org/pdf/2611.38132v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.38132",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 94,
+    "citations": null,
+    "summary": {
+      "tldr": "AI 에이전트가 필요로 하는 기술을 더 잘 찾아주는 방법을 제안했습니다.",
+      "problem": "AI 에이전트가 복잡한 작업을 하려면 외부 기술을 사용해야 하지만, 기존 기술 검색은 사용자의 요청만으로 한정되어 있어 능력이 발전하는 과정에서 필요한 기술을 찾아주지 못했습니다.",
+      "method": "Skill-Venus는 에이전트가 작업 중에 필요한 기술을 스스로 찾아내도록 도와주는 새로운 방법입니다. 이 방법은 에이전트가 작업 단계별로 필요한 기술을 스스로 질문하고, 적절한 기술을 선택해 사용할 수 있도록 합니다.",
+      "result": "Skill-Venus는 기존 모델보다 기술 검색 성능이 향상되었고, 작업 성공률도 높아졌습니다. 특히, 작업 성공률은 6.3% 증가했고, 기술 검색 횟수는 26.4% 줄어들었습니다.",
+      "method_easy": "Skill-Venus는 AI가 작업을 할 때마다 스스로 필요한 기술을 찾아내는 기능입니다. 예를 들어, AI가 '음식을 만드는 방법'을 배우려면, 먼저 '재료를 사는 방법'을 찾아야 해요. 그 다음에 '요리하는 방법'을 찾아야 해요. 이렇게 계속해서 필요한 기술을 찾아가면서 작업을 완료합니다.",
+      "improvement": "기존에는 AI가 작업을 시작할 때만 기술을 찾아서, 작업 중에 필요한 기술을 몰랐어요. 이 연구에서는 AI가 작업 중에 필요한 기술을 스스로 찾아내도록 했어요. 이로 인해 작업 성공률이 6.3% 증가했고, 기술 검색 횟수가 26.4% 줄었어요. 이는 실제 작업에서 AI가 더 효율적으로 기술을 사용할 수 있게 해요. 예를 들어, AI가 요리하는 작업을 할 때, 처음에는 재료를 사는 기술을 찾아야 하고, 그 다음에는 요리하는 기술을 찾아야 해요.",
+      "limitations": "이 연구에서는 기존에 사용된 기술만을 기반으로 작업을 했기 때문에, 새로운 기술이나 예외 상황을 처리하는 데 한계가 있어요. 이는 더 다양한 기술을 포함하거나, 작업 중 발생하는 예외 상황을 예측해 미리 기술을 준비하는 방식으로 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 AI가 복잡한 작업을 할 때, 필요한 기술을 스스로 찾아 사용할 수 있도록 도와요. 예를 들어, AI가 여행 계획을 세우려면, 먼저 '여행지 정보를 찾는 기술'을 사용하고, 그 다음에 '예산 계산하는 기술'을 사용해요. 이렇게 기술을 찾아가면서 여행 계획을 완성할 수 있어요.",
+      "eli12": "AI가 복잡한 일을 할 때, 필요한 기술을 스스로 찾아서 사용할 수 있도록 도와주는 방법이에요. 예를 들어, AI가 '음식을 만들기'를 하려면, 먼저 '재료를 사는 방법'을 찾아야 하고, 그 다음에 '요리하는 방법'을 찾아야 해요. 이렇게 계속해서 필요한 기술을 찾아가면서 일을 완료할 수 있어요.",
+      "background": [
+        {
+          "term": "대규모 언어 모델",
+          "explain": "많은 데이터를 학습해서 다양한 언어를 이해하고 생성할 수 있는 인공지능입니다."
+        },
+        {
+          "term": "에이전트",
+          "explain": "사용자의 요청에 따라 작업을 수행하는 자동화된 시스템입니다."
+        },
+        {
+          "term": "기술 검색",
+          "explain": "필요한 기술을 찾는 과정을 말합니다."
+        },
+        {
+          "term": "마스크된 대비 학습",
+          "explain": "모든 정보를 보이지 않게 해서 모델이 학습하는 방식입니다."
+        },
+        {
+          "term": "트라젝토리",
+          "explain": "AI가 작업을 수행하는 과정을 기록한 것입니다."
+        }
+      ],
+      "keywords": [
+        "Skill-Venus",
+        "기술 검색",
+        "에이전트",
+        "마스크된 대비 학습",
+        "트라젝토리"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:11:35.046705+00:00",
+    "week": "2026-W50"
+  },
+  "2611.36706": {
+    "id": "2611.36706",
+    "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+    "authors": [
+      "Litong Liu",
+      "Tianxin Wei",
+      "Yuanchen Bei",
+      "Sikai Cheng",
+      "Xuying Ning",
+      "Zihao Li",
+      "Zhining Liu",
+      "Jiaru Zou",
+      "Haonan Wang",
+      "Zhenrui Yue",
+      "Dongqi Fu",
+      "Jianhui Sun",
+      "Haixu Ma",
+      "Yao Zhang",
+      "Qifei Wang",
+      "Ruiyi Li",
+      "Serena Li",
+      "Xiangjun Fan",
+      "Bo Peng",
+      "Weiwei Li",
+      "Lizhu Zhang"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "primary_category": "cs.CL",
+    "published": "2026-11-26T22:43:57Z",
+    "updated": "2026-11-26T22:43:57Z",
+    "abstract": "Effective memory management enables personalized agents to use historical interactions and adapt to evolving user needs, and recent advances in reinforcement learning (RL) have opened new opportunities for learning memory management policies. However, memory policy learning typically relies on a harness designed in advance. As the policy improves, its remaining failure modes and learning needs change, while a fixed harness continues to organize interaction, feedback, and optimization according to its original design, which can limit further improvement. To address this challenge, this paper introduces MemRSI, a framework for learning self-improving personal memory agents through recursive policy-harness evolution. MemRSI builds a multimodal Memory Environment with a structured Memory Bank, validated operations, source evidence, and outcome feedback; initializes the manager through Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO); and applies Recursive Policy-Harness Evolution, in which the manager diagnoses its own failures, revises the harness, and keeps a revision only when further learning improves memory utility. On three main multimodal long-term conversational memory benchmarks, MemRSI raises the average judge score by 8.6 points over the strongest controlled baseline. A policy trained only on Mem-Gallery also improves over its untrained manager in all seven unseen evaluation settings without adaptation, by up to 11.3 points. The benefits hold across 4B, 9B, and 27B memory managers and extend to diverse answer models, including proprietary LLMs such as GPT and Claude.",
+    "pdf_url": "https://arxiv.org/pdf/2611.36706v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.36706",
+    "subfield": "자연어처리 (NLP)",
+    "upvotes": 38,
+    "citations": null,
+    "summary": {
+      "tldr": "메모리 관리하는 AI가 스스로 개선하는 방법을 찾았습니다.",
+      "problem": "기존 AI는 메모리 관리 정책을 학습할 때 고정된 구조로 제한되어, 성능 향상이 어려웠습니다. 이로 인해 사용자 니즈 변화에 대응하는 능력이 부족했습니다.",
+      "method": "MemRSI는 AI가 스스로 메모리 관리 정책을 개선하도록 설계한 프레임워크입니다. AI가 자신의 실수를 진단하고, 메모리 관리 구조를 수정하며, 개선된 결과만 유지합니다.",
+      "result": "MemRSI는 3가지 주요 평가에서 기존 기준보다 평균 8.6점 향상했습니다. 또한, 7가지 평가 설정에서 11.3점의 성능 향상을 보였습니다. 이는 다양한 AI 모델에도 적용 가능합니다.",
+      "method_easy": "AI가 스스로 메모리 관리법을 개선하는 방법입니다. 예를 들어, AI가 '이전에 틀렸던 부분'을 찾아내고, 그 부분을 고쳐서 더 잘 기억하도록 만듭니다. 이는 AI가 스스로 학습하고 발전하는 방식입니다.",
+      "improvement": "기존에는 AI가 메모리 관리법을 고정된 구조로 학습해, 사용자 니즈 변화에 대응하지 못했습니다. 이 연구로 AI가 스스로 메모리 관리법을 개선해, 8.6점의 성능 향상을 보였습니다. 이는 실제 상황에서 사용자와의 대화가 더 자연스럽고 정확해질 수 있습니다. 예를 들어, 고객이 질문을 바꾸면 AI가 이전 기억을 바탕으로 더 잘 대답할 수 있습니다.",
+      "limitations": "이 연구는 특정한 메모리 관리 구조에만 적용 가능하며, 다양한 환경에서의 적응력이 부족합니다. 이는 다양한 메모리 관리 구조를 지원하는 방식으로 보완할 수 있을 것으로 보입니다. 또한, 메모리 관리의 복잡성 증가에 따라 성능 저하가 발생할 수 있습니다. 이는 더 많은 데이터와 실험을 통해 해결할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 고객 서비스 AI에 활용될 수 있습니다. 예를 들어, 고객이 여러 번 질문을 반복하면 AI가 이전 대화 내용을 기억해, 더 정확하게 답변할 수 있습니다.",
+      "eli12": "AI가 스스로 기억하는 방법을 개선하는 것이죠. 예를 들어, AI가 '이전에 틀렸던 부분'을 찾아내고, 그 부분을 고쳐서 더 잘 기억하도록 만듭니다. 이는 AI가 스스로 학습하고 발전하는 방식입니다. 이는 게임에서 AI가 스스로 실수를 배우고 더 잘 플레이하는 것처럼 생각해보세요.",
+      "background": [
+        {
+          "term": "강화학습",
+          "explain": "AI가 행동을 통해 보상이나 피드백을 받아 학습하는 방법입니다."
+        },
+        {
+          "term": "메모리 관리",
+          "explain": "AI가 과거 정보를 저장하고, 필요할 때 사용하는 기능입니다."
+        },
+        {
+          "term": "정책",
+          "explain": "AI가 어떤 행동을 할지 결정하는 규칙이나 방법입니다."
+        },
+        {
+          "term": "재귀적 진화",
+          "explain": "AI가 스스로 개선하는 과정에서 반복적으로 수정하고 발전하는 방식입니다."
+        },
+        {
+          "term": "멀티모달",
+          "explain": "텍스트, 이미지, 음성 등 다양한 형태의 데이터를 처리하는 기술입니다."
+        }
+      ],
+      "keywords": [
+        "메모리 관리",
+        "강화학습",
+        "정책",
+        "재귀적 진화",
+        "멀티모달"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:12:26.601823+00:00",
+    "week": "2026-W50"
+  },
+  "2611.34821": {
+    "id": "2611.34821",
+    "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
+    "authors": [
+      "Zichen Tian",
+      "Yudong Lu",
+      "Xuansheng Wu",
+      "Na Zou",
+      "Xia Hu",
+      "Guanchu Wang",
+      "Qianru Sun"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-11-25T18:04:31Z",
+    "updated": "2026-11-25T18:04:31Z",
+    "abstract": "Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.",
+    "pdf_url": "https://arxiv.org/pdf/2611.34821v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.34821",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 110,
+    "citations": null,
+    "summary": {
+      "tldr": "LoopTitan은 MoE의 성능 향상 요소를 분석해 더 나은 기준을 제시합니다.",
+      "problem": "Looped MoE의 성공 요인을 분석해, parameter revisit가 실제 효과가 있는지 확인하고자 합니다. 기존 연구에서 성능 차이가 여러 요인에 의존할 수 있어, 이를 분리해 평가할 필요가 있습니다.",
+      "method": "LoopTitan은 parameter revisit의 효과를 분리해 평가하기 위해, 비 revisit 모델과 비교합니다. 이 연구는 네트워크 구조, 최적화 방법, 추가 계산량 등이 성능에 영향을 주는지 분석합니다.",
+      "result": "parameter revisit 자체는 거의 효과가 없으며, 성능 향상은 네트워크 구조와 최적화 방법에 있습니다. LoopTitan-Base는 기존 MoE보다 더 나은 성능을 보이며, 공개된 모델과 실험 기록을 통해 검증할 수 있습니다.",
+      "method_easy": "이 논문은 MoE 모델이 여러 전문가를 사용하는 방식을 비교해 어떤 것이 더 좋은지 알아보려 합니다. 예를 들어, 한 번만 사용하는 전문가와 여러 번 사용하는 전문가를 비교해, 어떤 방식이 더 잘 작동하는지 확인합니다.",
+      "improvement": "기존에는 MoE 모델의 성능 향상이 여러 요인에 의존해 분석이 어려웠습니다. 이 연구로 parameter revisit가 실제 효과가 없음을 밝혀, 모델 개선에 더 명확한 방향을 제시할 수 있습니다. 예를 들어, Muon 최적화 기법을 사용하면, LoopTitan-Base는 기존 모델보다 90.2%의 성능을 보입니다. 이는 실제 대규모 모델 개발에서 성능 향상에 도움이 됩니다.",
+      "limitations": "이 연구는 특정 최적화 기법인 Muon만 사용해 검증했기 때문에, 다른 최적화 방법에 대한 일반화가 부족합니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 다른 최적화 방법을 함께 실험해 보는 것이 좋습니다. 또한, 실험은 특정 데이터셋에만 적용되었기 때문에, 다른 데이터셋에서의 성능은 검증이 필요합니다.",
+      "example": "이 기술은 대규모 언어 모델에서 사용됩니다. 예를 들어, 질문에 답변하는 AI가 여러 전문가를 사용해 더 정확한 답변을 줄 수 있습니다. 이 연구는 어떤 전문가를 더 자주 사용하는 것이 더 나은지 분석해, AI 개발에 도움을 줍니다.",
+      "eli12": "이 논문은 AI가 여러 전문가를 사용하는 방식을 비교해, 어떤 방식이 더 좋은지 알아보려 합니다. 예를 들어, 한 번만 사용하는 전문가와 여러 번 사용하는 전문기사를 비교해, 어떤 것이 더 잘 작동하는지 봅니다. 이 연구는 AI 개발자가 더 나은 방법을 찾는 데 도움을 줍니다.",
+      "background": [
+        {
+          "term": "MoE",
+          "explain": "모델이 여러 전문가를 사용해 문제를 해결하는 방식입니다. 예를 들어, 한 번에 여러 전문가가 함께 문제를 풀 수 있습니다."
+        },
+        {
+          "term": "parameter revisit",
+          "explain": "모델이 동일한 전문가를 여러 번 사용하는 방식입니다. 이는 모델이 더 깊게 학습할 수 있도록 도와줍니다."
+        },
+        {
+          "term": "optimizer",
+          "explain": "모델이 학습할 때, 데이터를 얼마나 잘 기억하고 학습할지를 조절하는 도구입니다."
+        },
+        {
+          "term": "KV cache",
+          "explain": "모델이 과거 데이터를 기억해, 다음 데이터를 더 빠르게 처리할 수 있도록 도와주는 기능입니다."
+        },
+        {
+          "term": "FLOPs",
+          "explain": "모델이 계산하는 작업의 양을 나타내는 단위입니다. 이 값이 작을수록 모델이 빠르게 작동할 수 있습니다."
+        }
+      ],
+      "keywords": [
+        "LoopTitan",
+        "MoE",
+        "parameter revisit",
+        "optimizer",
+        "KV cache"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:13:23.381896+00:00",
+    "week": "2026-W50"
+  },
+  "2612.03900": {
+    "id": "2612.03900",
+    "title": "DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models",
+    "authors": [
+      "Zhenglin Cheng",
+      "Peng Sun",
+      "Jun Xie",
+      "Jiacheng Liu",
+      "Jiaming Liu",
+      "Jiaqi Wang",
+      "Tao Lin"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CV"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-12-02T14:18:52Z",
+    "updated": "2026-12-02T14:18:52Z",
+    "abstract": "Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step RL methods still rely on pretrained teachers, composite training objectives, reward gradients or learned proxies, or explicit policy likelihoods. To eliminate these dependencies, we introduce DiffusionPOND, an online RL framework for few-step generators based solely on distribution matching over rollouts from the evolving policy. Using black-box rewards, DiffusionPOND ranks rollouts into positive and negative distributions and matches a mixture of the online and negative distributions to the positive target, pulling the generator toward high-reward outputs while pushing it away from low-reward ones. In text-to-image RL at four function evaluations (NFE = 4) on SD3.5-M-Turbo, DiffusionPOND leads few-step baselines on six of seven metrics and ranks among the top two methods on five of seven metrics against 40-step RL baselines. In text-to-video RL at NFE = 4 on Wan2.1, DiffusionPOND outperforms both multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and scales to 14B to improve Gemini-judged test-set video quality by 20.1% over the four-step initialization and 10.9% over the 50-step base model. Scaling further to 33B MiniMax-H3 for joint audio-video RL at NFE = 6, DiffusionPOND effectively reinforces the Pika initialization and achieves competitive performance among open-source few-step H3 models. Beyond bidirectional generators, DiffusionPOND also directly reinforces autoregressive video models, providing a simple and scalable RL framework across few-step generative paradigms. Project page: https://zhenglin-cheng.com/diffusion_pond",
+    "pdf_url": "https://arxiv.org/pdf/2612.03900v1",
+    "arxiv_url": "https://arxiv.org/abs/2612.03900",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 64,
+    "citations": null,
+    "summary": {
+      "tldr": "짧은 단계로 생성 모델을 훈련하는 새로운 방법을 제안했습니다.",
+      "problem": "현재의 생성 모델 훈련은 비용이 많이 드고, 효과가 떨어지는 경우가 많습니다. 특히, 여러 단계로 훈련한 모델을 다시 단계를 줄여 훈련하는 과정에서 성능이 떨어집니다.",
+      "method": "DiffusionPOND는 생성 모델이 스스로 학습하는 방식으로, 좋은 결과와 나쁜 결과를 비교해 훈련합니다. 이 과정에서 모델이 좋은 결과를 향해 가도록 유도합니다.",
+      "result": "이 방법은 텍스트에서 이미지, 영상, 음성까지 다양한 분야에서 효과적입니다. 특히, 텍스트에서 영상으로 생성할 때 성능이 크게 향상되었습니다.",
+      "method_easy": "이 방법은 생성 모델이 스스로 좋은 결과를 만드는 법을 배우도록 도와줍니다. 예를 들어, 모델이 그림을 그릴 때, 좋은 그림과 나쁜 그림을 비교해, 좋은 그림을 더 잘 만들도록 합니다. 이 과정에서 모델은 나쁜 그림을 피하고, 좋은 그림을 만들게 됩니다.",
+      "improvement": "기존에는 여러 단계로 훈련해야 했고, 훈련 시간이 많이 걸렸습니다. 이 연구로는 단계를 줄이고도 성능이 크게 향상되었습니다. 예를 들어, 텍스트에서 영상으로 생성할 때, 4단계로 훈련해도 40단계 훈련한 모델과 비슷한 성능을 보였습니다. 이는 실제 영상 생성에 큰 도움이 됩니다.",
+      "limitations": "이 방법은 아직 일부 분야에서 검증이 부족합니다. 또한, 훈련 시간이 여전히 길 수 있습니다. 이렇게 하면 보완할 수 있을 것으로 보입니다. 더 많은 데이터를 사용하거나, 훈련 과정을 더 효율적으로 설계하면 훈련 시간을 줄일 수 있습니다.",
+      "example": "이 기술은 영화 제작에 사용될 수 있습니다. 예를 들어, 스토리라인을 입력하면, 모델이 자동으로 영상을 생성해 줍니다. 이는 제작 시간을 줄이고, 창의적인 아이디어를 빠르게 시각화할 수 있게 합니다.",
+      "eli12": "이 기술은 컴퓨터가 스스로 좋은 결과를 만드는 법을 배우도록 도와주는 방법입니다. 예를 들어, 컴퓨터가 그림을 그릴 때, 좋은 그림과 나쁜 그림을 비교해, 좋은 그림을 더 잘 만들도록 합니다. 이는 게임에서 컴퓨터가 스스로 점수를 올리는 것처럼 생각해 볼 수 있어요.",
+      "background": [
+        {
+          "term": "강화학습",
+          "explain": "컴퓨터가 스스로 좋은 결과를 만드는 방법을 배우는 기술입니다."
+        },
+        {
+          "term": "생성 모델",
+          "explain": "텍스트나 이미지 같은 데이터를 만들어내는 컴퓨터 모델입니다."
+        },
+        {
+          "term": "배치 처리",
+          "explain": "한 번에 많은 데이터를 처리하는 방식으로, 훈련 시간을 줄일 수 있습니다."
+        },
+        {
+          "term": "분포 매칭",
+          "explain": "좋은 결과와 나쁜 결과를 비교해, 모델이 좋은 결과를 만드는 법을 배우는 방식입니다."
+        },
+        {
+          "term": "단계 수",
+          "explain": "모델이 데이터를 생성하는 과정에서 몇 번씩 반복하는 횟수입니다."
+        }
+      ],
+      "keywords": [
+        "강화학습",
+        "생성 모델",
+        "분포 매칭",
+        "단계 수",
+        "이미지 생성"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:14:15.340264+00:00",
+    "week": "2026-W50"
+  },
+  "2611.37375": {
+    "id": "2611.37375",
+    "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
+    "authors": [
+      "LightDecision-1 Team",
+      ":",
+      "Junhao Shen",
+      "Mingqi Gao",
+      "Zishan Xu",
+      "Enjun Du",
+      "Zirong Chen",
+      "Xinye Li",
+      "Jinyang Huang",
+      "Zhanqiu Zhang",
+      "Yiwen Guo",
+      "Hong Cheng"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.CV"
+    ],
+    "primary_category": "cs.LG",
+    "published": "2026-11-27T12:44:19Z",
+    "updated": "2026-11-27T12:44:19Z",
+    "abstract": "A visual agent acts on what it sees, and needs to observe at each step to make fast and scene-grounded decisions. However, existing System-1 decision models risk disrupting visual-semantic representations through reused vocabulary tokens, struggle to capture option interactions without order sensitivity, and scale poorly to large option sets. Thus, we introduce LightDecision-1, a family of 4B and 27B open-vocabulary multimodal System-1 decision models that produce a probability distribution over a variable set of natural-language options in a single forward pass. These options can describe actions or answers. Specifically, the backbone encodes each option in a separate branch that shares the same multimodal state and query. A permutation-equivariant attention head compares options jointly so that reordering the options preserves the probability assigned to each one. During the post-training phase, we first apply supervised fine-tuning on hard and soft labels to establish the decision format. Then, we apply reinforcement learning for calibrated decisions with unbiased gradient estimates, sampling multiple options in parallel to improve calibration and training efficiency. Extensive experiments show strong results at both scales. Notably, the 27B model achieves 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat, exceeding the strongest baselines by 5.3 and 1.3 points. Further analyses confirm sub-second latency, superior calibration, order invariance, action-set scaling, and inference speedup.",
+    "pdf_url": "https://arxiv.org/pdf/2611.37375v1",
+    "arxiv_url": "https://arxiv.org/abs/2611.37375",
+    "subfield": "머신러닝 (ML)",
+    "upvotes": 53,
+    "citations": null,
+    "summary": {
+      "tldr": "시각 정보를 바탕으로 빠르게 결정하는 AI 모델을 개발했습니다.",
+      "problem": "기존의 AI는 시각 정보를 해석할 때 어려움이 있었고, 많은 선택지를 처리하는 데 어려움이 있었습니다. 또한, 선택지의 순서에 따라 결과가 달라지는 문제가 있었습니다.",
+      "method": "LightDecision-1은 여러 선택지를 한 번에 처리할 수 있도록 설계되었습니다. 각 선택지를 별도의 경로로 처리하고, 전체 상태를 공유하여 효율적으로 비교합니다. 학습 과정에서는 감독학습과 강화학습을 결합해 정확한 결정을 도와줍니다.",
+      "result": "27B 모델은 게임 환경에서 48.67% 성공을 달성해 기존 최고 기록을 넘어섰습니다. 빠른 처리 속도와 정확한 판단이 가능해졌습니다.",
+      "method_easy": "이 모델은 여러 선택지를 한 번에 보고, 각 선택지가 얼마나 좋은지 비교합니다. 예를 들어, 게임에서 '왼쪽으로 가다', '오른쪽으로 가다' 같은 선택지를 한 번에 보고, 어떤 선택지가 더 좋은지 판단합니다. 이렇게 하면 선택지를 하나씩 보는 것보다 빠르고 정확하게 결정할 수 있습니다.",
+      "improvement": "기존에는 선택지가 많아지면 처리가 어려웠고, 선택지 순서에 따라 결과가 달라졌습니다. 이 연구에서는 선택지 순서에 상관없이 결과가 같도록 했고, 27B 모델은 48.67% 성공을 달성해 기존 기록을 넘어섰습니다. 이 기술은 게임 AI나 자율주행차에서 실시간으로 여러 선택지를 고려해 결정하는 데 유용합니다.",
+      "limitations": "이 모델은 매우 많은 데이터와 계산 자원이 필요해, 일반 컴퓨터에서는 사용하기 어렵습니다. 또한, 선택지가 너무 많아지면 처리 속도가 느려질 수 있습니다. 이는 더 효율적인 알고리즘을 개발하거나, 하드웨어를 개선하면 보완할 수 있을 것으로 보입니다.",
+      "example": "이 기술은 자율주행차가 도로에서 여러 선택지를 고려해 안전하게 주행할 때 사용할 수 있습니다. 예를 들어, 차가 좌우로 갈 수 있는 상황에서, AI는 여러 선택지를 한 번에 보고, 가장 안전한 방향을 선택합니다.",
+      "eli12": "이 모델은 게임에서 여러 선택지를 한 번에 보고, 어떤 선택지가 더 좋은지 판단합니다. 예를 들어, 게임에서 '왼쪽으로 가다'와 '오른쪽으로 가다' 같은 선택지를 한 번에 보고, 어떤 선택지가 더 좋은지 빠르게 결정합니다. 이렇게 하면 게임이 더 재미있고 빠르게 진행됩니다.",
+      "background": [
+        {
+          "term": "모델",
+          "explain": "데이터를 기반으로 특정 작업을 수행하는 프로그램입니다."
+        },
+        {
+          "term": "강화학습",
+          "explain": "AI가 실패를 통해 학습하고, 성공할 때 보상받는 방식으로 학습하는 방법입니다."
+        },
+        {
+          "term": "선택지",
+          "explain": "AI가 선택할 수 있는 여러 옵션을 의미합니다."
+        },
+        {
+          "term": "정확도",
+          "explain": "AI가 올바르게 판단하는 비율을 나타냅니다."
+        },
+        {
+          "term": "처리 속도",
+          "explain": "AI가 작업을 완료하는 빠르さ를 나타냅니다."
+        }
+      ],
+      "keywords": [
+        "AI",
+        "강화학습",
+        "선택지",
+        "정확도",
+        "처리 속도"
+      ]
+    },
+    "fetched_at": "2026-12-07T00:15:06.371986+00:00",
+    "week": "2026-W50"
   }
 }
