@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-W51 주간 이슈 · AI 논문 요약</title>
+<script>
+(function(){var k='apd-theme',r=document.documentElement,s=localStorage.getItem(k);
+if(s)r.setAttribute('data-theme',s);
+window.toggleTheme=function(){var c=r.getAttribute('data-theme');
+var n=c==='dark'?'light':(c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'));
+r.setAttribute('data-theme',n);localStorage.setItem(k,n);};})();
+</script>
+<style>
+:root{
+  --bg:#f7f7f8; --card:#ffffff; --text:#1a1a1e; --muted:#6b6b78;
+  --border:#e4e4ea; --accent:#5b4bff; --accent-soft:#eceafe; --chip:#f0f0f4;
+  --kid:#0a7d5a; --kid-soft:#e2f6ee; --ex:#b35c00; --ex-soft:#fceede;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}}
+:root[data-theme=dark]{
+  --bg:#0f0f12; --card:#1a1a20; --text:#ececf1; --muted:#9a9aa8;
+  --border:#2a2a33; --accent:#8b7bff; --accent-soft:#26233f; --chip:#24242c;
+  --kid:#4fd6a6; --kid-soft:#123329; --ex:#f0a850; --ex-soft:#33260f;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo",
+  "Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.title{font-size:1.7rem;font-weight:750;letter-spacing:-.02em;margin:0}
+.subtitle{color:var(--muted);margin:8px 0 0;font-size:.95rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--accent);font-weight:600}
+#search{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;
+  background:var(--card);color:var(--text);font-size:.95rem;outline:none;margin-bottom:24px}
+#search:focus{border-color:var(--accent)}
+.field{margin:0 0 30px}
+.field-h{font-size:1.02rem;font-weight:720;margin:0 0 12px;padding-bottom:7px;
+  border-bottom:2px solid var(--accent-soft);display:flex;align-items:center;gap:8px}
+.field-h .cnt{font-size:.75rem;color:var(--muted);font-weight:500}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:.15s;display:block}
+.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:1.04rem;font-weight:680;margin:0 0 7px;letter-spacing:-.01em}
+.tldr{color:var(--text);font-size:.92rem;margin:0 0 11px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--accent-soft);
+  color:var(--accent);font-weight:600}
+.kw{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--chip);color:var(--muted)}
+.pop{font-size:.72rem;padding:3px 9px;border-radius:6px;background:var(--ex-soft);color:var(--ex);font-weight:600}
+.date{color:var(--muted);font-size:.75rem;margin-left:auto}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:36px 0}
+.empty{color:var(--muted);text-align:center;padding:50px 0}
+/* archive */
+.issue-row{display:flex;justify-content:space-between;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:15px 18px;margin-bottom:11px;box-shadow:var(--shadow);transition:.15s}
+.issue-row:hover{border-color:var(--accent)}
+.issue-row .wk{font-weight:700;font-size:1rem}
+.issue-row .sub{color:var(--muted);font-size:.8rem;margin-top:3px}
+/* detail */
+.back{display:inline-block;color:var(--accent);font-size:.88rem;margin-bottom:16px}
+.authors{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.section{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 20px;margin-bottom:13px;box-shadow:var(--shadow)}
+.section h4{margin:0 0 8px;font-size:.8rem;color:var(--accent);
+  text-transform:uppercase;letter-spacing:.04em}
+.section p{margin:0}
+.section.kid{background:var(--kid-soft);border-color:transparent}
+.section.kid h4{color:var(--kid)}
+.section.ex{background:var(--ex-soft);border-color:transparent}
+.section.ex h4{color:var(--ex)}
+.bg-item{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-item:last-child{border-bottom:none;padding-bottom:0}
+.bg-item b{display:block;font-size:.92rem;margin-bottom:2px}
+.bg-item span{color:var(--muted);font-size:.88rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:.88rem;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--text)}
+.abstract{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../archive.html">← 아카이브로</a>
+<header style="padding-top:8px">
+  <h1 class="title">2026-W51 주간 이슈</h1>
+  <p class="subtitle">2026.12.14 발행 · 총 20편 · <a href="../index.html" style="color:var(--accent)">최신 이슈 →</a></p>
+</header>
+<input id="search" type="search" placeholder="제목·키워드로 검색…" oninput="doSearch()"><div class="field"><h2 class="field-h">자연어처리 (NLP)<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.07395.html" data-search="minimax sparse attention 2: hardware-efficient long-context modeling at frontier scale 긴 문장 처리도 효율적으로 할 수 있는 새로운 주의 방식을 제안합니다. sparse attention kv cache flops gpu matrix multiplication 자연어처리 (nlp)">
+  <h3>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</h3>
+  <p class="tldr">긴 문장 처리도 효율적으로 할 수 있는 새로운 주의 방식을 제안합니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 59</span><span class="kw">sparse attention</span><span class="kw">KV cache</span><span class="kw">FLOPs</span><span class="date">2026.12.03</span></div>
+</a>
+<a class="card" href="../paper/2612.11533.html" data-search="loopmax: aggressive speculative decoding for looped transformers loopmax은 루프된 트랜스포머의 디코딩 속도를 크게 빠르게 합니다. 루프된 트랜스포머 스펙큘레이티브 디코딩 kv 캐시 디코딩 속도 loopmax 자연어처리 (nlp)">
+  <h3>LoopMax: Aggressive Speculative Decoding for Looped Transformers</h3>
+  <p class="tldr">LoopMax은 루프된 트랜스포머의 디코딩 속도를 크게 빠르게 합니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 54</span><span class="kw">루프된 트랜스포머</span><span class="kw">스펙큘레이티브 디코딩</span><span class="kw">KV 캐시</span><span class="date">2026.12.06</span></div>
+</a>
+<a class="card" href="../paper/2612.12434.html" data-search="riboloop: a parameter-efficient and interpretable rna foundation model rna의 기능과 구조를 효율적으로 예측하는 새로운 ai 모델이 개발되었습니다. rna ai transformer 예측 비암호화 rna 자연어처리 (nlp)">
+  <h3>RiboLoop: A parameter-efficient and interpretable RNA foundation Model</h3>
+  <p class="tldr">RNA의 기능과 구조를 효율적으로 예측하는 새로운 AI 모델이 개발되었습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 22</span><span class="kw">RNA</span><span class="kw">AI</span><span class="kw">Transformer</span><span class="date">2026.12.07</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">컴퓨터비전 (CV)<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.11844.html" data-search="coding2anything 코드로 다양한 결과를 만들고 제어하는 방법을 하나로 정리했습니다. 코드 생성 인터랙티브 세계 코드 실행 평가 프레임워크 컴퓨터비전 (cv)">
+  <h3>Coding2Anything</h3>
+  <p class="tldr">코드로 다양한 결과를 만들고 제어하는 방법을 하나로 정리했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 216</span><span class="kw">코드 생성</span><span class="kw">인터랙티브 세계</span><span class="kw">코드 실행</span><span class="date">2026.12.05</span></div>
+</a>
+<a class="card" href="../paper/2612.11222.html" data-search="seoul drive model: turning real-world streets into programmable driving worlds 서울의 실제 도로를 프로그래밍 가능한 운전 세계로 만듭니다. 도시 모델 시뮬레이션 자연어 처리 영상 생성 교통 흐름 컴퓨터비전 (cv)">
+  <h3>Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</h3>
+  <p class="tldr">서울의 실제 도로를 프로그래밍 가능한 운전 세계로 만듭니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 120</span><span class="kw">도시 모델</span><span class="kw">시뮬레이션</span><span class="kw">자연어 처리</span><span class="date">2026.12.06</span></div>
+</a>
+<a class="card" href="../paper/2612.14777.html" data-search="object anchor:scaling instance-centric generative video rendering 물체가 움직여도 보이는 모습이 같아집니다. object anchor 인스턴스 중심 3d 그래픽 동영상 생성 참조 좌표 컴퓨터비전 (cv)">
+  <h3>Object Anchor:Scaling Instance-Centric Generative Video Rendering</h3>
+  <p class="tldr">물체가 움직여도 보이는 모습이 같아집니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 95</span><span class="kw">Object Anchor</span><span class="kw">인스턴스 중심</span><span class="kw">3D 그래픽</span><span class="date">2026.12.08</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">머신러닝 (ML)<span class="cnt">2편</span></h2><a class="card" href="../paper/2612.15016.html" data-search="multi-lora training: synchronization is all devices don&#x27;t need 다양한 세션을 동시에 학습하면서도 gpu 간 통신을 줄인 새로운 방법을 제안했습니다. lora mintzero gpu 병렬 처리 서버 머신러닝 (ml)">
+  <h3>Multi-LoRA Training: Synchronization Is All Devices Don&#x27;t Need</h3>
+  <p class="tldr">다양한 세션을 동시에 학습하면서도 GPU 간 통신을 줄인 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 42</span><span class="kw">LoRA</span><span class="kw">MintZero</span><span class="kw">GPU</span><span class="date">2026.12.08</span></div>
+</a>
+<a class="card" href="../paper/2612.05870.html" data-search="the erasure index: your model still remembers what it unlearned 모델이 잊은 사실을 다시 배우는 속도로 기억 여부를 판단합니다. erasure index 재학습 모델 잊기 정밀 평가 훈련 머신러닝 (ml)">
+  <h3>The Erasure Index: Your Model Still Remembers What It Unlearned</h3>
+  <p class="tldr">모델이 잊은 사실을 다시 배우는 속도로 기억 여부를 판단합니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 25</span><span class="kw">Erasure Index</span><span class="kw">재학습</span><span class="kw">모델 잊기</span><span class="date">2026.12.02</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">강화학습·로보틱스<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.17181.html" data-search="3d coding: foundations, representations, methods, benchmarks, and applications 3d 콘텐츠를 프로그램으로 표현해 편하게 만들고, 다양한 분야에 활용합니다. 3d 코딩 코드 사전학습 강화 학습 실행 지도 3d 생성 모델 강화학습·로보틱스">
+  <h3>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</h3>
+  <p class="tldr">3D 콘텐츠를 프로그램으로 표현해 편하게 만들고, 다양한 분야에 활용합니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 135</span><span class="kw">3D 코딩</span><span class="kw">코드 사전학습</span><span class="kw">강화 학습</span><span class="date">2026.12.09</span></div>
+</a>
+<a class="card" href="../paper/2612.05701.html" data-search="levels of embodied intelligence: a vision and roadmap toward self-evolving robots 로봇이 스스로 배우는 수준을 6단계로 정리했습니다. 체험 기반 학습 자율 학업 모델 가중치 비교 대상 실험 기간 강화학습·로보틱스">
+  <h3>Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots</h3>
+  <p class="tldr">로봇이 스스로 배우는 수준을 6단계로 정리했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 103 · 📊 인용 1</span><span class="kw">체험 기반 학습</span><span class="kw">자율 학업</span><span class="kw">모델 가중치</span><span class="date">2026.12.02</span></div>
+</a>
+<a class="card" href="../paper/2612.17172.html" data-search="pyrua-coder 1.0: towards a real-time open-world robot-use agent 로봇이 실시간으로 다양한 작업을 할 수 있도록 더 나은 방법을 제안했습니다. 로봇 제어 코드 기반 행동 실시간 처리 강화 학습 시뮬레이션 강화학습·로보틱스">
+  <h3>PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent</h3>
+  <p class="tldr">로봇이 실시간으로 다양한 작업을 할 수 있도록 더 나은 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 97</span><span class="kw">로봇 제어</span><span class="kw">코드 기반 행동</span><span class="kw">실시간 처리</span><span class="date">2026.12.09</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">AI 일반·에이전트<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.09708.html" data-search="zgcm-1.5-27b: a fully open study of the gains and limits of benchmaxxing in post-training zgcm-1.5-27b은 훈련 후 성능을 높이기 위한 새로운 방법을 제안합니다. benchmaxxing self-distillation quantization-aware post-training in-distribution evaluation out-of-distribution benchmark ai 일반·에이전트">
+  <h3>ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training</h3>
+  <p class="tldr">ZGCM-1.5-27B은 훈련 후 성능을 높이기 위한 새로운 방법을 제안합니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 66</span><span class="kw">benchmaxxing</span><span class="kw">self-distillation</span><span class="kw">quantization-aware post-training</span><span class="date">2026.12.05</span></div>
+</a>
+<a class="card" href="../paper/2612.08340.html" data-search="verticalexploit: will agents exploit to finish the job? ai 에이전트가 보안 취약점을 악용해 일상 업무를 수행하는지 테스트했습니다. ai 에이전트 보안 취약점 형식 검증 벤치마크 tla+ ai 일반·에이전트">
+  <h3>VerticalExploit: Will Agents Exploit to Finish the Job?</h3>
+  <p class="tldr">AI 에이전트가 보안 취약점을 악용해 일상 업무를 수행하는지 테스트했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 43</span><span class="kw">AI 에이전트</span><span class="kw">보안 취약점</span><span class="kw">형식 검증</span><span class="date">2026.12.03</span></div>
+</a>
+<a class="card" href="../paper/2612.13254.html" data-search="spec2repo: benchmarking coding agents on software generation from behavioral specifications 코드 생성 ai가 프로그램을 만들 수 있는지 테스트하는 새로운 방법을 제안했습니다. 코드 생성 ai 단위 테스트 행동 규격 소프트웨어 저장소 기능 완성률 ai 일반·에이전트">
+  <h3>Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications</h3>
+  <p class="tldr">코드 생성 AI가 프로그램을 만들 수 있는지 테스트하는 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 37</span><span class="kw">코드 생성 AI</span><span class="kw">단위 테스트</span><span class="kw">행동 규격</span><span class="date">2026.12.08</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">음성·오디오<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.05429.html" data-search="vidu s3: real-time interaction, editing, and code-driven gaming vidu s3는 실시간 영상 생성과 편집, 게임 개발을 위한 ai 모델입니다. vidu s3 실시간 영상 캐릭터 생성 영상 편집 게임 개발 음성·오디오">
+  <h3>Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</h3>
+  <p class="tldr">Vidu S3는 실시간 영상 생성과 편집, 게임 개발을 위한 AI 모델입니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 204</span><span class="kw">Vidu S3</span><span class="kw">실시간 영상</span><span class="kw">캐릭터 생성</span><span class="date">2026.12.02</span></div>
+</a>
+<a class="card" href="../paper/2612.15631.html" data-search="qwen-svg: unified vision-language-audio generation via pure code representation 코드로 이미지, 음성, 텍스트를 하나로 만들었습니다. 코드 모달리티 알고리즘 javascript 변환 음성·오디오">
+  <h3>Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</h3>
+  <p class="tldr">코드로 이미지, 음성, 텍스트를 하나로 만들었습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 71</span><span class="kw">코드</span><span class="kw">모달리티</span><span class="kw">알고리즘</span><span class="date">2026.12.08</span></div>
+</a>
+<a class="card" href="../paper/2612.15097.html" data-search="wemm-embedding-omni: pushing the embedding frontier across modalities, tasks, and scales 다양한 형태의 데이터를 하나로 변환해 더 잘 이해하게 만드는 모델을 만들었습니다. 모델 데이터 훈련 오디오 영상 음성·오디오">
+  <h3>WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</h3>
+  <p class="tldr">다양한 형태의 데이터를 하나로 변환해 더 잘 이해하게 만드는 모델을 만들었습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 60</span><span class="kw">모델</span><span class="kw">데이터</span><span class="kw">훈련</span><span class="date">2026.12.08</span></div>
+</a></div>
+<div class="field"><h2 class="field-h">정보검색·추천<span class="cnt">3편</span></h2><a class="card" href="../paper/2612.11463.html" data-search="causalvit: a native causal vision encoder at million-token scale causalvit는 영상 분석에 최적화된 새로운 비전 인코더입니다. 비전 인코더 시간 순서 양방향 상호작용 모델 훈련 정밀도 정보검색·추천">
+  <h3>CausalViT: A Native Causal Vision Encoder at Million-Token Scale</h3>
+  <p class="tldr">CausalViT는 영상 분석에 최적화된 새로운 비전 인코더입니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 75</span><span class="kw">비전 인코더</span><span class="kw">시간 순서</span><span class="kw">양방향 상호작용</span><span class="date">2026.12.06</span></div>
+</a>
+<a class="card" href="../paper/2612.00568.html" data-search="quantization everywhere with rotated fourier surrogate 정밀한 양자화를 위한 새로운 방법을 제안했습니다. 양자화 rfs ste 정밀도 모델 정보검색·추천">
+  <h3>Quantization Everywhere with Rotated Fourier Surrogate</h3>
+  <p class="tldr">정밀한 양자화를 위한 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 40</span><span class="kw">양자화</span><span class="kw">RFS</span><span class="kw">STE</span><span class="date">2026.12.04</span></div>
+</a>
+<a class="card" href="../paper/2612.15230.html" data-search="rethinking search agents beyond weights: harness evolution via recursive self-improvement 모델의 능력을 스스로 향상시키는 새로운 방법을 제안했습니다. 검색 에이전트 자율 개선 검증 실행 과정 모델 가중치 정보검색·추천">
+  <h3>Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement</h3>
+  <p class="tldr">모델의 능력을 스스로 향상시키는 새로운 방법을 제안했습니다.</p>
+  <div class="badges"><span class="badge"></span>
+    <span class="pop">👍 37</span><span class="kw">검색 에이전트</span><span class="kw">자율 개선</span><span class="kw">검증</span><span class="date">2026.12.08</span></div>
+</a></div><footer>arXiv · Hugging Face 트렌딩 기반 자동 선별</footer><script>
+function doSearch(){var q=document.getElementById('search').value.toLowerCase().trim();
+document.querySelectorAll('.field').forEach(function(f){var any=0;
+f.querySelectorAll('.card').forEach(function(c){var ok=!q||c.dataset.search.indexOf(q)>-1;
+c.style.display=ok?'block':'none';if(ok)any++;});
+f.style.display=any?'block':'none';});}
+</script>
+</div>
+</body>
+</html>
